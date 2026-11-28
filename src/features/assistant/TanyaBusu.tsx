@@ -82,7 +82,7 @@ function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
 let aiUnavailable = false;
 
 /**
- * Tanya Busu. Bila peneliti mengizinkan & ada internet → Busu AI (Grok, lewat /api/tutor) sebagai
+ * Tanya Busu. Bila peneliti mengizinkan & ada internet → Busu AI (Groq, lewat /api/tutor) sebagai
  * MEDIATOR RMT (membimbing, tidak langsung memberi hasil akhir). Bila tidak → asisten offline.
  * Teks pertanyaan tidak disimpan; yang dicatat hanya jenis jawaban (untuk penelitian).
  */

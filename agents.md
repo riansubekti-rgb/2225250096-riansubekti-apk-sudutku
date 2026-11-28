@@ -31,7 +31,7 @@ npm run dev -- --host  # buka dari ponsel Android di jaringan Wi-Fi yang sama
 4. Gunakan **render on demand**, bukan `requestAnimationFrame` terus-menerus.
 5. Penyimpanan hanya lewat repository di `src/data/**`. Perubahan skema harus memakai `db.version(n).upgrade()` dan tidak boleh menghapus data siswa.
 6. Akses Web API platform (vibration, share, storage persist, install prompt) hanya lewat `src/platform/**`, dan selalu dengan *feature detection* serta *fallback*.
-7. **Distribusi hanya PWA.** Satu-satunya server yang disetujui adalah `api/tutor.ts` (tutor AI Grok, D24). Jangan menambahkan Capacitor, backend lain, atau `fetch` ke layanan luar tanpa persetujuan (D3/D4/D24 di prd.md §12). API key hanya di environment variable server, tidak pernah di kode peramban.
+7. **Distribusi hanya PWA.** Satu-satunya server yang disetujui adalah `api/tutor.ts` (tutor AI Groq gratis, D24). Jangan menambahkan Capacitor, backend lain, atau `fetch` ke layanan luar tanpa persetujuan (D3/D4/D24 di prd.md §12). API key hanya di environment variable server, tidak pernah di kode peramban.
 8b. **Model pembelajaran = RMT** (Kinard & Kozulin, 2008; lihat [rmt.md](rmt.md)). Jangan mengubah 3 fase/6 langkah atau aturan "AI tidak memberi jawaban akhir sebelum siswa mencoba" tanpa persetujuan peneliti.
 8. Semua aset (termasuk chunk Three.js dan font) harus masuk *precache* service worker. Uji mode pesawat sebelum menyatakan selesai.
 

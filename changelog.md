@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.7.1] — 2026-11-28 — Busu AI gratis (Groq)
+
+### Diubah
+- Penyedia Busu AI diganti dari Grok/xAI (berbayar) ke **Groq paket gratis**: env `GROQ_API_KEY` (opsional `GROQ_MODEL`). Server mencoba beberapa model bila satu tidak tersedia; bila batas gratis tercapai, Tanya Busu memakai jawaban offline.
+- Dokumen privasi & surat izin orang tua menyebut Groq.
+
 ## [0.7.0] — 2026-11-28 — RMT di dalam menu, Busu AI di Tanya Busu
 
 ### Diubah

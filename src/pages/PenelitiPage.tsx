@@ -175,8 +175,8 @@ function Dashboard() {
           onChange={(v) => void update({ allowSelfCode: v })}
         />
         <Toggle
-          label="Busu AI daring (Grok) di Tanya Busu"
-          desc="Pertanyaan siswa dikirim ke xAI bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
+          label="Busu AI daring di Tanya Busu"
+          desc="Pertanyaan siswa dikirim ke Groq bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
           checked={r.allowOnlineAI}
           onChange={(v) => void update({ allowOnlineAI: v })}
         />

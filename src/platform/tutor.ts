@@ -1,5 +1,5 @@
 /**
- * Klien tutor AI daring (Grok lewat server /api/tutor). Selalu dengan feature detection & fallback:
+ * Klien tutor AI daring (Groq lewat server /api/tutor). Selalu dengan feature detection & fallback:
  * tanpa internet / server belum diatur → aplikasi memakai petunjuk offline Busu.
  */
 export interface TutorTurn {

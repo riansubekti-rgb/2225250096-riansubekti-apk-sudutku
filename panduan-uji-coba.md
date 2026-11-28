@@ -39,7 +39,7 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 >
 > 🔊 **Suara Busu:** Di kelas, minta siswa **memakai earphone** atau **mengecilkan volume**. Bila kelas terlalu ramai, ketuk **🔊 di kanan atas** sehingga menjadi 🔇 (tersimpan di HP itu).
 
-> 🧠 **Langkah RMT (v0.7):** tidak ada menu RMT tersendiri. Setiap menu di Peta Belajar memuat bagian RMT-nya (label 🧠 di kartu menu; kartu 🧠 di bagian bawah menu): Pemanasan = Fase I L1–2, Kenali = L3, Lab = L4, Contoh = L5, Latihan = Fase III L6, Progres = refleksi & evaluasi. Busu mendampingi dengan petunjuk bertahap. **Busu AI (Grok)** ada di *Tanya Busu* dan hanya aktif bila `XAI_API_KEY` sudah diisi di Vercel (lihat rmt.md §5) dan sakelarnya menyala di Mode Peneliti. Pastikan lembar izin orang tua sudah mencakup AI daring.
+> 🧠 **Langkah RMT (v0.7):** tidak ada menu RMT tersendiri. Setiap menu di Peta Belajar memuat bagian RMT-nya (label 🧠 di kartu menu; kartu 🧠 di bagian bawah menu): Pemanasan = Fase I L1–2, Kenali = L3, Lab = L4, Contoh = L5, Latihan = Fase III L6, Progres = refleksi & evaluasi. Busu mendampingi dengan petunjuk bertahap. **Busu AI (Groq, gratis)** ada di *Tanya Busu* dan hanya aktif bila `GROQ_API_KEY` sudah diisi di Vercel (lihat rmt.md §5) dan sakelarnya menyala di Mode Peneliti. Pastikan lembar izin orang tua sudah mencakup AI daring.
 
 ## 2. Pertemuan 1 (± 80 menit)
 
