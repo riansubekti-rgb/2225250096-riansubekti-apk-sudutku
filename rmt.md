@@ -1,7 +1,7 @@
 # Implementasi Rigorous Mathematical Thinking (RMT) di SudutKu
 
 > Landasan: Kinard, J. T., & Kozulin, A. (2008). *Rigorous Mathematical Thinking: Conceptual Formation in the Mathematics Classroom*. Cambridge University Press. Fokus Bab 3–6.
-> Status: v0.6.0 · konten berstatus **DRAF**, perlu validasi ahli.
+> Status: v0.7.0 · konten berstatus **DRAF**, perlu validasi ahli.
 
 ## 1. Landasan teori
 
@@ -23,18 +23,32 @@ RMT memadukan dua teori:
 | **II.5** Menguasai alat khusus matematika (struktur/fungsi) | *Kotak alat matematika*: skema bagian–keseluruhan ∧ (hlm. 69–70), tabel, grafik koordinat a–b, bahasa matematika; masing-masing dengan "Bentuknya" + "Gunanya" + satu tugas | mengurai & menyatukan, mengukur ruang, membentuk hubungan fungsional |
 | **III.6** Berlatih memakai alat khusus untuk membangun konsep | *Latihan dengan alat*: pilih alat → selesaikan → pilih bukti logis → umpan balik konsep, alasan, dan strategi (kecocokan alat) | memberi bukti logis, berpikir hipotetis, bersikap teliti |
 
+### 2a. Letak di menu yang sudah ada (v0.7)
+
+RMT **tidak** punya halaman sendiri; langkah-langkahnya menempel di menu Peta Belajar (buka lewat kartu 🧠 di bagian bawah tiap menu, atau `?rmt=1`). Siswa memilih hubungan sudut lewat tab.
+
+| Menu | Bagian RMT |
+|---|---|
+| Pemanasan | Fase I · Langkah 1–2 |
+| Kenali Hubungan | Fase II · Langkah 3 |
+| Lab Sudut | Fase II · Langkah 4 |
+| Contoh Bertahap | Fase II · Langkah 5 |
+| Latihan | Fase III · Langkah 6 |
+| Misi Dunia Nyata | Penerapan (transendensi) |
+| Progres | Refleksi + evaluasi 7 aspek (langkah yang belum dikerjakan ditautkan ke menunya) |
+
 Setelah langkah 6 ada **Refleksi** (komponen analisis–perencanaan–refleksi dalam *learning activity*, hlm. 65 & 70) dan **Evaluasi**.
 
 Tugas Fase I **orisinal** (tema sudut), bukan salinan Instrumental Enrichment yang berhak cipta. Cara ini mengikuti buku sendiri, yang memakai tugas "serupa secara konsep, berbeda secara grafis" (hlm. 91).
 
 ## 3. Busu sebagai mediator (AI tutor)
 
-1. **Petunjuk bertahap offline** (3 tingkat per langkah, di `content/rmt/rmt.json`). Tingkat 3 baru terbuka setelah siswa mencoba.
-2. **Busu AI daring (Grok, xAI)** bila peneliti mengizinkan dan ada internet:
+1. **Petunjuk bertahap offline** di setiap langkah (3 tingkat, di `content/rmt/rmt.json`). Tingkat 3 baru terbuka setelah siswa mencoba. Di bawahnya ada tautan "💬 Masih bingung? Tanya Busu".
+2. **Busu AI daring (Grok, xAI) — hanya di fitur Tanya Busu** (v0.7), bila peneliti mengizinkan dan ada internet:
    - Peramban mengirim permintaan ke server `api/tutor.ts` (Vercel Edge). **API key hanya ada di environment variable server** (`XAI_API_KEY`, model di `XAI_MODEL`).
    - Instruksi sistem (`api/_core.ts`) menetapkan Busu sebagai mediator MLE: maksimal 3 kalimat + 1 pertanyaan pemantik, meminta bukti logis, dan **dilarang memberi jawaban akhir bila siswa belum mencoba**.
-   - Konteks yang dikirim: hubungan sudut, langkah RMT, teks tugas, usaha siswa, dan maksimal 8 giliran percakapan. Kode siswa, email, dan nomor HP dihapus otomatis. **Nama dan kode siswa tidak dikirim.**
-   - Bila AI tidak tersedia, Busu otomatis kembali ke petunjuk offline.
+   - Konteks yang dikirim: pertanyaan siswa, apakah ia sudah mencoba (ada pertanyaan sebelumnya), dan maksimal 8 giliran percakapan. Kode siswa, email, dan nomor HP dihapus otomatis. **Nama dan kode siswa tidak dikirim.**
+   - Bila AI tidak tersedia (offline, belum ada API key, atau sakelar mati), Tanya Busu otomatis memakai jawaban offline seperti sebelumnya.
 
 ## 4. Evaluasi (Bab 6)
 
@@ -56,4 +70,4 @@ Ekspor: `rmt_responses.csv` (jejak kerja per langkah) dan `rmt_rubric.csv` (skor
 
 1. Buat akun di console.x.ai, isi saldo, lalu buat API key.
 2. Di Vercel: Project → Settings → Environment Variables. Tambahkan `XAI_API_KEY` (dan opsional `XAI_MODEL`, bawaan `grok-4`; sesuaikan dengan model yang tersedia di akun). Lalu Redeploy.
-3. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring (Grok)**. Matikan bila izin orang tua belum ada.
+3. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring (Grok) di Tanya Busu**. Matikan bila izin orang tua belum ada.

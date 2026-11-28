@@ -1,10 +1,10 @@
 /**
- * Inti tutor AI Busu (murni, tanpa jaringan) — dipakai oleh api/tutor.ts dan diuji di src/test.
+ * Inti Busu AI di fitur Tanya Busu (murni, tanpa jaringan) — dipakai oleh api/tutor.ts dan diuji di src/test.
  * Busu bertindak sebagai MEDIATOR (Feuerstein; Kinard & Kozulin 2008), bukan pemberi jawaban.
  * Berkas berawalan "_" tidak dijadikan endpoint oleh Vercel.
  */
 
-export type TutorRelation = 'supplementary' | 'complementary' | 'vertical';
+export type TutorRelation = 'supplementary' | 'complementary' | 'vertical' | 'general';
 
 export interface TutorTurn {
   role: 'user' | 'assistant';
@@ -13,7 +13,7 @@ export interface TutorTurn {
 
 export interface TutorRequest {
   relation: TutorRelation;
-  /** 1–6 = langkah RMT, 7 = refleksi */
+  /** 0 = Tanya Busu umum, 1–6 = langkah RMT, 7 = refleksi */
   step: number;
   stepTitle: string;
   /** apa yang sedang dikerjakan siswa (teks tugas dari aplikasi) */
@@ -30,9 +30,11 @@ const RELATION_NAME: Record<TutorRelation, string> = {
   supplementary: 'sudut berpelurus (dua sudut yang membentuk garis lurus, jumlahnya 180°)',
   complementary: 'sudut berpenyiku (dua sudut yang membentuk sudut siku-siku, jumlahnya 90°)',
   vertical: 'sudut bertolak belakang (dua sudut berhadapan pada dua garis berpotongan, sama besar)',
+  general: 'garis dan sudut, khususnya hubungan antar sudut: berpelurus (jumlah 180°), berpenyiku (jumlah 90°), dan bertolak belakang (sama besar)',
 };
 
 const STEP_FOCUS: Record<number, string> = {
+  0: 'Tanya Busu — siswa bertanya bebas tentang materi. Bantu ia memahami lewat pertanyaan pemantik dan alat berpikir; bila ia mengetik soal, bimbing langkah demi langkah tanpa langsung memberi hasil akhir.',
   1: 'Fase I, Langkah 1 — siswa mengenali bagian-bagian model gambar sudut (struktur) dan kegunaannya (fungsi) sebagai alat berpikir umum.',
   2: 'Fase I, Langkah 2 — siswa memakai alat berpikir untuk membandingkan dua gambar berdasarkan aspek tertentu dan menjelaskan proses berpikirnya.',
   3: 'Fase II, Langkah 3 — siswa membangun konsep dari pengalaman dan bahasa sehari-hari menuju istilah matematika.',
@@ -59,9 +61,9 @@ export function parseRequest(body: unknown): TutorRequest | null {
   if (!body || typeof body !== 'object') return null;
   const b = body as Record<string, unknown>;
   const relation = b.relation;
-  if (relation !== 'supplementary' && relation !== 'complementary' && relation !== 'vertical') return null;
+  if (relation !== 'supplementary' && relation !== 'complementary' && relation !== 'vertical' && relation !== 'general') return null;
   const step = Number(b.step);
-  if (!Number.isInteger(step) || step < 1 || step > 7) return null;
+  if (!Number.isInteger(step) || step < 0 || step > 7) return null;
   const question = str(b.question, LIMITS.question).trim();
   if (!question) return null;
   const history: TutorTurn[] = Array.isArray(b.history)

@@ -7,6 +7,8 @@ import { MascotBubble } from '../components/mascot/MascotBubble';
 import { Busu } from '../components/mascot/Busu';
 import { RELATIONS, RELATION_LABEL, RELATION_SYMBOL, type Relation } from '../domain/geometry/relation';
 import { logEvent, recordAttempt } from '../data/log';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
 
 const data = ConceptsSchema.parse(raw);
 const QUIZ_COUNT = data.cards.filter((c) => c.kind === 'quiz').length;
@@ -18,7 +20,7 @@ const REL_VAR: Record<Relation, string> = {
 };
 
 /** Kenali Hubungan (F3): satu kartu per layar; langkah tersimpan di URL agar tombol back Android bekerja. */
-export function KenaliPage() {
+function KenaliMain() {
   const [params, setParams] = useSearchParams();
   const total = data.cards.length + 1; // + layar penutup
   const step = Math.min(Math.max(Number(params.get('langkah') ?? 0) || 0, 0), total - 1);
@@ -211,6 +213,7 @@ function DoneView({ score }: { score: number }) {
         {great ? 'Hebat! Kamu sudah bisa membedakan ketiga hubungan sudut.' : 'Bagus! Coba ulangi sekali lagi supaya makin yakin.'}
       </p>
       <div className="mt-2 flex w-full max-w-sm flex-col gap-3">
+        <RmtEntry to="/kenali?rmt=1" label="Fase II · Langkah 3" desc="Dari kata sehari-hari ke konsep" />
         <Link to="/lab" className="btn-primary">
           Coba di Lab Sudut 🧪
         </Link>
@@ -225,4 +228,11 @@ function DoneView({ score }: { score: number }) {
       </div>
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function KenaliPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[3]} />;
+  return <KenaliMain />;
 }

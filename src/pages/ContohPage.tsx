@@ -11,6 +11,8 @@ import { figureFor, makePair, solvePair, type PairProblem } from '../domain/prob
 import type { SolveStepKind } from '../domain/algebra/linear';
 import type { KahpPhase } from '../app/strings';
 import { logEvent } from '../data/log';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
 
 const data = WorkedSchema.parse(raw);
 
@@ -28,7 +30,7 @@ const PHASE_OF: Record<SolveStepKind | 'identify', KahpPhase> = {
  * Contoh Bertahap (F5): contoh lengkap dibuka satu langkah per ketukan (P1, P8),
  * lalu soal kembar dikerjakan siswa sebagai soal melengkapi (P5 fading).
  */
-export function ContohPage() {
+function ContohMain() {
   const [params, setParams] = useSearchParams();
   const idx = Math.min(Math.max(Number(params.get('contoh') ?? 0) || 0, 0), data.examples.length);
   const stage = params.get('tahap') === 'coba' ? 'coba' : 'lihat';
@@ -153,6 +155,7 @@ function DoneView() {
       <p className="text-2xl font-bold">Semua contoh selesai!</p>
       <p className="text-ink-muted">Kamu sudah berlatih Kenali, Aturan, Hitung, dan Periksa.</p>
       <div className="mt-2 flex w-full max-w-sm flex-col gap-3">
+        <RmtEntry to="/contoh?rmt=1" label="Fase II · Langkah 5" desc="Kotak alat matematika" />
         <Link to="/" className="btn-primary">
           Kembali ke Peta Belajar
         </Link>
@@ -162,4 +165,11 @@ function DoneView() {
       </div>
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function ContohPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[5]} />;
+  return <ContohMain />;
 }

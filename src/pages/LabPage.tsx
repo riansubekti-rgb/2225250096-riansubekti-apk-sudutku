@@ -5,6 +5,9 @@ import { RELATIONS, RELATION_LABEL, RELATION_SYMBOL, partnerAngle, type Relation
 import { snapClamp, type FigureSpec } from '../domain/geometry/figure';
 import { tick } from '../platform/haptics';
 import { logEvent } from '../data/log';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
+import { useSearchParams } from 'react-router-dom';
 
 const REL_VAR: Record<Relation, string> = {
   supplementary: 'var(--rel-sup)',
@@ -27,7 +30,7 @@ function specOf(rel: Relation, a: number): FigureSpec {
 }
 
 /** Lab Sudut (F4, DS01): seret garis, besar sudut berubah langsung di gambar. */
-export function LabPage() {
+function LabMain() {
   const [rel, setRel] = useState<Relation>('supplementary');
   const [angles, setAngles] = useState(START);
   const [snap5, setSnap5] = useState(false);
@@ -126,6 +129,14 @@ export function LabPage() {
       <MascotBubble mood="happy" size={52}>
         {TIP[rel]}
       </MascotBubble>
+      <RmtEntry to="/lab?rmt=1" label="Fase II · Langkah 4" desc="Temukan polanya dengan tabel" />
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function LabPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[4]} />;
+  return <LabMain />;
 }

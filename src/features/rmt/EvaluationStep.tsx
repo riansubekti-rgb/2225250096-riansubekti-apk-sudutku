@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { MascotBubble } from '../../components/mascot/MascotBubble';
 import { computeRubric, type StepSummaries } from '../../domain/rmt/rubric';
 import type { Relation } from '../../domain/geometry/relation';
@@ -24,13 +23,11 @@ export function EvaluationStep({
   relation,
   summaries,
   save,
-  onRestart,
 }: {
   relation: Relation;
   summaries: StepSummaries;
   /** simpan rubrik? (false bila sudah tersimpan untuk pengerjaan ini) */
   save: boolean;
-  onRestart: () => void;
 }) {
   const rubric = useMemo(() => computeRubric(summaries, relContent(relation).step3.keywords), [relation, summaries]);
   const saved = useRef(false);
@@ -71,12 +68,6 @@ export function EvaluationStep({
         </div>
       )}
       <p className="text-xs text-ink-muted">Bintang ini perkiraan otomatis. Gurumu bisa memberi penilaian akhir.</p>
-      <button type="button" className="btn-secondary" onClick={onRestart}>
-        Ulangi hubungan ini
-      </button>
-      <Link to="/rmt" className="btn-primary">
-        Pilih hubungan lain
-      </Link>
     </section>
   );
 }

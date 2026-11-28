@@ -25,7 +25,7 @@ export interface Step {
 }
 
 export interface Answer {
-  kind: 'kb' | 'equation' | 'partner' | 'fallback';
+  kind: 'kb' | 'equation' | 'partner' | 'fallback' | 'ai';
   id: string;
   mood: string;
   text: string;

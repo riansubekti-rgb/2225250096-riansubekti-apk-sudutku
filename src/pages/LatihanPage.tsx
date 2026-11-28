@@ -18,6 +18,9 @@ import { isTestItem } from '../data/exclusions';
 import { db } from '../data/db';
 import { useSession } from '../data/session';
 import { logEvent } from '../data/log';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
+import { useSearchParams } from 'react-router-dom';
 
 const { templates } = TemplatesSchema.parse(raw);
 /** ≈ 4–6 soal per set, lalu skala Paas (prd.md F9). */
@@ -48,7 +51,7 @@ interface Current {
 }
 
 /** Latihan adaptif (F6): soal dipilih & bantuan diatur oleh model penguasaan (architecture.md §6). */
-export function LatihanPage() {
+function LatihanMain() {
   const sessionId = useSession((s) => s.sessionId);
   const [mastery, setMastery] = useState<MasteryRec[] | null>(null);
   const [phase, setPhase] = useState<'solve' | 'rate' | 'summary'>('solve');
@@ -134,6 +137,7 @@ export function LatihanPage() {
           >
             Set berikutnya →
           </button>
+          <RmtEntry to="/latihan?rmt=1" label="Fase III · Langkah 6" desc="Latihan memilih alat & memberi bukti logis" />
           <Link to="/" className="btn-secondary">
             Kembali ke Peta Belajar
           </Link>
@@ -192,4 +196,11 @@ export function LatihanPage() {
       )}
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function LatihanPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[6]} />;
+  return <LatihanMain />;
 }

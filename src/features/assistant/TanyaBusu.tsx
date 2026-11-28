@@ -6,6 +6,8 @@ import { Busu, type BusuMood } from '../../components/mascot/Busu';
 import { useSpeech } from '../../components/mascot/useSpeech';
 import { AngleFigure } from '../../figure2d/AngleFigure';
 import { logEvent } from '../../data/log';
+import { getResearch } from '../../data/research';
+import { askTutor, isOnline, type TutorTurn } from '../../platform/tutor';
 
 const data = TanyaSchema.parse(raw);
 const kb = data.entries as KbEntry[];
@@ -76,9 +78,13 @@ function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
   );
 }
 
+/** Setelah server menjawab "belum diatur", jangan coba lagi di sesi ini. */
+let aiUnavailable = false;
+
 /**
- * Tanya Busu: asisten tanya-jawab OFFLINE (bukan AI daring). Pertanyaan tidak dikirim ke mana pun
- * dan tidak disimpan; yang dicatat hanya jenis jawaban (untuk penelitian).
+ * Tanya Busu. Bila peneliti mengizinkan & ada internet → Busu AI (Grok, lewat /api/tutor) sebagai
+ * MEDIATOR RMT (membimbing, tidak langsung memberi hasil akhir). Bila tidak → asisten offline.
+ * Teks pertanyaan tidak disimpan; yang dicatat hanya jenis jawaban (untuk penelitian).
  */
 export function TanyaBusu() {
   const greeting = useMemo<Answer>(
@@ -88,7 +94,14 @@ export function TanyaBusu() {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'busu', a: greeting }]);
   const [input, setInput] = useState('');
   const [thinking, setThinking] = useState(false);
+  const [aiAllowed, setAiAllowed] = useState(false);
+  const [aiTurns, setAiTurns] = useState<TutorTurn[]>([]);
   const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    void getResearch().then((r) => setAiAllowed(r.allowOnlineAI));
+  }, []);
+  const aiOn = aiAllowed && !aiUnavailable && isOnline();
 
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
@@ -100,13 +113,39 @@ export function TanyaBusu() {
     setMsgs((m) => [...m, { from: 'user', text }]);
     setInput('');
     setThinking(true);
-    // jeda singkat agar terasa seperti Busu sedang berpikir
-    window.setTimeout(() => {
+    const offline = () => {
       const a = answer(kb, data.fallback, text);
       setMsgs((m) => [...m, { from: 'busu', a }]);
       setThinking(false);
       void logEvent('ask_busu', { kind: a.kind, answerId: a.id, length: text.length });
-    }, 450);
+    };
+    if (!aiOn) {
+      // jeda singkat agar terasa seperti Busu sedang berpikir
+      window.setTimeout(offline, 450);
+      return;
+    }
+    void askTutor({
+      relation: 'general',
+      step: 0,
+      stepTitle: 'Tanya Busu',
+      task: '',
+      attempt: '',
+      // sudah pernah menjawab pertanyaan Busu sebelumnya = siswa sudah mencoba
+      attempted: aiTurns.some((t) => t.role === 'user'),
+      question: text,
+      history: aiTurns,
+    }).then((res) => {
+      if (!res.ok) {
+        if (res.reason === 'not_configured') aiUnavailable = true;
+        void logEvent('ask_busu_ai', { ok: false, reason: res.reason });
+        offline();
+        return;
+      }
+      setAiTurns((t) => [...t, { role: 'user' as const, content: text }, { role: 'assistant' as const, content: res.text }].slice(-8));
+      setMsgs((m) => [...m, { from: 'busu', a: { kind: 'ai', id: 'ai', mood: 'happy', text: res.text } }]);
+      setThinking(false);
+      void logEvent('ask_busu', { kind: 'ai', answerId: 'ai', length: text.length });
+    });
   };
 
   const submit = (e: FormEvent) => {
@@ -146,7 +185,11 @@ export function TanyaBusu() {
           Kirim
         </button>
       </form>
-      <p className="-mt-1 pb-1 text-center text-xs text-ink-muted">Busu menjawab dari HP ini. Pertanyaanmu tidak dikirim ke mana pun.</p>
+      <p className="-mt-1 pb-1 text-center text-xs text-ink-muted">
+        {aiOn
+          ? '✨ Busu AI aktif. Pertanyaanmu dikirim tanpa nama/kode. Jangan tulis nama lengkap atau nomor HP.'
+          : 'Busu menjawab dari HP ini. Pertanyaanmu tidak dikirim ke mana pun.'}
+      </p>
     </div>
   );
 }

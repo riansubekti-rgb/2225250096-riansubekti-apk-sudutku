@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.7.0] — 2026-11-28 — RMT di dalam menu, Busu AI di Tanya Busu
+
+### Diubah
+- Halaman `/rmt` dan kartu *Belajar Berpikir Teliti* **dihapus**. Langkah RMT kini ada di menu yang sudah ada: Pemanasan (Fase I · L1–2), Kenali (L3), Lab (L4), Contoh (L5), Latihan (Fase III · L6), Misi (transendensi), Progres (refleksi & evaluasi 7 aspek). Kartu menu di Peta Belajar menampilkan label 🧠.
+- **Busu AI (Grok) dipindah ke Tanya Busu**: menjawab sebagai mediator (tidak memberi jawaban akhir sebelum siswa mencoba); bila offline/tidak tersedia, kembali ke jawaban offline. Di langkah RMT tinggal petunjuk offline bertahap + tautan ke Tanya Busu.
+- Data RMT lama tetap terbaca (tabel `rmt` tidak berubah).
+- Tes: 172 unit, 22 E2E.
+
 ## [0.6.0] — 2026-11-28 — Model Rigorous Mathematical Thinking (RMT) + Busu AI (Grok)
 
 ### Ditambahkan

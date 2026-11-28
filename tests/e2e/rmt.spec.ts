@@ -7,32 +7,21 @@ async function numpad(page: Page, value: number) {
   await page.getByRole('button', { name: 'Cek' }).click();
 }
 
-const next = (page: Page) => page.getByRole('button', { name: /Lanjut ke|Lihat evaluasiku/ }).click();
+const next = (page: Page) => page.getByRole('button', { name: /^(Lanjut ke langkah berikutnya →|Selesai →)$/ }).click();
 
-test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI sebagai mediator', async ({ page }) => {
-  // Tiruan server Grok: periksa bahwa kode siswa tidak terkirim & konteks langkah ikut dikirim.
-  const sent: Record<string, unknown>[] = [];
-  await page.route('**/api/tutor', async (route) => {
-    sent.push(route.request().postDataJSON() as Record<string, unknown>);
-    await route.fulfill({ json: { text: 'Coba lihat gambarnya. Ada garis apa saja? Apa buktinya?' } });
-  });
-
+test('RMT di dalam menu: Pemanasan (Fase I) → Kenali → Lab → Contoh → Latihan (Fase III) → Progres (refleksi & evaluasi)', async ({ page }) => {
   await loginNew(page, RAKA, 'Raka');
-  await page.getByRole('link', { name: /Belajar Berpikir Teliti/ }).click();
-  await expect(page.getByText('Pilih materi')).toBeVisible();
-  await page.getByRole('link', { name: /supplementary/ }).click();
+  await expect(page.getByText('🧠 Fase I · Langkah 1–2')).toBeVisible();
+  await expect(page.getByText('🧠 Fase III · Langkah 6')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Belajar Berpikir Teliti/ })).toHaveCount(0);
 
+  await page.goto('/pemanasan?rmt=1');
+  await expect(page.getByRole('tab', { name: /Berpelurus/ })).toHaveAttribute('aria-selected', 'true');
   // Fase I · Langkah 1
   await expect(page.getByRole('heading', { name: 'Kenali modelnya' })).toBeVisible();
   await expect(page.getByText(/Tujuan:/)).toBeVisible();
   await page.getByRole('button', { name: 'Minta petunjuk' }).click();
   await expect(page.getByText(/Petunjuk 1:/)).toBeVisible();
-  await page.getByLabel('Tanya Busu AI tentang langkah ini').fill(`kodeku ${RAKA.slice(0, 3)}-${RAKA.slice(3)}, ini apa?`);
-  await page.getByRole('button', { name: 'Tanya', exact: true }).click();
-  await expect(page.getByText(/Ada garis apa saja\?/)).toBeVisible();
-  expect(sent[0]).toMatchObject({ relation: 'supplementary', step: 1, attempted: false });
-  expect(JSON.stringify(sent[0])).not.toContain(RAKA);
-
   for (const t of ['Ada garis lurus', 'Ada sinar yang membagi garis lurus menjadi dua sudut', 'Kedua sudut punya titik sudut yang sama'])
     await page.getByLabel(t).check();
   await page.getByRole('radio', { name: /dua sudut bersama-sama membentuk satu garis lurus/ }).click();
@@ -54,7 +43,9 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   await page.getByLabel(/Bagaimana caramu membandingkan/).fill('aku lihat garis lurus dulu karena itu ciri penting');
   await page.getByRole('button', { name: 'Periksa jawabanku' }).click();
   await next(page);
+  await expect(page.getByText(/Langkah 1 & 2 untuk berpelurus sudah selesai/)).toBeVisible();
 
+  await page.goto('/kenali?rmt=1');
   // Fase II · Langkah 3
   await expect(page.getByRole('heading', { name: 'Dari kata sehari-hari ke konsep' })).toBeVisible();
   await page.getByLabel(/apa arti kata "lurus"/).fill('tidak bengkok');
@@ -63,6 +54,8 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   await page.getByLabel(/Jelaskan sudut berpelurus/).fill('dua sudut di garis lurus jumlahnya 180 derajat');
   await page.getByRole('button', { name: 'Simpan penjelasanku' }).click();
   await next(page);
+
+  await page.goto('/lab?rmt=1');
 
   // Fase II · Langkah 4 — tabel & konservasi ketetapan
   await expect(page.getByRole('heading', { name: 'Temukan polanya' })).toBeVisible();
@@ -79,6 +72,8 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   await page.getByRole('button', { name: 'Periksa temuanku' }).click();
   await next(page);
 
+  await page.goto('/contoh?rmt=1');
+
   // Fase II · Langkah 5 — alat khusus matematika
   await expect(page.getByRole('heading', { name: 'Kotak alat matematika' })).toBeVisible();
   await numpad(page, 110);
@@ -90,6 +85,8 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   await page.getByRole('button', { name: 'Alat berikutnya →' }).click();
   await page.getByRole('radio', { name: 'a + b = 180°' }).click();
   await next(page);
+
+  await page.goto('/latihan?rmt=1');
 
   // Fase III · Langkah 6 — pilih alat, jawab, bukti logis
   await expect(page.getByRole('heading', { name: 'Latihan dengan alat' })).toBeVisible();
@@ -104,6 +101,9 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   }
   await next(page);
 
+  await page.goto('/progres');
+  await page.getByRole('link', { name: /Refleksi & evaluasi/ }).click();
+
   // Refleksi
   await page.getByRole('radio', { name: 'Soal 2' }).click();
   await page.getByLabel(/Mengapa soal itu sulit/).fill('karena ada x di dua sudut jadi harus digabung dulu');
@@ -117,6 +117,6 @@ test('RMT: 3 fase · 6 langkah · refleksi · evaluasi (berpelurus), Busu AI seb
   await expect(page.getByLabel('3 dari 3')).toHaveCount(7);
 
   // Kemajuan tersimpan
-  await page.goto('/rmt');
-  await expect(page.getByRole('link', { name: /✓ Selesai: supplementary/ })).toBeVisible();
+  await page.goto('/pemanasan?rmt=1');
+  await expect(page.getByRole('tab', { name: /✓ Berpelurus/ })).toBeVisible();
 });

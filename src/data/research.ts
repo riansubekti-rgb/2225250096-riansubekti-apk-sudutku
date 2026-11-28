@@ -11,7 +11,7 @@ export interface ResearchState {
   meeting: number;
   /** Siswa boleh membuat kode sendiri di halaman Masuk (D23). */
   allowSelfCode: boolean;
-  /** Busu boleh memakai AI daring (Grok) di Belajar RMT bila ada internet (D24). */
+  /** Tanya Busu boleh memakai AI daring (Grok) bila ada internet (D24). */
   allowOnlineAI: boolean;
 }
 

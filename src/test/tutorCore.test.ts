@@ -7,6 +7,7 @@ describe('inti tutor AI (Grok)', () => {
     expect(parseRequest(null)).toBeNull();
     expect(parseRequest({ ...base, relation: 'parallel' })).toBeNull();
     expect(parseRequest({ ...base, step: 9 })).toBeNull();
+    expect(parseRequest({ ...base, relation: 'general', step: 0 })).not.toBeNull();
     expect(parseRequest({ ...base, question: '   ' })).toBeNull();
   });
 

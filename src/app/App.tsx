@@ -15,7 +15,6 @@ import { ProgresPage } from '../pages/ProgresPage';
 import { KodePage } from '../pages/KodePage';
 import { TanyaPage } from '../pages/TanyaPage';
 import { ProfilPage } from '../pages/ProfilPage';
-import { RmtPage } from '../pages/RmtPage';
 import { AngketPage } from '../pages/AngketPage';
 import { PenelitiPage } from '../pages/PenelitiPage';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
@@ -51,7 +50,6 @@ export function App() {
           <Route path="/kode" element={<KodePage />} />
           <Route path="/tanya" element={<TanyaPage />} />
           <Route path="/profil" element={<ProfilPage />} />
-          <Route path="/rmt" element={<RmtPage />} />
           {ROUTES.filter((r) => r.path !== '/').map((r) => {
             const Page = PAGES[r.path];
             return <Route key={r.path} path={r.path} element={Page ? <Page /> : <PlaceholderPage title={r.title} />} />;

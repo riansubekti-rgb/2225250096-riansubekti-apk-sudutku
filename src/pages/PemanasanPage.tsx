@@ -7,11 +7,13 @@ import { MascotBubble } from '../components/mascot/MascotBubble';
 import { Busu } from '../components/mascot/Busu';
 import { NumPad } from '../components/NumPad';
 import { logEvent, recordAttempt } from '../data/log';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
 
 const data = WarmupSchema.parse(raw);
 
 /** Pemanasan (F2): kartu istilah dasar lalu cek prasyarat; jawaban salah → kartu remedial singkat. */
-export function PemanasanPage() {
+function PemanasanMain() {
   const [params, setParams] = useSearchParams();
   const total = data.cards.length + data.checks.length + 1;
   const step = Math.min(Math.max(Number(params.get('langkah') ?? 0) || 0, 0), total - 1);
@@ -129,9 +131,19 @@ function Done({ correct }: { correct: number }) {
       <Busu mood="cheer" size={130} />
       <p className="text-2xl font-bold">Pemanasan selesai!</p>
       <p className="text-ink-muted">Kamu siap mengenal hubungan antar sudut.</p>
+      <div className="w-full max-w-sm">
+        <RmtEntry to="/pemanasan?rmt=1" label="Fase I · Langkah 1–2" desc="Asah alat berpikir: kenali model & bandingkan" />
+      </div>
       <Link to="/kenali" className="btn-primary mt-2 w-full max-w-sm">
         Lanjut ke Kenali Hubungan →
       </Link>
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function PemanasanPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[1, 2]} />;
+  return <PemanasanMain />;
 }

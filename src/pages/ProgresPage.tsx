@@ -5,6 +5,9 @@ import { loadProgress } from '../features/progress/progress';
 import { RELATIONS, RELATION_LABEL, type Relation } from '../domain/geometry/relation';
 import { findMastery, masteryStatus, type KC, type MasteryRec, type MasteryStatus } from '../domain/learner/mastery';
 import { MascotBubble } from '../components/mascot/MascotBubble';
+import { RmtSection } from '../features/rmt/RmtSection';
+import { RmtEntry } from '../features/rmt/RmtEntry';
+import { useSearchParams } from 'react-router-dom';
 
 const data = BadgesSchema.parse(raw);
 const KCS: KC[] = ['KC_IDENTIFY', 'KC_RULE', 'KC_NUMERIC', 'KC_ALGEBRA'];
@@ -20,7 +23,7 @@ const STATUS: Record<MasteryStatus, { text: string; dots: number }> = {
 };
 
 /** Progres & lencana (F11): bahasa sederhana, tanpa papan peringkat (D8). */
-export function ProgresPage() {
+function ProgresMain() {
   const [state, setState] = useState<{ mastery: MasteryRec[]; earned: Set<string> } | null>(null);
   useEffect(() => {
     void loadProgress().then(setState);
@@ -32,6 +35,7 @@ export function ProgresPage() {
       <MascotBubble mood="happy">
         Kamu sudah mengumpulkan {state.earned.size} dari {data.badges.length} lencana. Terus semangat!
       </MascotBubble>
+      <RmtEntry to="/progres?rmt=1" label="Refleksi & evaluasi" desc="Renungkan & nilai cara berpikirmu (7 aspek)" />
 
       <section aria-label="Lencana" className="grid grid-cols-3 gap-2">
         {data.badges.map((b) => {
@@ -79,4 +83,11 @@ export function ProgresPage() {
       ))}
     </div>
   );
+}
+
+/** Menu ini juga menjalankan bagian model RMT-nya (Kinard & Kozulin, 2008) lewat ?rmt=1. */
+export function ProgresPage() {
+  const [params] = useSearchParams();
+  if (params.get('rmt')) return <RmtSection steps={[7]} evaluate />;
+  return <ProgresMain />;
 }

@@ -59,12 +59,12 @@ export async function saveRubric(relation: Relation, rubric: Rubric): Promise<vo
   await saveRmt(relation, 8, 'rubric', rubric);
 }
 
-/** Mulai ulang satu hubungan: data lama TETAP disimpan untuk penelitian, hanya ditandai. */
-export async function restartRmt(relation: Relation): Promise<void> {
+/** Mulai ulang langkah tertentu: data lama TETAP disimpan untuk penelitian, hanya ditandai. */
+export async function restartRmt(relation: Relation, steps: number[]): Promise<void> {
   const a = active();
   if (!a) return;
   const rows = await db.rmt.where('profileId').equals(a.profileId).toArray();
   await db.transaction('rw', db.rmt, async () => {
-    for (const r of rows) if (r.relation === relation && r.taskId === 'summary') await db.rmt.update(r.id, { taskId: 'summary-old' });
+    for (const r of rows) if (r.relation === relation && r.taskId === 'summary' && steps.includes(r.step)) await db.rmt.update(r.id, { taskId: 'summary-old' });
   });
 }
