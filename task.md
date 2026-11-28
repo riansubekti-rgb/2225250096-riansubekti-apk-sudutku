@@ -122,6 +122,7 @@
 - [x] 7.23a Lembar izin orang tua mencakup AI daring (privasi-dan-persetujuan.md §C)
 - [x] 7.26 Ganti AI ke Groq gratis (GROQ_API_KEY), fallback model & batas gratis
 - [x] 7.27 Ganti AI ke OpenRouter (openrouter/free, data_collection: deny)
+- [x] 7.28 Server tutor lokal (Vite) + .env.local untuk OPENROUTER_API_KEY
 - [ ] 7.23 Deploy Vercel + isi OPENROUTER_API_KEY, uji Busu AI di HP sungguhan
 - [x] 7.24a Lembar validasi ahli RMT dibangkitkan: content/rmt/REVIEW-rmt.md
 - [ ] 7.24 Validasi konten RMT & rubrik oleh ahli/dosen (isi content/rmt/REVIEW-rmt.md)

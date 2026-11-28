@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+### Ditambahkan
+- Busu AI bisa dicoba di laptop/HP lewat Wi-Fi sebelum deploy: `api/tutor.ts` ikut dijalankan oleh `npm run dev`/`preview`; kunci di `.env.local` (tidak di-commit).
+
 ## [0.7.2] — 2026-11-28 — Busu AI lewat OpenRouter
 
 ### Diubah

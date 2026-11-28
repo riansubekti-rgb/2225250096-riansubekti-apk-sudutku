@@ -3,6 +3,8 @@ import { RAKA, SINTA } from './codes';
 import { loginNew } from './helpers';
 
 test('Tanya Busu: menjawab konsep, menghitung, dan jujur bila tidak tahu', async ({ page }) => {
+  // Jawaban offline: AI dianggap belum diatur (walau .env.local di laptop berisi kunci).
+  await page.route('**/api/tutor', (route) => route.fulfill({ status: 503, json: { error: 'not_configured' } }));
   await loginNew(page, RAKA, 'Raka');
   await page.getByRole('link', { name: /Tanya Busu/ }).click();
 

@@ -72,5 +72,6 @@ Penyedia: **OpenRouter** (openrouter.ai), atas permintaan peneliti (v0.7.2). Mod
 
 1. Buka openrouter.ai → **Sign in** (bisa dengan Google/GitHub) → **Keys** → **Create Key** → salin kuncinya. Tidak perlu isi saldo untuk model gratis (batas harian kecil; isi saldo sekali ±$10 menaikkan batas harian model gratis menurut ketentuan OpenRouter).
 2. Di openrouter.ai → **Settings → Privacy**: biarkan opsi melatih/mencatat prompt **mati**.
-3. Di Vercel: Project → Settings → Environment Variables. Tambahkan `OPENROUTER_API_KEY` = kunci tadi. Opsional: `OPENROUTER_MODEL` (mis. nama model `…:free` tertentu) dan `OPENROUTER_DATA_COLLECTION=allow` (**jangan** dipakai kecuali disetujui dosen dan orang tua). Lalu Redeploy.
-4. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring di Tanya Busu**. Matikan bila izin orang tua belum ada.
+3. **Di laptop (uji coba lewat Wi-Fi):** buka file `.env.local` di folder proyek, tempel kunci setelah `OPENROUTER_API_KEY=`, simpan, lalu jalankan ulang `npm run preview -- --host` (atau `npm run dev -- --host`). File ini tidak ikut ke GitHub dan kuncinya tidak pernah masuk ke kode peramban; `api/tutor.ts` dijalankan oleh server lokal Vite.
+4. **Di Vercel (online):** Project → Settings → Environment Variables. Tambahkan `OPENROUTER_API_KEY` = kunci tadi. Opsional: `OPENROUTER_MODEL` (mis. nama model `…:free` tertentu) dan `OPENROUTER_DATA_COLLECTION=allow` (**jangan** dipakai kecuali disetujui dosen dan orang tua). Lalu Redeploy.
+5. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring di Tanya Busu**. Matikan bila izin orang tua belum ada.
