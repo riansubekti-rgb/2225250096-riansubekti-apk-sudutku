@@ -45,6 +45,15 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 > 4. Anak saya boleh berhenti kapan saja tanpa konsekuensi terhadap nilai sekolah.
 > 5. Jika memakai HP pribadi, aplikasi dapat dihapus setelah penelitian (Chrome › Setelan › Setelan situs › hapus data situs SudutKu).
 >
+> **Tambahan: Busu AI daring (fitur *Tanya Busu*)**
+>
+> Aplikasi memiliki fitur tanya-jawab dengan maskot Busu. Jika ada internet, pertanyaan anak dapat dijawab oleh kecerdasan buatan (AI) Grok milik perusahaan xAI (Amerika Serikat). AI ini diatur untuk **menuntun anak berpikir, bukan memberikan jawaban langsung**, dan hanya membahas materi sudut.
+> - Yang dikirim ke xAI hanya **teks pertanyaan anak** tentang materi sudut. Nama, kode siswa, nomor HP, dan email **tidak dikirim**; bila terketik, aplikasi menghapusnya otomatis.
+> - Percakapan tidak disimpan oleh aplikasi SudutKu.
+> - Tanpa izin ini, anak tetap bisa memakai Tanya Busu dengan jawaban offline (tanpa AI).
+>
+> Untuk fitur AI daring: ☐ **mengizinkan** ☐ **tidak mengizinkan**
+>
 > ……………, ……………… 2026
 > Tanda tangan orang tua/wali: ………………… Nama jelas: …………………
 

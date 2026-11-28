@@ -119,8 +119,10 @@
 - [x] 7.21 D23: siswa membuat kode sendiri + sakelar peneliti + profiles.csv
 - [x] 7.22 D24: model RMT (3 fase · 6 langkah, MLE, alat psikologis, rubrik 7 aspek) + Busu AI Grok (api/tutor.ts) — lihat rmt.md
 - [x] 7.25 Revisi: RMT menempel di menu yang ada (tanpa halaman /rmt), Busu AI hanya di Tanya Busu
-- [ ] 7.23 Isi XAI_API_KEY di Vercel, uji Busu AI di HP sungguhan, perbarui lembar izin orang tua (AI daring)
-- [ ] 7.24 Validasi konten RMT (content/rmt/rmt.json) & rubrik oleh ahli/dosen
+- [x] 7.23a Lembar izin orang tua mencakup AI daring (privasi-dan-persetujuan.md §C)
+- [ ] 7.23 Deploy Vercel + isi XAI_API_KEY, uji Busu AI di HP sungguhan
+- [x] 7.24a Lembar validasi ahli RMT dibangkitkan: content/rmt/REVIEW-rmt.md
+- [ ] 7.24 Validasi konten RMT & rubrik oleh ahli/dosen (isi content/rmt/REVIEW-rmt.md)
 - [ ] 7.14 Validasi isi Tanya Busu & kalimat Busu oleh peneliti/ahli (lihat content/REVIEW-konten.md §5b)
 
 ## Fase 8 — Mutu & Rilis
