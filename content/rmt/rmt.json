@@ -1,0 +1,326 @@
+{
+  "version": "0.1.0-draft",
+  "note": "DRAF disusun AI berdasarkan Kinard & Kozulin (2008) Rigorous Mathematical Thinking, Bab 3–6. Tugas Fase I ORISINAL (bukan salinan Instrumental Enrichment Feuerstein — hak cipta), serupa secara konsep sebagaimana dilakukan buku itu sendiri (hlm. 91). Perlu validasi ahli.",
+  "intro": {
+    "title": "Belajar Berpikir Teliti (RMT)",
+    "lead": "Pilih satu hubungan sudut. Kamu akan melewati 3 fase dan 6 langkah bersama Busu sebagai pendamping.",
+    "phases": [
+      { "id": "I", "title": "Fase I · Mengasah alat berpikir", "steps": [1, 2] },
+      { "id": "II", "title": "Fase II · Membangun konsep", "steps": [3, 4, 5] },
+      { "id": "III", "title": "Fase III · Berlatih memakai alat", "steps": [6] }
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "phase": "I",
+      "title": "Kenali modelnya",
+      "goal": "Mengenali bagian-bagian gambar sudut dan kegunaannya.",
+      "meaning": "Gambar ini adalah alat berpikir. Kalau kamu tahu bagian dan gunanya, kamu bisa memakainya untuk soal apa pun.",
+      "transcend": "Di mana lagi kamu melihat bentuk seperti ini? Coba ingat jarum jam, gunting, atau pojok meja."
+    },
+    {
+      "step": 2,
+      "phase": "I",
+      "title": "Bandingkan dan jelaskan",
+      "goal": "Membandingkan dua gambar berdasarkan aspek tertentu, lalu menjelaskan caramu berpikir.",
+      "meaning": "Membandingkan membuatmu menemukan ciri penting. Ciri penting itulah yang membedakan satu hubungan sudut dari yang lain.",
+      "transcend": "Kamu juga membandingkan saat memilih barang di toko: dilihat dari harga, ukuran, atau warna. Caranya sama!"
+    },
+    {
+      "step": 3,
+      "phase": "II",
+      "title": "Dari kata sehari-hari ke konsep",
+      "goal": "Menghubungkan kata yang biasa kamu pakai dengan konsep matematika.",
+      "meaning": "Konsep matematika lebih mudah dipahami kalau berangkat dari hal yang sudah kamu kenal.",
+      "transcend": "Bahasa matematika itu seperti bahasa baru: kata sehari-hari diberi arti yang lebih tepat."
+    },
+    {
+      "step": 4,
+      "phase": "II",
+      "title": "Temukan polanya",
+      "goal": "Menemukan apa yang berubah dan apa yang tetap, lalu merumuskan aturannya sendiri.",
+      "meaning": "Aturan matematika tidak jatuh dari langit. Aturan ditemukan dari pola yang selalu tetap.",
+      "transcend": "Ilmuwan juga bekerja begini: mencatat data di tabel, lalu mencari yang tetap di tengah perubahan."
+    },
+    {
+      "step": 5,
+      "phase": "II",
+      "title": "Kotak alat matematika",
+      "goal": "Memahami bentuk dan guna alat matematika: skema bagian–keseluruhan, tabel, grafik koordinat, dan bahasa matematika.",
+      "meaning": "Setiap alat punya bentuk yang membuatnya berguna. Kalau tahu bentuknya, kamu tahu kapan memakainya.",
+      "transcend": "Tabel dan grafik juga dipakai untuk jadwal pelajaran, data cuaca, dan hasil pertandingan."
+    },
+    {
+      "step": 6,
+      "phase": "III",
+      "title": "Latihan dengan alat",
+      "goal": "Memilih alat yang tepat, menyelesaikan soal, dan memberi alasan yang logis.",
+      "meaning": "Yang penting bukan hanya jawaban benar, tetapi alasan dan cara berpikirmu.",
+      "transcend": "Cara berpikir ini juga dipakai tukang kayu, arsitek, dan pembuat rambu jalan."
+    }
+  ],
+  "cognitiveFunctions": [
+    { "id": "label", "name": "Memberi nama & membayangkan", "desc": "Memberi nama sesuatu berdasarkan ciri pentingnya, atau membayangkannya saat mendengar namanya." },
+    { "id": "compare", "name": "Membandingkan", "desc": "Mencari persamaan dan perbedaan berdasarkan satu aspek." },
+    { "id": "search", "name": "Mencari informasi dengan teratur", "desc": "Melihat dengan rencana agar informasinya jelas dan lengkap." },
+    { "id": "constancy", "name": "Melihat yang tetap", "desc": "Menemukan apa yang tetap sama ketika hal lain berubah." },
+    { "id": "analyze", "name": "Mengurai & menyatukan", "desc": "Memecah keseluruhan menjadi bagian, atau menyatukan bagian menjadi keseluruhan." },
+    { "id": "evidence", "name": "Memberi bukti logis", "desc": "Memberi alasan yang masuk akal untuk mendukung jawaban." },
+    { "id": "precise", "name": "Bersikap teliti", "desc": "Fokus dan tepat dalam melihat dan menghitung." }
+  ],
+  "relations": {
+    "supplementary": {
+      "goal": "Memahami dan memakai sifat sudut berpelurus: dua sudut yang membentuk garis lurus, jumlahnya 180°.",
+      "cue": "garis lurus",
+      "rule": "a + b = 180°",
+      "pattern": "Jumlahkan a dan b di setiap baris",
+      "step1": {
+        "figure": { "type": "supplementary", "a": 50, "labels": ["a", "b"] },
+        "attributes": [
+          { "text": "Ada garis lurus", "correct": true },
+          { "text": "Ada sinar yang membagi garis lurus menjadi dua sudut", "correct": true },
+          { "text": "Ada tanda siku ∟", "correct": false },
+          { "text": "Kedua sudut punya titik sudut yang sama", "correct": true },
+          { "text": "Ada dua garis yang saling berpotongan", "correct": false }
+        ],
+        "functionPrompt": "Model ini paling berguna untuk…",
+        "functionOptions": [
+          "melihat bahwa dua sudut bersama-sama membentuk satu garis lurus",
+          "mengukur panjang sebuah garis",
+          "menghitung banyaknya garis"
+        ],
+        "functionAnswer": 0
+      },
+      "step2": {
+        "figA": { "type": "supplementary", "a": 60, "labels": ["a", "b"] },
+        "figB": { "type": "complementary", "a": 30, "labels": ["a", "b"] },
+        "rows": [
+          { "param": "Banyak sudut yang diberi huruf", "answer": "sama" },
+          { "param": "Ada garis lurus yang dibagi dua", "answer": "beda" },
+          { "param": "Ada tanda siku ∟", "answer": "beda" },
+          { "param": "Kedua sudut bersebelahan (berbagi satu sinar)", "answer": "sama" },
+          { "param": "Jumlah kedua sudut", "answer": "beda" }
+        ]
+      },
+      "step3": {
+        "word": "lurus",
+        "q1": "Dalam kehidupan sehari-hari, apa arti kata \"lurus\"?",
+        "q2": "Sebutkan benda di sekitarmu yang berbentuk garis lurus.",
+        "bridge": "Dalam matematika, garis lurus membentuk sudut 180°. Kalau sebuah sinar membagi garis lurus, terbentuk dua sudut berpelurus. Jumlah keduanya selalu 180°.",
+        "q3": "Jelaskan sudut berpelurus dengan kata-katamu sendiri.",
+        "keywords": ["lurus", "180", "jumlah"]
+      },
+      "step4": {
+        "start": 65,
+        "changeOptions": ["Besar sudut a dan sudut b", "Jumlah a + b"],
+        "changeAnswer": 0,
+        "constantOptions": ["Jumlah a + b", "Besar sudut a"],
+        "constantAnswer": 0,
+        "rulePrompt": "Jadi, a + b selalu sama dengan…",
+        "total": 180
+      },
+      "step5": {
+        "schema": { "whole": 180, "known": 70, "answer": 110, "prompt": "Skema: 180° dibagi menjadi a dan b. Jika b = 70°, berapa a?" },
+        "table": { "colA": "a", "colB": "b", "rows": [[30, 150], [70, 110], [110, null]], "answer": 70 },
+        "graph": { "total": 180, "x": 40, "answer": 140, "prompt": "Pada grafik b = 180 − a, jika a = 40°, berapa b?" },
+        "language": {
+          "sentence": "Jumlah sudut a dan sudut b adalah 180 derajat.",
+          "options": ["a + b = 180°", "a = b", "a + b = 90°"],
+          "answer": 0
+        }
+      },
+      "step6": {
+        "items": [
+          { "id": "rmt-sup-1", "e1": "55", "e2": "x", "goodTools": ["schema", "equation"] },
+          { "id": "rmt-sup-2", "e1": "3x", "e2": "x+20", "goodTools": ["equation"] },
+          { "id": "rmt-sup-3", "e1": "x+30", "e2": "2x", "goodTools": ["equation"] }
+        ],
+        "reasons": [
+          "Kedua sudut membentuk garis lurus, jadi jumlahnya 180°",
+          "Ada tanda siku, jadi jumlahnya 90°",
+          "Kedua sudut terlihat sama besar"
+        ],
+        "reasonAnswer": 0
+      }
+    },
+    "complementary": {
+      "goal": "Memahami dan memakai sifat sudut berpenyiku: dua sudut yang membentuk sudut siku-siku, jumlahnya 90°.",
+      "cue": "tanda siku ∟",
+      "rule": "a + b = 90°",
+      "pattern": "Jumlahkan a dan b di setiap baris",
+      "step1": {
+        "figure": { "type": "complementary", "a": 35, "labels": ["a", "b"] },
+        "attributes": [
+          { "text": "Ada tanda siku ∟", "correct": true },
+          { "text": "Ada sinar di dalam sudut siku-siku", "correct": true },
+          { "text": "Ada garis lurus yang dibagi menjadi dua sudut", "correct": false },
+          { "text": "Kedua sudut punya titik sudut yang sama", "correct": true },
+          { "text": "Ada dua garis yang saling berpotongan", "correct": false }
+        ],
+        "functionPrompt": "Model ini paling berguna untuk…",
+        "functionOptions": [
+          "melihat bahwa dua sudut bersama-sama membentuk satu sudut siku-siku",
+          "mengukur panjang sebuah garis",
+          "menghitung banyaknya titik"
+        ],
+        "functionAnswer": 0
+      },
+      "step2": {
+        "figA": { "type": "complementary", "a": 30, "labels": ["a", "b"] },
+        "figB": { "type": "supplementary", "a": 60, "labels": ["a", "b"] },
+        "rows": [
+          { "param": "Banyak sudut yang diberi huruf", "answer": "sama" },
+          { "param": "Ada tanda siku ∟", "answer": "beda" },
+          { "param": "Ada garis lurus yang dibagi dua", "answer": "beda" },
+          { "param": "Kedua sudut bersebelahan (berbagi satu sinar)", "answer": "sama" },
+          { "param": "Jumlah kedua sudut", "answer": "beda" }
+        ]
+      },
+      "step3": {
+        "word": "siku",
+        "q1": "Dalam kehidupan sehari-hari, apa yang kamu bayangkan dengan kata \"siku\"?",
+        "q2": "Sebutkan benda di sekitarmu yang punya pojok siku-siku.",
+        "bridge": "Dalam matematika, sudut siku-siku besarnya 90° dan ditandai ∟. Kalau sebuah sinar membagi sudut siku-siku, terbentuk dua sudut berpenyiku. Jumlah keduanya selalu 90°.",
+        "q3": "Jelaskan sudut berpenyiku dengan kata-katamu sendiri.",
+        "keywords": ["siku", "90", "jumlah"]
+      },
+      "step4": {
+        "start": 35,
+        "changeOptions": ["Besar sudut a dan sudut b", "Jumlah a + b"],
+        "changeAnswer": 0,
+        "constantOptions": ["Jumlah a + b", "Besar sudut a"],
+        "constantAnswer": 0,
+        "rulePrompt": "Jadi, a + b selalu sama dengan…",
+        "total": 90
+      },
+      "step5": {
+        "schema": { "whole": 90, "known": 25, "answer": 65, "prompt": "Skema: 90° dibagi menjadi a dan b. Jika b = 25°, berapa a?" },
+        "table": { "colA": "a", "colB": "b", "rows": [[10, 80], [35, 55], [50, null]], "answer": 40 },
+        "graph": { "total": 90, "x": 30, "answer": 60, "prompt": "Pada grafik b = 90 − a, jika a = 30°, berapa b?" },
+        "language": {
+          "sentence": "Sudut a ditambah sudut b sama dengan sudut siku-siku.",
+          "options": ["a + b = 90°", "a + b = 180°", "a = b"],
+          "answer": 0
+        }
+      },
+      "step6": {
+        "items": [
+          { "id": "rmt-comp-1", "e1": "33", "e2": "x", "goodTools": ["schema", "equation"] },
+          { "id": "rmt-comp-2", "e1": "2x", "e2": "x+15", "goodTools": ["equation"] },
+          { "id": "rmt-comp-3", "e1": "x+10", "e2": "3x", "goodTools": ["equation"] }
+        ],
+        "reasons": [
+          "Ada tanda siku, jadi jumlah kedua sudut 90°",
+          "Kedua sudut membentuk garis lurus, jadi jumlahnya 180°",
+          "Kedua sudut terlihat sama besar"
+        ],
+        "reasonAnswer": 0
+      }
+    },
+    "vertical": {
+      "goal": "Memahami dan memakai sifat sudut bertolak belakang: dua sudut yang berhadapan pada dua garis berpotongan selalu sama besar.",
+      "cue": "dua garis yang berpotongan",
+      "rule": "a = a'",
+      "pattern": "Bandingkan a dan a' di setiap baris",
+      "step1": {
+        "figure": { "type": "vertical", "a": 55, "labels": ["a", "a'", "", ""], "highlight": [0, 1] },
+        "attributes": [
+          { "text": "Ada dua garis yang saling berpotongan", "correct": true },
+          { "text": "Sudut a dan a' saling berhadapan", "correct": true },
+          { "text": "Ada tanda siku ∟", "correct": false },
+          { "text": "Sudut a dan a' bersebelahan (berbagi satu sinar)", "correct": false },
+          { "text": "Ada empat sudut di sekitar titik potong", "correct": true }
+        ],
+        "functionPrompt": "Model ini paling berguna untuk…",
+        "functionOptions": [
+          "melihat dua sudut yang saling berhadapan di titik potong",
+          "mengukur panjang sebuah garis",
+          "menghitung banyaknya titik"
+        ],
+        "functionAnswer": 0
+      },
+      "step2": {
+        "figA": { "type": "vertical", "a": 60, "labels": ["a", "a'", "", ""], "highlight": [0, 1] },
+        "figB": { "type": "supplementary", "a": 60, "labels": ["a", "b"] },
+        "rows": [
+          { "param": "Ada dua garis lurus yang saling berpotongan", "answer": "beda" },
+          { "param": "Letak dua sudut yang diberi huruf (berhadapan atau bersebelahan)", "answer": "beda" },
+          { "param": "Kedua sudut punya titik sudut yang sama", "answer": "sama" },
+          { "param": "Besar kedua sudut yang diberi huruf selalu sama", "answer": "beda" }
+        ]
+      },
+      "step3": {
+        "word": "berhadapan",
+        "q1": "Dalam kehidupan sehari-hari, apa arti kata \"berhadapan\"?",
+        "q2": "Ceritakan contoh dua orang atau dua benda yang berhadapan.",
+        "bridge": "Dalam matematika, dua garis yang berpotongan membentuk empat sudut. Dua sudut yang saling berhadapan disebut sudut bertolak belakang, dan besarnya selalu sama.",
+        "q3": "Jelaskan sudut bertolak belakang dengan kata-katamu sendiri.",
+        "keywords": ["berhadapan", "sama", "berpotongan"]
+      },
+      "step4": {
+        "start": 50,
+        "changeOptions": ["Besar sudut a dan sudut a'", "Hubungan a dan a' (sama besar)"],
+        "changeAnswer": 0,
+        "constantOptions": ["a dan a' selalu sama besar", "Besar sudut a selalu 50°"],
+        "constantAnswer": 0,
+        "rulePrompt": "Jadi, aturannya adalah…",
+        "ruleOptions": ["a = a'", "a + a' = 180°", "a + a' = 90°"],
+        "ruleAnswer": 0
+      },
+      "step5": {
+        "schema": { "whole": 180, "known": 130, "answer": 50, "prompt": "Sudut c bersebelahan dengan a dan membentuk garis lurus. Skema: 180° = a + c. Jika c = 130°, berapa a? (a' juga sama!)" },
+        "table": { "colA": "a", "colB": "a'", "rows": [[20, 20], [45, 45], [80, null]], "answer": 80 },
+        "graph": { "total": null, "x": 60, "answer": 60, "prompt": "Pada grafik a' = a, jika a = 60°, berapa a'?" },
+        "language": {
+          "sentence": "Sudut a sama besar dengan sudut di hadapannya.",
+          "options": ["a = a'", "a + a' = 180°", "a + a' = 90°"],
+          "answer": 0
+        }
+      },
+      "step6": {
+        "items": [
+          { "id": "rmt-vert-1", "e1": "73", "e2": "x", "goodTools": ["equation", "schema"] },
+          { "id": "rmt-vert-2", "e1": "3x-10", "e2": "x+50", "goodTools": ["equation"] },
+          { "id": "rmt-vert-3", "e1": "2x+10", "e2": "4x-30", "goodTools": ["equation"] }
+        ],
+        "reasons": [
+          "Kedua sudut saling berhadapan pada dua garis berpotongan, jadi sama besar",
+          "Kedua sudut membentuk garis lurus, jadi jumlahnya 180°",
+          "Ada tanda siku, jadi jumlahnya 90°"
+        ],
+        "reasonAnswer": 0
+      }
+    }
+  },
+  "tools": [
+    { "id": "schema", "name": "Skema bagian–keseluruhan ∧", "structure": "Keseluruhan di puncak, bagian-bagiannya di bawah, dihubungkan garis.", "function": "Mengurai keseluruhan menjadi bagian. Bagian yang hilang = keseluruhan − bagian yang diketahui." },
+    { "id": "table", "name": "Tabel", "structure": "Kolom berjudul dan baris. Satu baris memasangkan dua nilai.", "function": "Mengatur data dan membandingkan baris-baris untuk menemukan pola." },
+    { "id": "graph", "name": "Grafik koordinat a–b", "structure": "Dua garis bilangan yang tegak lurus: a mendatar, b tegak.", "function": "Menunjukkan hubungan a dan b sebagai titik-titik. Hubungan yang tetap terlihat sebagai garis." },
+    { "id": "equation", "name": "Bahasa matematika (persamaan)", "structure": "Simbol dan tanda =: ruas kiri sama nilainya dengan ruas kanan.", "function": "Menulis aturan dengan singkat dan tepat, lalu menghitung nilai yang belum diketahui." }
+  ],
+  "hints": {
+    "1": ["Lihat gambarnya pelan-pelan. Garis apa saja yang kamu lihat?", "Cari {cue} di gambar. Bagian mana yang membentuknya?", "Periksa setiap pernyataan satu per satu: apakah benar-benar ada di gambar?"],
+    "2": ["Ambil satu aspek dulu, lalu periksa di Gambar A dan Gambar B.", "Untuk setiap baris, tanyakan: apakah jawabannya sama di kedua gambar?", "Ingat: membandingkan berarti mencari persamaan DAN perbedaan berdasarkan satu aspek."],
+    "3": ["Pikirkan kapan kamu memakai kata ini di rumah atau di sekolah.", "Sebutkan benda nyata yang kamu lihat setiap hari.", "Pakai kata kunci {cue} dalam penjelasanmu."],
+    "4": ["Geser sudutnya, lalu tekan Catat. Lakukan beberapa kali.", "Bandingkan baris-baris di tabel. Angka mana yang berubah?", "{pattern}. Apa yang kamu temukan?"],
+    "5": ["Baca dulu bentuk alatnya, baru gunanya.", "Cari bagian yang sudah diketahui pada alat itu.", "Pakai aturannya: {rule}."],
+    "6": ["Apa yang diketahui? Apa yang ditanya?", "Hubungan apa yang ada di gambar? Cari {cue}.", "Tulis aturannya dulu: {rule}. Lalu hitung langkah demi langkah."],
+    "7": ["Ingat lagi soal mana yang membuatmu berpikir paling lama.", "Apa yang membuatnya sulit: membaca gambar, memilih aturan, atau menghitung?", "Pikirkan tempat lain di sekitarmu yang punya bentuk sudut seperti ini."]
+  },
+  "reflection": {
+    "hardest": "Soal mana yang paling sulit bagimu?",
+    "why": "Mengapa soal itu sulit, dan bagaimana kamu mengatasinya?",
+    "cf": "Cara berpikir apa yang paling banyak kamu pakai hari ini?",
+    "transfer": "Di mana lagi kamu bisa memakai cara berpikir ini?"
+  },
+  "rubric": [
+    { "id": "identify", "name": "Mengidentifikasi informasi" },
+    { "id": "compare", "name": "Menganalisis & membandingkan" },
+    { "id": "pattern", "name": "Menemukan pola & hubungan" },
+    { "id": "tools", "name": "Memakai alat matematika" },
+    { "id": "explain", "name": "Menjelaskan proses" },
+    { "id": "concept", "name": "Membangun konsep" },
+    { "id": "reflect", "name": "Refleksi" }
+  ]
+}

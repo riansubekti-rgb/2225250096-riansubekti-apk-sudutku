@@ -30,6 +30,7 @@ export const EXTRA_TITLES: Record<string, string> = {
   '/kode': 'Kode dari Guru',
   '/tanya': 'Tanya Busu',
   '/profil': 'Profil Saya',
+  '/rmt': 'Belajar RMT',
 };
 
 /** Halaman yang boleh dibuka tanpa login siswa. */

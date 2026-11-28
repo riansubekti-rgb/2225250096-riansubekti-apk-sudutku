@@ -9,11 +9,12 @@ import paas from '../../content/instruments/paas.json';
 import access from '../../content/instruments/access-codes.json';
 import tanya from '../../content/mascot/tanya.json';
 import busu from '../../content/mascot/busu.json';
-import { AccessCodesSchema, BusuContentSchema, TanyaSchema, ConceptsSchema, LiteracyTestSchema, MissionsSchema, PaasSchema, TemplatesSchema, WarmupSchema, WorkedSchema } from './schemas';
+import rmtRaw from '../../content/rmt/rmt.json';
+import { RmtContentSchema, AccessCodesSchema, BusuContentSchema, TanyaSchema, ConceptsSchema, LiteracyTestSchema, MissionsSchema, PaasSchema, TemplatesSchema, WarmupSchema, WorkedSchema } from './schemas';
 import { generateFromTemplate, pairKey } from '../domain/problems/generator';
 import { isTestItem, testKeyCount } from './exclusions';
 import { parseLinear, solveRelation } from '../domain/algebra/linear';
-import { isValidAngle } from '../domain/geometry/relation';
+import { isValidAngle, RELATIONS } from '../domain/geometry/relation';
 
 describe('pemanasan & misi', () => {
   it('pemanasan lolos skema; kartu remedial ada', () => {
@@ -147,4 +148,44 @@ describe('instrumen literasi (D10)', () => {
       expect(key).toBe(`${partnerAngle(fig.type, fig.a)}°`);
     }
   });
+});
+
+describe('konten RMT (Kinard & Kozulin, 2008)', () => {
+  const r = RmtContentSchema.parse(rmtRaw);
+
+  it('6 langkah dalam 3 fase sesuai buku (I: 1–2, II: 3–5, III: 6)', () => {
+    expect(r.steps.map((s) => s.phase)).toEqual(['I', 'I', 'II', 'II', 'II', 'III']);
+    expect(r.intro.phases.map((p) => p.steps)).toEqual([[1, 2], [3, 4, 5], [6]]);
+    for (const k of ['1', '2', '3', '4', '5', '6', '7']) expect(r.hints[k]).toHaveLength(3);
+  });
+
+  it.each(RELATIONS.map((rel) => [rel] as const))('%s: indeks jawaban sah & alat konsisten', (rel) => {
+    const c = r.relations[rel];
+    expect(c.step1.attributes.some((a) => a.correct)).toBe(true);
+    expect(c.step1.functionAnswer).toBeLessThan(c.step1.functionOptions.length);
+    expect(c.step4.changeAnswer).toBeLessThan(c.step4.changeOptions.length);
+    expect(c.step4.constantAnswer).toBeLessThan(c.step4.constantOptions.length);
+    if (rel === 'vertical') expect(c.step4.ruleAnswer).toBeLessThan(c.step4.ruleOptions!.length);
+    else expect(c.step4.total).toBe(rel === 'supplementary' ? 180 : 90);
+    expect(c.step5.schema.whole - c.step5.schema.known).toBe(c.step5.schema.answer);
+    const last = c.step5.table.rows.at(-1)!;
+    expect(last[1]).toBeNull();
+    expect(partnerAngle(rel, last[0])).toBe(c.step5.table.answer);
+    for (const [x, y] of c.step5.table.rows) if (y !== null) expect(partnerAngle(rel, x)).toBe(y);
+    expect(c.step5.graph.total === null ? c.step5.graph.x : c.step5.graph.total - c.step5.graph.x).toBe(c.step5.graph.answer);
+    expect(c.step5.language.answer).toBeLessThan(c.step5.language.options.length);
+    expect(c.step6.reasonAnswer).toBeLessThan(c.step6.reasons.length);
+  });
+
+  it.each(RELATIONS.flatMap((rel) => r.relations[rel].step6.items.map((it) => [it.id, rel, it] as const)))(
+    'latihan %s: diverifikasi solveRelation, bilangan bulat positif, bukan butir tes',
+    (_, rel, it) => {
+      const e1 = parseLinear(it.e1);
+      const e2 = parseLinear(it.e2);
+      const s = solveRelation(rel, e1, e2);
+      expect(Number.isInteger(s.x) && s.x > 0).toBe(true);
+      for (const v of [s.angle1, s.angle2]) expect(Number.isInteger(v) && isValidAngle(rel, v)).toBe(true);
+      expect(isTestItem(pairKey(rel, e1, e2))).toBe(false);
+    },
+  );
 });

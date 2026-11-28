@@ -6,6 +6,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.6.0] — 2026-11-28 — Model Rigorous Mathematical Thinking (RMT) + Busu AI (Grok)
+
+### Ditambahkan
+- **Belajar Berpikir Teliti (RMT)** (`/rmt`): pilih materi (3 hubungan) → tujuan pembelajaran → **Fase I** (Langkah 1 kenali model, Langkah 2 bandingkan & jelaskan) → **Fase II** (Langkah 3 bahasa sehari-hari → konsep, Langkah 4 temukan pola dengan tabel, Langkah 5 kotak alat: skema ∧, tabel, grafik koordinat, bahasa matematika) → **Fase III** (Langkah 6 latihan: pilih alat, jawab, bukti logis) → refleksi → evaluasi 7 aspek. Kemajuan tersimpan.
+- Tiga kriteria MLE di setiap langkah (tujuan, makna, transendensi; Lanjut aktif setelah siswa merespons).
+- **Busu mediator**: petunjuk offline bertahap (tingkat 3 terbuka setelah mencoba) + **Busu AI daring (Grok)** lewat `api/tutor.ts` (API key di server).
+- Mode Peneliti: sakelar *Busu AI daring (Grok)*.
+- Ekspor: `rmt_responses.csv`, `rmt_rubric.csv`.
+- Tes: 172 unit, 20 E2E (termasuk alur RMT lengkap).
+
+### Privasi
+- Ke xAI hanya dikirim teks tugas/pertanyaan/jawaban langkah itu; kode, email, nomor HP dihapus otomatis; teks tidak disimpan.
+
 ## [0.5.0] — 2026-11-14 — Siswa bisa membuat kode sendiri
 
 ### Ditambahkan

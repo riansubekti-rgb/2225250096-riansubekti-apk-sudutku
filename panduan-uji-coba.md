@@ -39,6 +39,8 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 >
 > 🔊 **Suara Busu:** Di kelas, minta siswa **memakai earphone** atau **mengecilkan volume**. Bila kelas terlalu ramai, ketuk **🔊 di kanan atas** sehingga menjadi 🔇 (tersimpan di HP itu).
 
+> 🧠 **Belajar RMT (v0.6):** kartu *Belajar Berpikir Teliti (RMT)* di Peta Belajar berisi 3 fase dan 6 langkah + refleksi + evaluasi untuk tiap hubungan sudut (±30–40 menit per hubungan). Busu mendampingi dengan petunjuk bertahap. **Busu AI (Grok)** hanya aktif bila `XAI_API_KEY` sudah diisi di Vercel (lihat rmt.md §5) dan sakelarnya menyala di Mode Peneliti. Pastikan lembar izin orang tua sudah mencakup AI daring.
+
 ## 2. Pertemuan 1 (± 80 menit)
 
 | Menit | Kegiatan | Yang dilakukan |

@@ -11,6 +11,8 @@ export interface ResearchState {
   meeting: number;
   /** Siswa boleh membuat kode sendiri di halaman Masuk (D23). */
   allowSelfCode: boolean;
+  /** Busu boleh memakai AI daring (Grok) di Belajar RMT bila ada internet (D24). */
+  allowOnlineAI: boolean;
 }
 
 export const DEFAULT_RESEARCH: ResearchState = {
@@ -20,6 +22,7 @@ export const DEFAULT_RESEARCH: ResearchState = {
   susOpen: false,
   meeting: 1,
   allowSelfCode: true,
+  allowOnlineAI: true,
 };
 
 export async function getResearch(): Promise<ResearchState> {

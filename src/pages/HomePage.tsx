@@ -95,6 +95,25 @@ export function HomePage() {
         </div>
       </section>
 
+      {!pretestPending && (
+        <Link
+          to="/rmt"
+          className="flex min-h-touch items-center gap-3 rounded-card border-2 border-accent bg-surface px-4 py-3 shadow-sm"
+        >
+          <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-bg text-2xl">
+            🧠
+          </span>
+          <span className="flex-1">
+            <span className="block text-xs font-bold uppercase tracking-wide text-ink-muted">3 fase · 6 langkah</span>
+            <span className="block font-bold">Belajar Berpikir Teliti (RMT)</span>
+            <span className="block text-sm text-ink-muted">Ditemani Busu sebagai pendamping</span>
+          </span>
+          <span aria-hidden className="text-xl text-accent">
+            ›
+          </span>
+        </Link>
+      )}
+
       <nav aria-label="Peta belajar">
         <ol className="grid grid-cols-1 gap-2 min-[600px]:grid-cols-2">
           {LEARNING_PATH.map((r, i) => {

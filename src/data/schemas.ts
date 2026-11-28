@@ -284,3 +284,93 @@ export type ConceptCard = z.infer<typeof ConceptCardSchema>;
 export type CompareCard = z.infer<typeof CompareCardSchema>;
 export type QuizCard = z.infer<typeof QuizCardSchema>;
 export type McqItem = z.infer<typeof McqItemSchema>;
+
+/* ---------- RMT (Rigorous Mathematical Thinking — Kinard & Kozulin, 2008) ---------- */
+
+const ToolIdSchema = z.enum(['schema', 'table', 'graph', 'equation']);
+const OptionSet = z.array(z.string()).min(2);
+
+const StepMetaSchema = z.object({
+  step: z.number().int().min(1).max(6),
+  phase: z.enum(['I', 'II', 'III']),
+  title: z.string(),
+  goal: z.string(),
+  meaning: z.string(),
+  transcend: z.string(),
+});
+
+const RmtRelationSchema = z.object({
+  goal: z.string(),
+  cue: z.string(),
+  rule: z.string(),
+  pattern: z.string(),
+  step1: z.object({
+    figure: FigureSpecSchema,
+    attributes: z.array(z.object({ text: z.string(), correct: z.boolean() })).min(3),
+    functionPrompt: z.string(),
+    functionOptions: OptionSet,
+    functionAnswer: z.number().int().min(0),
+  }),
+  step2: z.object({
+    figA: FigureSpecSchema,
+    figB: FigureSpecSchema,
+    rows: z.array(z.object({ param: z.string(), answer: z.enum(['sama', 'beda']) })).min(3),
+  }),
+  step3: z.object({
+    word: z.string(),
+    q1: z.string(),
+    q2: z.string(),
+    bridge: z.string(),
+    q3: z.string(),
+    keywords: z.array(z.string()).min(1),
+  }),
+  step4: z.object({
+    start: z.number().int(),
+    changeOptions: OptionSet,
+    changeAnswer: z.number().int().min(0),
+    constantOptions: OptionSet,
+    constantAnswer: z.number().int().min(0),
+    rulePrompt: z.string(),
+    total: z.number().int().optional(),
+    ruleOptions: OptionSet.optional(),
+    ruleAnswer: z.number().int().min(0).optional(),
+  }),
+  step5: z.object({
+    schema: z.object({ whole: z.number(), known: z.number(), answer: z.number(), prompt: z.string() }),
+    table: z.object({
+      colA: z.string(),
+      colB: z.string(),
+      rows: z.array(z.tuple([z.number(), z.number().nullable()])).min(2),
+      answer: z.number(),
+    }),
+    graph: z.object({ total: z.number().nullable(), x: z.number(), answer: z.number(), prompt: z.string() }),
+    language: z.object({ sentence: z.string(), options: OptionSet, answer: z.number().int().min(0) }),
+  }),
+  step6: z.object({
+    items: z.array(z.object({ id: z.string(), e1: z.string(), e2: z.string(), goodTools: z.array(ToolIdSchema).min(1) })).min(2),
+    reasons: OptionSet,
+    reasonAnswer: z.number().int().min(0),
+  }),
+});
+
+export const RmtContentSchema = z.object({
+  version: z.string(),
+  note: z.string(),
+  intro: z.object({
+    title: z.string(),
+    lead: z.string(),
+    phases: z.array(z.object({ id: z.enum(['I', 'II', 'III']), title: z.string(), steps: z.array(z.number().int()) })).length(3),
+  }),
+  steps: z.array(StepMetaSchema).length(6),
+  cognitiveFunctions: z.array(z.object({ id: z.string(), name: z.string(), desc: z.string() })).min(3),
+  relations: z.object({ supplementary: RmtRelationSchema, complementary: RmtRelationSchema, vertical: RmtRelationSchema }),
+  tools: z.array(z.object({ id: ToolIdSchema, name: z.string(), structure: z.string(), function: z.string() })).length(4),
+  hints: z.record(z.string(), z.array(z.string()).length(3)),
+  reflection: z.object({ hardest: z.string(), why: z.string(), cf: z.string(), transfer: z.string() }),
+  rubric: z
+    .array(z.object({ id: z.enum(['identify', 'compare', 'pattern', 'tools', 'explain', 'concept', 'reflect']), name: z.string() }))
+    .length(7),
+});
+export type RmtContent = z.infer<typeof RmtContentSchema>;
+export type RmtRelationContent = z.infer<typeof RmtRelationSchema>;
+export type RmtToolId = z.infer<typeof ToolIdSchema>;

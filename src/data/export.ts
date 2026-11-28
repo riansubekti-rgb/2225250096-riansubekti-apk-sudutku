@@ -39,7 +39,7 @@ const round = (n: number | null | undefined, d = 3) => (n === null || n === unde
 
 export async function buildExportFiles(): Promise<Record<string, string>> {
   const device = await getDeviceId();
-  const [profiles, sessions, attempts, events, ratings, assessments, questionnaires, mastery] = await Promise.all([
+  const [profiles, sessions, attempts, events, ratings, assessments, questionnaires, mastery, rmt] = await Promise.all([
     db.profiles.toArray(),
     db.sessions.toArray(),
     db.attempts.toArray(),
@@ -48,6 +48,7 @@ export async function buildExportFiles(): Promise<Record<string, string>> {
     db.assessments.toArray(),
     db.questionnaires.toArray(),
     db.mastery.toArray(),
+    db.rmt.toArray(),
   ]);
   const code = new Map(profiles.map((p) => [p.id, p.studentCode]));
   const sc = (profileId: number) => code.get(profileId) ?? `?${profileId}`;
@@ -148,6 +149,23 @@ export async function buildExportFiles(): Promise<Record<string, string>> {
   files['events.csv'] = toCsv(
     ['device_id', 'local_id', 'student_code', 'session_id', 'ts_iso', 'type', 'payload_json'],
     events.map((e) => [device, e.id, sc(e.profileId), e.sessionId, isoWib(e.ts), e.type, JSON.stringify(e.payload)]),
+  );
+
+  files['rmt_responses.csv'] = toCsv(
+    ['device_id', 'local_id', 'student_code', 'session_id', 'ts_iso', 'relation', 'step', 'task_id', 'response_json'],
+    rmt.filter((r) => r.taskId !== 'rubric').map((r) => [device, r.id, sc(r.profileId), r.sessionId, isoWib(r.ts), r.relation, r.step, r.taskId, r.response]),
+  );
+
+  const aspects = ['identify', 'compare', 'pattern', 'tools', 'explain', 'concept', 'reflect'] as const;
+  files['rmt_rubric.csv'] = toCsv(
+    ['device_id', 'local_id', 'student_code', 'ts_iso', 'relation', ...aspects.map((a) => `${a}_0_3`), 'total_0_21', 'scored_by'],
+    rmt
+      .filter((r) => r.taskId === 'rubric')
+      .map((r) => {
+        const v = JSON.parse(r.response) as Record<string, number>;
+        const scores = aspects.map((a) => v[a] ?? 0);
+        return [device, r.id, sc(r.profileId), isoWib(r.ts), r.relation, ...scores, scores.reduce((x, y) => x + y, 0), 'otomatis'];
+      }),
   );
 
   files['meta.json'] = JSON.stringify(

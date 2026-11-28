@@ -174,6 +174,12 @@ function Dashboard() {
           checked={r.allowSelfCode}
           onChange={(v) => void update({ allowSelfCode: v })}
         />
+        <Toggle
+          label="Busu AI daring (Grok) di Belajar RMT"
+          desc="Pertanyaan siswa dikirim ke xAI bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
+          checked={r.allowOnlineAI}
+          onChange={(v) => void update({ allowOnlineAI: v })}
+        />
         <Toggle label="Tes Awal (pretest)" desc="Siswa wajib mengerjakan sebelum materi terbuka." checked={r.pretestOpen} onChange={(v) => void update({ pretestOpen: v })} />
         <Toggle label="Tes Akhir (posttest)" desc="Buka di akhir pertemuan terakhir." checked={r.posttestOpen} onChange={(v) => void update({ posttestOpen: v })} />
         <Toggle label="Angket beban belajar (IL/EL/GL)" desc={`Dicatat untuk pertemuan ${r.meeting}.`} checked={r.clOpen} onChange={(v) => void update({ clOpen: v })} />

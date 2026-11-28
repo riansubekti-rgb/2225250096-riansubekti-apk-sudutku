@@ -34,6 +34,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: '/index.html',
+        // /api/* adalah server (tutor AI), jangan dilayani dari cache.
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

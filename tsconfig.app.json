@@ -20,5 +20,5 @@
     "noUncheckedIndexedAccess": true,
     "types": ["vite/client", "vite-plugin-pwa/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "content"]
+  "include": ["src", "content", "api"]
 }

@@ -103,6 +103,20 @@ export interface QuestionnaireRow {
   ts: number;
 }
 
+/** Jejak kerja RMT (Kinard & Kozulin, 2008). step 1–6 langkah RMT, 7 refleksi, 8 rubrik. */
+export interface RmtRow {
+  id: number;
+  profileId: number;
+  sessionId: number;
+  relation: Relation;
+  step: number;
+  /** 'summary' (ringkasan langkah), 'rubric', atau id tugas */
+  taskId: string;
+  /** JSON */
+  response: string;
+  ts: number;
+}
+
 export interface Setting {
   key: string;
   value: unknown;
@@ -118,6 +132,7 @@ export const db = new Dexie('sudutku') as Dexie & {
   ratings: EntityTable<Rating, 'id'>;
   assessments: EntityTable<AssessmentRow, 'id'>;
   questionnaires: EntityTable<QuestionnaireRow, 'id'>;
+  rmt: EntityTable<RmtRow, 'id'>;
 };
 
 db.version(1).stores({
@@ -131,6 +146,9 @@ db.version(1).stores({
   questionnaires: '++id, profileId, instrumentId, itemId, ts',
   settings: 'key',
 });
+
+// v2: tabel RMT baru. Tabel lama tidak diubah sehingga data siswa tetap utuh.
+db.version(2).stores({ rmt: '++id, profileId, relation, step, ts' });
 
 /** ID acak per perangkat (bukan ID hardware) untuk penggabungan data lintas ponsel. */
 export async function getDeviceId(): Promise<string> {
