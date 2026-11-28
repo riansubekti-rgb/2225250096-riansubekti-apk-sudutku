@@ -19,7 +19,7 @@ SudutKu dikembangkan untuk penelitian R&D (ADDIE) S1 Pendidikan Matematika. Ranc
 4. **Contoh Bertahap:** langkah *Kenali → Aturan → Hitung → Periksa* dibuka satu per satu, lalu siswa mengerjakan soal kembar.
 5. **Latihan adaptif:** bantuan berkurang saat siswa makin mahir; umpan balik menyasar miskonsepsi; skala usaha mental setiap 5 soal.
 6. **Misi Dunia Nyata (3D, Three.js):** 12 misi; rumuskan → terapkan → tafsirkan (literasi matematis PISA).
-9. **Model RMT di setiap menu:** 3 fase · 6 langkah *Rigorous Mathematical Thinking* (Kinard & Kozulin, 2008) menempel di Pemanasan → Kenali → Lab → Contoh → Latihan, refleksi & evaluasi 7 aspek di Progres; petunjuk bertahap Busu. **Busu AI (Groq, gratis)** ada di Tanya Busu sebagai mediator. Lihat [rmt.md](rmt.md).
+9. **Model RMT di setiap menu:** 3 fase · 6 langkah *Rigorous Mathematical Thinking* (Kinard & Kozulin, 2008) menempel di Pemanasan → Kenali → Lab → Contoh → Latihan, refleksi & evaluasi 7 aspek di Progres; petunjuk bertahap Busu. **Busu AI (OpenRouter, model gratis)** ada di Tanya Busu sebagai mediator. Lihat [rmt.md](rmt.md).
 8. **Tanya Busu:** tanya apa saja tentang garis & sudut, atau ketik soal — Busu menjawab & menghitung dengan langkah (offline).
 7. **Progres & lencana**, serta **Profil** (avatar, nama panggilan, kode, statistik belajar, pengaturan suara/musik).
 

@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.7.2] — 2026-11-28 — Busu AI lewat OpenRouter
+
+### Diubah
+- Penyedia Busu AI diganti ke **OpenRouter** (model gratis `openrouter/free`): env `OPENROUTER_API_KEY` (opsional `OPENROUTER_MODEL`). Setiap permintaan mewajibkan `data_collection: deny` (hanya penyedia yang tidak menyimpan/melatih dengan data). Bila batas gratis tercapai, Tanya Busu memakai jawaban offline.
+- Dokumen privasi & surat izin orang tua menyebut OpenRouter.
+
 ## [0.7.1] — 2026-11-28 — Busu AI gratis (Groq)
 
 ### Diubah

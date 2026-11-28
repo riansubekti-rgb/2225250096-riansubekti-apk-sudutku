@@ -28,7 +28,7 @@ test('Tanya Busu melayang di Latihan tanpa menghilangkan soal', async ({ page })
   await expect(page.getByText(/Soal 1\/5/)).toBeVisible();
 });
 
-test('Tanya Busu memakai Busu AI (Groq) bila tersedia, tanpa mengirim kode siswa', async ({ page }) => {
+test('Tanya Busu memakai Busu AI (OpenRouter) bila tersedia, tanpa mengirim kode siswa', async ({ page }) => {
   const sent: Record<string, unknown>[] = [];
   await page.route('**/api/tutor', async (route) => {
     sent.push(route.request().postDataJSON() as Record<string, unknown>);

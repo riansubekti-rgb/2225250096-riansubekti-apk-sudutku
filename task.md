@@ -121,7 +121,8 @@
 - [x] 7.25 Revisi: RMT menempel di menu yang ada (tanpa halaman /rmt), Busu AI hanya di Tanya Busu
 - [x] 7.23a Lembar izin orang tua mencakup AI daring (privasi-dan-persetujuan.md §C)
 - [x] 7.26 Ganti AI ke Groq gratis (GROQ_API_KEY), fallback model & batas gratis
-- [ ] 7.23 Deploy Vercel + isi GROQ_API_KEY, uji Busu AI di HP sungguhan
+- [x] 7.27 Ganti AI ke OpenRouter (openrouter/free, data_collection: deny)
+- [ ] 7.23 Deploy Vercel + isi OPENROUTER_API_KEY, uji Busu AI di HP sungguhan
 - [x] 7.24a Lembar validasi ahli RMT dibangkitkan: content/rmt/REVIEW-rmt.md
 - [ ] 7.24 Validasi konten RMT & rubrik oleh ahli/dosen (isi content/rmt/REVIEW-rmt.md)
 - [ ] 7.14 Validasi isi Tanya Busu & kalimat Busu oleh peneliti/ahli (lihat content/REVIEW-konten.md §5b)

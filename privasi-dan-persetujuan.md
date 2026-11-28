@@ -16,7 +16,7 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 | **Isi file ekspor** | Kode siswa dan data belajar. **Nama panggilan tidak ikut diekspor.** Setiap HP diberi kode acak (bukan ID asli HP) agar data dari beberapa HP bisa digabung. |
 | **Penghubung kode ↔ nama** | Disimpan peneliti di daftar terpisah (kertas/berkas terkunci), **tidak** di dalam aplikasi atau file data. |
 | **Pihak ketiga** | Tidak ada iklan, tidak ada analitik (mis. Google Analytics), dan tidak ada SDK pelacak. Layanan hosting (Vercel) hanya menyajikan file aplikasi, bukan data siswa. |
-| **Busu AI daring (Groq, paket gratis)** | Hanya di fitur *Tanya Busu*, hanya bila peneliti menyalakannya dan ada internet. Yang dikirim ke Groq (AS); menurut kebijakan Groq, data tidak dipakai untuk melatih model: teks pertanyaan siswa dan maksimal 8 giliran percakapan sebelumnya. **Nama dan kode siswa tidak dikirim**; kode, email, dan nomor HP yang terketik dihapus otomatis. Teks percakapan tidak disimpan di HP maupun di server SudutKu. Orang tua perlu diberi tahu dan dimintai izin; tanpa izin, matikan sakelarnya di Mode Peneliti. |
+| **Busu AI daring (OpenRouter, model gratis)** | Hanya di fitur *Tanya Busu*, hanya bila peneliti menyalakannya dan ada internet. Yang dikirim ke OpenRouter (AS), lalu diteruskan hanya ke penyedia model yang menyatakan tidak menyimpan dan tidak melatih dengan data (pengaturan `data_collection: deny`): teks pertanyaan siswa dan maksimal 8 giliran percakapan sebelumnya. **Nama dan kode siswa tidak dikirim**; kode, email, dan nomor HP yang terketik dihapus otomatis. Teks percakapan tidak disimpan di HP maupun di server SudutKu. Orang tua perlu diberi tahu dan dimintai izin; tanpa izin, matikan sakelarnya di Mode Peneliti. |
 | **Penghapusan** | Data di HP terhapus jika data situs Chrome dihapus. Data hasil ekspor dihapus peneliti setelah penelitian selesai, sesuai ketentuan kampus. |
 | **Pelaporan** | Hasil penelitian dilaporkan secara agregat atau dengan kode, tanpa identitas siswa. |
 
@@ -47,8 +47,8 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 >
 > **Tambahan: Busu AI daring (fitur *Tanya Busu*)**
 >
-> Aplikasi memiliki fitur tanya-jawab dengan maskot Busu. Jika ada internet, pertanyaan anak dapat dijawab oleh kecerdasan buatan (AI) melalui layanan Groq (Amerika Serikat). AI ini diatur untuk **menuntun anak berpikir, bukan memberikan jawaban langsung**, dan hanya membahas materi sudut.
-> - Yang dikirim ke Groq hanya **teks pertanyaan anak** tentang materi sudut. Nama, kode siswa, nomor HP, dan email **tidak dikirim**; bila terketik, aplikasi menghapusnya otomatis.
+> Aplikasi memiliki fitur tanya-jawab dengan maskot Busu. Jika ada internet, pertanyaan anak dapat dijawab oleh kecerdasan buatan (AI) melalui layanan OpenRouter (Amerika Serikat), yang hanya meneruskannya ke penyedia AI yang tidak menyimpan dan tidak memakai data untuk melatih AI. AI ini diatur untuk **menuntun anak berpikir, bukan memberikan jawaban langsung**, dan hanya membahas materi sudut.
+> - Yang dikirim hanya **teks pertanyaan anak** tentang materi sudut. Nama, kode siswa, nomor HP, dan email **tidak dikirim**; bila terketik, aplikasi menghapusnya otomatis.
 > - Percakapan tidak disimpan oleh aplikasi SudutKu.
 > - Tanpa izin ini, anak tetap bisa memakai Tanya Busu dengan jawaban offline (tanpa AI).
 >

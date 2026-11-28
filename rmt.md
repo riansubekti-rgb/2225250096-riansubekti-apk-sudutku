@@ -44,8 +44,8 @@ Tugas Fase I **orisinal** (tema sudut), bukan salinan Instrumental Enrichment ya
 ## 3. Busu sebagai mediator (AI tutor)
 
 1. **Petunjuk bertahap offline** di setiap langkah (3 tingkat, di `content/rmt/rmt.json`). Tingkat 3 baru terbuka setelah siswa mencoba. Di bawahnya ada tautan "💬 Masih bingung? Tanya Busu".
-2. **Busu AI daring (Groq, paket gratis) — hanya di fitur Tanya Busu** (v0.7; sejak v0.7.1 memakai Groq, bukan Grok), bila peneliti mengizinkan dan ada internet:
-   - Peramban mengirim permintaan ke server `api/tutor.ts` (Vercel Edge). **API key hanya ada di environment variable server** (`GROQ_API_KEY`; opsional `GROQ_MODEL`). Server mencoba beberapa model terbuka (Llama 3.3 70B → GPT-OSS 120B → Llama 3.1 8B) agar tetap jalan bila satu model dipensiunkan. Bila batas gratis per menit tercapai, siswa mendapat jawaban offline.
+2. **Busu AI daring (OpenRouter, model gratis) — hanya di fitur Tanya Busu** (v0.7; penyedia sejak v0.7.2: OpenRouter), bila peneliti mengizinkan dan ada internet:
+   - Peramban mengirim permintaan ke server `api/tutor.ts` (Vercel Edge). **API key hanya ada di environment variable server** (`OPENROUTER_API_KEY`; opsional `OPENROUTER_MODEL`, bawaan `openrouter/free` = router yang memilih model gratis yang sedang tersedia). Setiap permintaan memakai `provider.data_collection = "deny"`, sehingga hanya dikirim ke penyedia yang tidak menyimpan atau melatih dengan data. Bila batas gratis tercapai atau tidak ada model gratis yang memenuhi, siswa mendapat jawaban offline.
    - Instruksi sistem (`api/_core.ts`) menetapkan Busu sebagai mediator MLE: maksimal 3 kalimat + 1 pertanyaan pemantik, meminta bukti logis, dan **dilarang memberi jawaban akhir bila siswa belum mencoba**.
    - Konteks yang dikirim: pertanyaan siswa, apakah ia sudah mencoba (ada pertanyaan sebelumnya), dan maksimal 8 giliran percakapan. Kode siswa, email, dan nomor HP dihapus otomatis. **Nama dan kode siswa tidak dikirim.**
    - Bila AI tidak tersedia (offline, belum ada API key, atau sakelar mati), Tanya Busu otomatis memakai jawaban offline seperti sebelumnya.
@@ -68,8 +68,9 @@ Ekspor: `rmt_responses.csv` (jejak kerja per langkah) dan `rmt_rubric.csv` (skor
 
 ## 5. Cara mengaktifkan Busu AI gratis (sekali, oleh peneliti)
 
-Dipilih **Groq** (groq.com, bukan Grok/xAI) karena paket gratisnya tanpa kartu kredit dan data tidak dipakai melatih model. Gemini versi gratis **tidak** dipakai: menurut ketentuannya, data versi gratis boleh dipakai Google untuk mengembangkan produk dan dibaca peninjau manusia, sehingga tidak cocok untuk anak.
+Penyedia: **OpenRouter** (openrouter.ai), atas permintaan peneliti (v0.7.2). Model gratis OpenRouter berganti-ganti; sebagian penyedia model gratis boleh menyimpan/melatih dengan data. Karena penggunanya anak, server SudutKu **mewajibkan** `data_collection: deny`.
 
-1. Buka console.groq.com → masuk (bisa dengan akun Google/GitHub) → **API Keys** → **Create API Key** → salin kuncinya.
-2. Di Vercel: Project → Settings → Environment Variables. Tambahkan `GROQ_API_KEY` = kunci tadi (opsional `GROQ_MODEL`). Lalu Redeploy.
-3. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring di Tanya Busu**. Matikan bila izin orang tua belum ada.
+1. Buka openrouter.ai → **Sign in** (bisa dengan Google/GitHub) → **Keys** → **Create Key** → salin kuncinya. Tidak perlu isi saldo untuk model gratis (batas harian kecil; isi saldo sekali ±$10 menaikkan batas harian model gratis menurut ketentuan OpenRouter).
+2. Di openrouter.ai → **Settings → Privacy**: biarkan opsi melatih/mencatat prompt **mati**.
+3. Di Vercel: Project → Settings → Environment Variables. Tambahkan `OPENROUTER_API_KEY` = kunci tadi. Opsional: `OPENROUTER_MODEL` (mis. nama model `…:free` tertentu) dan `OPENROUTER_DATA_COLLECTION=allow` (**jangan** dipakai kecuali disetujui dosen dan orang tua). Lalu Redeploy.
+4. Di aplikasi: Mode Peneliti → sakelar **Busu AI daring di Tanya Busu**. Matikan bila izin orang tua belum ada.

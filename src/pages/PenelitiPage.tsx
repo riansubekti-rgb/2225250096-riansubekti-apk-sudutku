@@ -176,7 +176,7 @@ function Dashboard() {
         />
         <Toggle
           label="Busu AI daring di Tanya Busu"
-          desc="Pertanyaan siswa dikirim ke Groq bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
+          desc="Pertanyaan siswa dikirim ke OpenRouter bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
           checked={r.allowOnlineAI}
           onChange={(v) => void update({ allowOnlineAI: v })}
         />

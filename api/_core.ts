@@ -121,7 +121,7 @@ export function buildMessages(req: TutorRequest): { role: 'system' | 'user' | 'a
   return [{ role: 'system', content: systemPrompt(req) }, ...req.history, { role: 'user', content: context }];
 }
 
-/** Ambil teks jawaban dari respons API bergaya chat-completions (Groq kompatibel OpenAI). */
+/** Ambil teks jawaban dari respons API bergaya chat-completions (OpenRouter kompatibel OpenAI). */
 export function extractText(json: unknown): string {
   const j = json as { choices?: { message?: { content?: unknown } }[] };
   const c = j?.choices?.[0]?.message?.content;

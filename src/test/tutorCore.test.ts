@@ -2,7 +2,7 @@ import { buildMessages, extractText, parseRequest, scrub, systemPrompt } from '.
 
 const base = { relation: 'supplementary', step: 6, stepTitle: 'Latihan', task: '55° dan b', attempt: '', attempted: false, question: 'bagaimana caranya?' };
 
-describe('inti tutor AI (Groq)', () => {
+describe('inti tutor AI (OpenRouter)', () => {
   it('menolak permintaan yang tidak sah', () => {
     expect(parseRequest(null)).toBeNull();
     expect(parseRequest({ ...base, relation: 'parallel' })).toBeNull();
