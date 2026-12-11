@@ -3,7 +3,8 @@ import { db, type Profile } from '../../data/db';
 import { formatCode } from '../../domain/profile/studentCode';
 
 /**
- * Daftar siswa di HP ini untuk peneliti: nama (bila diisi di Profil), kelas, dan kode siswa.
+ * Daftar siswa di HP ini untuk peneliti: pasangan nama ↔ kode data. File ekspor hanya memuat kode,
+ * jadi daftar ini satu-satunya cara mencocokkan data dengan siswanya.
  */
 export function StudentList() {
   const [rows, setRows] = useState<Profile[]>([]);
@@ -23,7 +24,7 @@ export function StudentList() {
             <tr className="text-ink-muted">
               <th className="py-1">Nama</th>
               <th>Kelas</th>
-              <th>Kode siswa</th>
+              <th>Kode data</th>
             </tr>
           </thead>
           <tbody>

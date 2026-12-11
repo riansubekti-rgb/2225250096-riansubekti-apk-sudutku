@@ -1,28 +1,42 @@
-import { CLASS_LETTERS } from './studentCode';
+import { hashSeed, makeRng } from '../random';
+import { CLASS_LETTERS, makeStudentCode } from './studentCode';
 
-/** Kelas siswa saat masuk (D29). "VII-a", "kelas 7 a" → "7A". */
+/** Identitas masuk: nama + kelas (D31). */
+
+/** "  raka   P " → "raka P" (besar-kecil huruf tetap seperti yang ditulis siswa). */
+export function normalizeName(raw: string): string {
+  return raw.trim().replace(/\s+/g, ' ');
+}
+
+/** Kelas bebas diisi siswa (D31); hanya dirapikan: "  vii  a" → "VII A". */
+export function cleanClass(raw: string): string {
+  return normalizeName(raw).toUpperCase();
+}
+
+/** Bentuk baku untuk membandingkan, agar "VII-A", "kelas 7a", dan "7A" dikenali sebagai kelas yang sama. */
 export function normalizeClass(raw: string): string {
-  return raw
-    .toUpperCase()
+  const key = cleanClass(raw)
     .replace(/KELAS/g, '')
-    .replace(/[^A-Z0-9]/g, '')
+    .replace(/[^\p{L}\p{N}]/gu, '')
     .replace(/^VIII/, '8')
     .replace(/^VII/, '7')
     .replace(/^IX/, '9');
+  return key || cleanClass(raw);
 }
 
-/** Kelas SMP: 7/8/9 diikuti penanda rombel, mis. 7A, 8B2. */
-export function isValidClass(cls: string): boolean {
-  return /^[789][A-Z0-9]{1,3}$/.test(cls);
+/** Apakah nama & kelas menunjuk siswa yang sama? Profil lama menyimpan huruf kelas saja ("A" = "7A"). */
+export function sameStudent(p: { nickname: string; classCode: string }, name: string, cls: string): boolean {
+  const key = (s: string) => normalizeName(s).toLowerCase();
+  const c = normalizeClass(cls);
+  return key(p.nickname) === key(name) && (normalizeClass(p.classCode) === c || (p.classCode.length === 1 && c.endsWith(p.classCode)));
 }
 
-/** Profil lama hanya menyimpan huruf kelas ("A" = "7A"). */
-export function sameClass(stored: string, typed: string): boolean {
-  const c = normalizeClass(typed);
-  return stored === c || (stored.length === 1 && c.endsWith(stored));
-}
-
-/** Huruf pertama kode siswa, diambil dari kelasnya. */
-export function codeLetter(cls: string): string {
-  return [...cls].reverse().find((ch) => CLASS_LETTERS.includes(ch)) ?? 'A';
+/**
+ * Kode penelitian dari nama + kelas: siswa yang sama mendapat kode yang SAMA di HP mana pun,
+ * sehingga data pretest–posttest bisa digabung tanpa mengekspor nama.
+ */
+export function codeFor(name: string, cls: string, salt = 0): string {
+  const c = normalizeClass(cls);
+  const letter = [...c].reverse().find((ch) => CLASS_LETTERS.includes(ch)) ?? 'A';
+  return makeStudentCode(letter, makeRng(hashSeed(`${normalizeName(name).toLowerCase()}|${c}|${salt}`)));
 }

@@ -5,14 +5,9 @@ import { deliverFile } from '../platform/share';
 import { getPersistResult } from '../platform/storage';
 import { db } from '../data/db';
 import { ALL_VALIDATED } from '../features/research/instruments';
-import { CodeCards } from '../features/research/CodeCards';
 import { StudentList } from '../features/research/StudentList';
-import codesRaw from '../../content/instruments/access-codes.json';
-import { AccessCodesSchema } from '../data/schemas';
 
-const ACCESS = AccessCodesSchema.parse(codesRaw);
-
-/** Mode Peneliti (F13): dilindungi PIN; buka/kunci instrumen, pertemuan, ekspor data, kartu kode. */
+/** Mode Peneliti (F13): dilindungi PIN; buka/kunci instrumen, pertemuan, ekspor data, daftar siswa. */
 export function PenelitiPage() {
   const [stage, setStage] = useState<'loading' | 'create' | 'enter' | 'open'>('loading');
   useEffect(() => {
@@ -155,26 +150,7 @@ function Dashboard() {
         </div>
       </section>
 
-      <section className="card">
-        <p className="font-bold">Kode untuk papan tulis</p>
-        <p className="mb-2 text-sm text-ink-muted">Siswa mengetik kode ini di Beranda (🔑 Punya kode dari guru?) untuk membuka tes/angket di HP masing-masing.</p>
-        <ul className="flex flex-col gap-1 text-sm">
-          {ACCESS.codes.map((c) => (
-            <li key={c.code} className="flex justify-between gap-2">
-              <span className="font-bold tracking-widest">{c.code}</span>
-              <span className="text-right text-ink-muted">{c.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="card divide-y divide-line">
-        <Toggle
-          label="Izinkan siswa membuat kode sendiri"
-          desc="Matikan saat penelitian resmi bila semua siswa memakai kartu kode dari Anda."
-          checked={r.allowSelfCode}
-          onChange={(v) => void update({ allowSelfCode: v })}
-        />
         <Toggle
           label="Busu AI daring di Tanya Busu"
           desc="Pertanyaan siswa dikirim ke OpenRouter bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
@@ -207,8 +183,6 @@ function Dashboard() {
       </section>
 
       <StudentList />
-
-      <CodeCards />
     </div>
   );
 }

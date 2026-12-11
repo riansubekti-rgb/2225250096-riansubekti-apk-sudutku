@@ -126,6 +126,7 @@
 - [x] 7.29 D25–D27: Busu tanpa materi (cari salah & buat soal), masuk nama + kelas, video pembelajaran
 - [x] 7.31 D28: Busu AI membahas topik apa saja + aturan aman untuk anak
 - [x] 7.32 D29–D30: masuk kode + kelas, video bercerita, misi petualangan
+- [x] 7.33 D31: masuk nama + kelas bebas; kode dari guru dihapus
 - [ ] 7.30 Tinjau isi video (content/video/lessons.json) & kalimat Busu (content/mascot/tanya.json) oleh peneliti/ahli
 - [x] 7.23 Deploy Vercel + isi OPENROUTER_API_KEY, uji Busu AI di HP sungguhan
 - [x] 7.24a Lembar validasi ahli RMT dibangkitkan: content/rmt/REVIEW-rmt.md

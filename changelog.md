@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.11.0] — 2026-12-11 — Masuk dengan nama + kelas bebas, tanpa kode dari guru
+
+### Diubah
+- **Masuk dengan nama + kelas** (D31, menggantikan D29); kelas bebas diisi. Kode penelitian kembali dibuat otomatis. Kartu kode & kode buatan siswa dihapus.
+
+### Dihapus
+- Fitur **kode dari guru** (D31, menggantikan D13). Tes dan angket kini dibuka dari `/peneliti` di HP masing-masing.
+
 ## [0.10.0] — 2026-12-11 — Video bercerita, misi petualangan, masuk dengan kode + kelas
 
 ### Diubah

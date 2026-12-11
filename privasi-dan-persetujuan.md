@@ -9,7 +9,7 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 
 | | Keterangan |
 |---|---|
-| **Yang dicatat** | Kode siswa, kelas, nama panggilan (bila diisi di Profil; hanya di HP), jawaban latihan dan tes, waktu mengerjakan, penggunaan petunjuk, jawaban angket, dan aktivitas di aplikasi (halaman yang dibuka). |
+| **Yang dicatat** | Nama panggilan dan kelas, kode data otomatis, jawaban latihan dan tes, waktu mengerjakan, penggunaan petunjuk, jawaban angket, dan aktivitas di aplikasi (halaman yang dibuka). |
 | **Yang TIDAK dicatat** | Nama lengkap, nomor HP, email, alamat, lokasi, foto, suara, kontak, dan ID perangkat asli. Aplikasi tidak meminta izin kamera, lokasi, atau mikrofon. |
 | **Tempat penyimpanan** | Hanya di HP yang dipakai (penyimpanan browser). **Tidak ada server** dan tidak ada pengiriman otomatis ke internet. |
 | **Keluarnya data** | Hanya saat peneliti menekan *Ekspor data* di Mode Peneliti (dilindungi PIN). |
@@ -40,7 +40,7 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 >
 > Saya memahami bahwa:
 > 1. Anak saya mengerjakan soal dan mengisi angket di aplikasi selama 2 kali pertemuan di sekolah.
-> 2. Aplikasi **tidak** mengambil nama lengkap, nomor HP, foto, atau lokasi. Anak saya hanya memakai kode siswa dan kelas.
+> 2. Aplikasi **tidak** mengambil nama lengkap, nomor HP, foto, atau lokasi. Anak saya hanya memakai nama panggilan dan kelas.
 > 3. Data dipakai hanya untuk penelitian dan dilaporkan tanpa identitas anak.
 > 4. Anak saya boleh berhenti kapan saja tanpa konsekuensi terhadap nilai sekolah.
 > 5. Jika memakai HP pribadi, aplikasi dapat dihapus setelah penelitian (Chrome › Setelan › Setelan situs › hapus data situs SudutKu).
@@ -59,4 +59,4 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 
 ## D. Persetujuan Siswa (dibacakan di kelas)
 
-> "Kalian akan memakai aplikasi SudutKu untuk belajar sudut. Aplikasi ini tidak meminta nama lengkap atau nomor HP kalian, cukup kode siswa dan kelas. Jawaban kalian dipakai untuk penelitian, bukan untuk nilai rapor. Kalau tidak ingin ikut, kalian boleh bilang ke guru."
+> "Kalian akan memakai aplikasi SudutKu untuk belajar sudut. Aplikasi ini tidak meminta nama lengkap atau nomor HP kalian, cukup nama panggilan dan kelas. Jawaban kalian dipakai untuk penelitian, bukan untuk nilai rapor. Kalau tidak ingin ikut, kalian boleh bilang ke guru."

@@ -25,7 +25,6 @@ SudutKu dikembangkan untuk penelitian R&D (ADDIE) S1 Pendidikan Matematika. Ranc
 
 **Untuk peneliti**
 - Tes Awal/Akhir (10 PG paralel), angket IL/EL/GL, SUS, dan pendapat siswa.
-- **Kode dari guru** untuk membuka tes/angket di banyak HP sekaligus.
 - **Mode Peneliti** (PIN): ekspor ZIP berisi CSV (skor, N-gain, beban kognitif, log belajar) dan daftar nama ↔ kode siswa.
 - Satu HP bisa dipakai bergantian oleh beberapa siswa tanpa data tercampur.
 

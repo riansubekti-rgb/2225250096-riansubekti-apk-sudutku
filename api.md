@@ -232,7 +232,6 @@ File: `literacy-pretest.json`, `literacy-posttest.json`, `cl-questionnaire.json`
 | `content/problems/templates.json` | `TemplatesSchema` | Template soal latihan acak (angka / bervariabel) |
 | `content/literacy/missions.json` | `MissionsSchema` | Misi 3D: konteks, pasangan ekspresi, pertanyaan tafsirkan |
 | `content/progress/badges.json` | `BadgesSchema` | Lencana & label keterampilan |
-| `content/instruments/access-codes.json` | `AccessCodesSchema` | Kode dari guru → instrumen yang dibuka |
 | `content/instruments/{paas,cl-questionnaire,sus,student-response}.json` | `PaasSchema`, `QuestionnaireSchema` | Instrumen kuesioner (DRAF) |
 
 ### 2.7 Adegan 3D — rancangan awal kontrak modul (implementasi v0.1 lihat architecture.md §7)

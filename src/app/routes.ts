@@ -29,7 +29,6 @@ export const EXTRA_TITLES: Record<string, string> = {
   '/tes/awal': 'Tes Awal',
   '/tes/akhir': 'Tes Akhir',
   '/peneliti': 'Mode Peneliti',
-  '/kode': 'Kode dari Guru',
   '/tanya': 'Tanya Busu',
   '/video': 'Video Pembelajaran',
   '/profil': 'Profil Saya',

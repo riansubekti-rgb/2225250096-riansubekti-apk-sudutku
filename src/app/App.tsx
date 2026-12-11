@@ -12,7 +12,6 @@ import { TesPage } from '../pages/TesPage';
 import { PemanasanPage } from '../pages/PemanasanPage';
 import { MisiPage } from '../pages/MisiPage';
 import { ProgresPage } from '../pages/ProgresPage';
-import { KodePage } from '../pages/KodePage';
 import { VideoPage } from '../pages/VideoPage';
 import { TanyaPage } from '../pages/TanyaPage';
 import { ProfilPage } from '../pages/ProfilPage';
@@ -48,7 +47,6 @@ export function App() {
           <Route path="/tes/:kind" element={<TesPage />} />
           <Route path="/angket/:id" element={<AngketPage />} />
           <Route path="/peneliti" element={<PenelitiPage />} />
-          <Route path="/kode" element={<KodePage />} />
           <Route path="/video" element={<VideoPage />} />
           <Route path="/tanya" element={<TanyaPage />} />
           <Route path="/profil" element={<ProfilPage />} />

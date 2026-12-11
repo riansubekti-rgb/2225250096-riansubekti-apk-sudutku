@@ -278,24 +278,6 @@ export const BadgesSchema = z.object({
   kcLabel: z.object({ KC_IDENTIFY: z.string(), KC_RULE: z.string(), KC_NUMERIC: z.string(), KC_ALGEBRA: z.string() }),
 });
 
-export const AccessCodesSchema = z.object({
-  version: z.string(),
-  note: z.string().optional(),
-  codes: z.array(
-    z.object({
-      code: z.string().regex(/^[A-Z0-9]{3,12}$/),
-      label: z.string(),
-      patch: z.object({
-        pretestOpen: z.boolean().optional(),
-        posttestOpen: z.boolean().optional(),
-        clOpen: z.boolean().optional(),
-        susOpen: z.boolean().optional(),
-        meeting: z.number().int().min(1).max(2).optional(),
-      }),
-    }),
-  ),
-});
-
 const BusuLineSchema = z.object({ mood: MoodSchema, text: z.string().max(220) });
 
 const BusuReplySchema = z.object({ mood: MoodSchema, text: z.string().max(220), followups: z.array(z.string()).optional() });

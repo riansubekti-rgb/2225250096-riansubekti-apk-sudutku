@@ -17,7 +17,7 @@ test('PWA tetap berjalan tanpa internet (mode pesawat), termasuk 3D', async ({ p
   await context.setOffline(true);
 
   await page.reload();
-  await expect(page.getByText('Hai, Teman!')).toBeVisible();
+  await expect(page.getByText('Hai, Raka!')).toBeVisible();
   await page.goto('/kenali');
   await expect(page.getByRole('heading', { name: /Sudut Berpelurus/ })).toBeVisible();
   await page.goto('/misi?misi=1');

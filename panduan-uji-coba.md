@@ -12,23 +12,20 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 - [ ] Aplikasi sudah online, mis. `https://sudutku.vercel.app` (lihat readme.md › *Memasang aplikasi online*).
 - [ ] Coba sendiri dari HP Android: buka link di **Chrome**, pasang ke layar utama, lalu nyalakan mode pesawat dan pastikan aplikasi tetap terbuka.
 - [ ] Instrumen (soal tes, angket) sudah divalidasi dan file DRAF sudah diganti. Selama masih draf, Mode Peneliti menampilkan peringatan ⚠️.
-- [ ] **Kode siswa:** siswa masuk dengan **kode siswa + kelas** (mis. `7A`). Buka `…vercel.app/peneliti` (tidak ada tautannya di halaman Masuk agar siswa tidak membukanya) › buat PIN › *Kartu kode siswa* › buat & cetak. Buat kode di **satu perangkat saja**. Alternatif: siswa membuat kode sendiri di halaman Masuk dan **mencatatnya di buku**.
-- [ ] Buat **daftar pasangan nama siswa ↔ kode** di kertas atau Excel milik peneliti, terpisah dari data penelitian.
+- [ ] **Masuk dengan nama + kelas** (kelas bebas diisi). Siswa harus menulis **nama dan kelas yang sama** di setiap pertemuan; nama kembar dalam satu kelas harus dibedakan (mis. "Rani P").
+- [ ] Siapkan **daftar nama panggilan per kelas**. Kode data tiap siswa ada di `/peneliti` › *Daftar siswa di HP ini*.
 - [ ] Siapkan surat izin sekolah dan persetujuan orang tua (lihat privasi-dan-persetujuan.md).
 - [ ] Kirim link ke grup kelas sehari sebelumnya, dengan pesan: *"Buka link ini di Chrome, ketuk ⋮ › Tambahkan ke layar utama."* Pemasangan sebelum hari H menghemat kuota dan waktu.
 - [ ] Siapkan 2–3 HP cadangan yang aplikasinya sudah terpasang.
 
-**Kode dari guru** (ditulis di papan tulis, lalu diketik siswa di Beranda › 🔑 *Punya kode dari guru?*):
+**Membuka tes & angket** (kode dari guru sudah dihapus sejak v0.11): di **setiap HP siswa**, buka alamat `…vercel.app/peneliti` › masukkan PIN › nyalakan sakelarnya:
 
-| Kode | Membuka |
+| Sakelar | Kapan |
 |---|---|
-| `TESAWAL` | Tes Awal (pretest) |
-| `ANGKET1` | Angket beban belajar, pertemuan 1 |
-| `ANGKET2` | Angket beban belajar, pertemuan 2 |
-| `TESAKHIR` | Tes Akhir (posttest) |
-| `PENDAPAT` | Angket kemudahan (SUS) + pendapat siswa |
-
-> Kode bisa diganti di `content/instruments/access-codes.json`, lalu aplikasi dipasang ulang.
+| Tes Awal (pretest) | Awal pertemuan 1 |
+| Angket beban belajar (pilih Pertemuan 1 atau 2 dulu) | Akhir tiap pertemuan |
+| Tes Akhir (posttest) | Pertemuan 2 |
+| Angket kemudahan (SUS) + pendapat | Paling akhir |
 
 ---
 
@@ -42,24 +39,24 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–10 | Pembukaan | Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu mengetik **kode siswa dan kelas**. |
-| 10–25 | **Tes Awal** | Tulis `TESAWAL` di papan. Siswa: 🔑 › ketik kode › kerjakan 10 soal › *Kirim*. Selama tes, materi terkunci. |
+| 0–10 | Pembukaan | Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu mengetik **nama dan kelas**. |
+| 10–25 | **Tes Awal** | Nyalakan sakelar Tes Awal di `/peneliti`. Siswa mengerjakan 10 soal › *Kirim*. Selama tes, materi terkunci. |
 | 25–35 | Pemanasan | Bagian 1 |
 | 35–50 | Kenali Hubungan + Lab Sudut | Bagian 2–3 |
 | 50–70 | Contoh Bertahap + Latihan | Bagian 4–5. Setelah setiap 5 soal latihan muncul skala usaha mental (1–9). |
-| 70–75 | **Angket beban belajar** | Tulis `ANGKET1` di papan. |
+| 70–75 | **Angket beban belajar** | Nyalakan sakelar angket beban belajar (Pertemuan 1). |
 | 75–80 | Penutup | Siswa ketuk namanya (kanan atas) › *Keluar & ganti siswa*. **Peneliti mengekspor data di setiap HP** (lihat §4). |
 
 ## 3. Pertemuan 2 (± 80 menit)
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–5 | Masuk | Siswa mengetik **kode yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
+| 0–5 | Masuk | Siswa mengetik **nama dan kelas yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
 | 5–35 | Latihan lanjutan | Bagian 5 (soal ber-x akan muncul jika siswa sudah siap) |
 | 35–55 | Misi Dunia Nyata (3D) | Bagian 6 |
-| 55–60 | **Angket beban belajar** | `ANGKET2` |
-| 60–75 | **Tes Akhir** | `TESAKHIR` |
-| 75–80 | **Angket kemudahan & pendapat** | `PENDAPAT`. Lalu *Keluar & ganti siswa* dan **ekspor data**. |
+| 55–60 | **Angket beban belajar** | Sakelar angket beban belajar (Pertemuan 2) |
+| 60–75 | **Tes Akhir** | Sakelar Tes Akhir |
+| 75–80 | **Angket kemudahan & pendapat** | Sakelar angket kemudahan. Lalu *Keluar & ganti siswa* dan **ekspor data**. |
 
 ---
 
@@ -81,9 +78,8 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 | Masalah | Penyelesaian |
 |---|---|
 | Link dibuka dari WhatsApp dan muncul peringatan "Buka di Chrome" | Ketuk ⋮ › *Buka di Chrome* (atau *Buka di browser*). |
-| "Kelasnya belum tepat" | Tulis kelas seperti `7A` (angka lalu huruf). |
-| Siswa masuk sebagai temannya | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan kode yang benar. Catat kejadiannya untuk pembersihan data. |
-| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan kode yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
+| Siswa masuk sebagai temannya | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan nama yang benar. Catat kejadiannya untuk pembersihan data. |
+| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan nama dan kelas yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
 | HP dibiarkan 20 menit | Sesi tertutup otomatis. Progres tetap tersimpan, siswa cukup masuk lagi. |
 | Gambar 3D tidak muncul / HP lambat | Aplikasi otomatis memakai gambar 2D. Kegiatan tetap bisa dilanjutkan. |
 | Siswa menghapus data Chrome | Data di HP itu hilang. Karena itu ekspor dilakukan di akhir **setiap** pertemuan. Ingatkan siswa untuk tidak membersihkan Chrome selama penelitian. |

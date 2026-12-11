@@ -174,10 +174,6 @@ export function HomePage() {
         </Link>
       )}
 
-      <Link to="/kode" className="mx-auto py-2 text-sm text-ink-muted underline">
-        🔑 Punya kode dari guru?
-      </Link>
-
       <InstallButton />
     </div>
   );

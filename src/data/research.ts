@@ -9,8 +9,6 @@ export interface ResearchState {
   susOpen: boolean;
   /** Pertemuan ke- (D9: 2 pertemuan); dicatat pada kuesioner IL/EL/GL. */
   meeting: number;
-  /** Siswa boleh membuat kode sendiri di halaman Masuk (D23). */
-  allowSelfCode: boolean;
   /** Tanya Busu boleh memakai AI daring (OpenRouter, model gratis) bila ada internet (D24). */
   allowOnlineAI: boolean;
 }
@@ -21,7 +19,6 @@ export const DEFAULT_RESEARCH: ResearchState = {
   clOpen: false,
   susOpen: false,
   meeting: 1,
-  allowSelfCode: true,
   allowOnlineAI: true,
 };
 
@@ -117,14 +114,4 @@ export async function setPin(pin: string): Promise<void> {
 export async function checkPin(pin: string): Promise<boolean> {
   const row = await db.settings.get('pinHash');
   return Boolean(row) && row!.value === (await sha256(`sudutku:${pin}`));
-}
-
-/* ---------- daftar kode siswa acak per kelas (D22) ---------- */
-
-export async function getCodeSheet(classLetter: string): Promise<string[]> {
-  return ((await db.settings.get(`codes:${classLetter}`))?.value as string[] | undefined) ?? [];
-}
-
-export async function saveCodeSheet(classLetter: string, codes: string[]): Promise<void> {
-  await db.settings.put({ key: `codes:${classLetter}`, value: codes });
 }
