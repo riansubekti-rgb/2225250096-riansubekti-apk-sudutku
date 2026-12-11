@@ -302,6 +302,7 @@ Buka aplikasi → Masuk (kode kelas + kode siswa)
 | D29 | Masuk kode + kelas (v0.10) | **Permintaan peneliti**, menggantikan D26: kode siswa (kartu dari peneliti atau buat sendiri) + kelas. Kode yang sama dengan kelas berbeda ditolak. Tautan Mode Peneliti disembunyikan; halaman `/peneliti` tetap ada karena satu-satunya jalan mengekspor data |
 | D30 | Video & misi dibuat menarik (v0.10) | **Permintaan peneliti:** cerita, tokoh, tebak-tebakan, bintang & pangkat, suasana 3D. Dijaga agar tetap bermakna: benda di latar video bergerak mengikuti sudut; suasana 3D diam, berwarna pastel, dan tidak menutupi sudut; tidak ada yang berputar sendiri |
 | D31 | Masuk nama + kelas bebas; kode dari guru dihapus (v0.11) | **Permintaan peneliti**, menggantikan D13 & D29. Kelas tidak divalidasi; "VII-A"/"7A" tetap dikenali sama. Tes/angket dibuka lewat sakelar di `/peneliti` pada tiap HP |
+| D32 | Masuk dengan kode saja (v0.12) | **Permintaan peneliti**, menggantikan bagian masuk D31: nama kembar tidak boleh berbagi akun. Kode acak dibuat siswa sendiri (nama + kelas bebas diisi sekali). Kode yang sama bisa dipakai di HP lain |
 | D14 | Kebocoran tes | Materi, latihan, dan misi tidak boleh memakai butir/konteks yang sama dengan pretest/posttest — dicek otomatis di `content.test.ts` |
 
 **Usulan pembagian 2 pertemuan** (perlu dikonfirmasi):

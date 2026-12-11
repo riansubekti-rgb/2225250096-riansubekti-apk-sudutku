@@ -6,6 +6,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.12.0] — 2026-12-11 — Masuk dengan kode saja
+
+### Diubah
+- **Masuk hanya dengan kode siswa** (D32, menggantikan D31) agar siswa yang namanya sama tidak masuk ke akun yang sama. Siswa baru menekan *Belum punya kode? Buat*, mengisi nama & kelas (bebas) sekali, lalu mencatat kodenya.
+
 ## [0.11.0] — 2026-12-11 — Masuk dengan nama + kelas bebas, tanpa kode dari guru
 
 ### Diubah

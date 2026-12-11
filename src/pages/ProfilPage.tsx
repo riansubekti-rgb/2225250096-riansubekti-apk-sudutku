@@ -61,7 +61,7 @@ export function ProfilPage() {
       </section>
 
       <MascotBubble mood="wink" size={48}>
-        Ini profilmu! Kalau mau lanjut lagi nanti, masuk dengan nama dan kelas yang sama, ya.
+        Ini profilmu! Catat kode siswamu, ya. Kode itu dipakai setiap kali kamu masuk.
       </MascotBubble>
 
       <section className="card">

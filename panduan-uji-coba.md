@@ -12,8 +12,8 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 - [ ] Aplikasi sudah online, mis. `https://sudutku.vercel.app` (lihat readme.md › *Memasang aplikasi online*).
 - [ ] Coba sendiri dari HP Android: buka link di **Chrome**, pasang ke layar utama, lalu nyalakan mode pesawat dan pastikan aplikasi tetap terbuka.
 - [ ] Instrumen (soal tes, angket) sudah divalidasi dan file DRAF sudah diganti. Selama masih draf, Mode Peneliti menampilkan peringatan ⚠️.
-- [ ] **Masuk dengan nama + kelas** (kelas bebas diisi). Siswa harus menulis **nama dan kelas yang sama** di setiap pertemuan; nama kembar dalam satu kelas harus dibedakan (mis. "Rani P").
-- [ ] Siapkan **daftar nama panggilan per kelas**. Kode data tiap siswa ada di `/peneliti` › *Daftar siswa di HP ini*.
+- [ ] **Masuk dengan kode** (v0.12): pertemuan 1, siswa menekan *Belum punya kode? Buat*, mengisi nama panggilan dan kelas, lalu **mencatat kodenya di buku**. Pertemuan berikutnya cukup mengetik kode itu.
+- [ ] **Catat kode setiap siswa** (untuk yang lupa). Kodenya juga ada di `/peneliti` › *Daftar siswa di HP ini*.
 - [ ] Siapkan surat izin sekolah dan persetujuan orang tua (lihat privasi-dan-persetujuan.md).
 - [ ] Kirim link ke grup kelas sehari sebelumnya, dengan pesan: *"Buka link ini di Chrome, ketuk ⋮ › Tambahkan ke layar utama."* Pemasangan sebelum hari H menghemat kuota dan waktu.
 - [ ] Siapkan 2–3 HP cadangan yang aplikasinya sudah terpasang.
@@ -39,7 +39,7 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–10 | Pembukaan | Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu mengetik **nama dan kelas**. |
+| 0–10 | Pembukaan | Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu **membuat kode siswa** dan mencatatnya. |
 | 10–25 | **Tes Awal** | Nyalakan sakelar Tes Awal di `/peneliti`. Siswa mengerjakan 10 soal › *Kirim*. Selama tes, materi terkunci. |
 | 25–35 | Pemanasan | Bagian 1 |
 | 35–50 | Kenali Hubungan + Lab Sudut | Bagian 2–3 |
@@ -51,7 +51,7 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–5 | Masuk | Siswa mengetik **nama dan kelas yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
+| 0–5 | Masuk | Siswa mengetik **kode yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
 | 5–35 | Latihan lanjutan | Bagian 5 (soal ber-x akan muncul jika siswa sudah siap) |
 | 35–55 | Misi Dunia Nyata (3D) | Bagian 6 |
 | 55–60 | **Angket beban belajar** | Sakelar angket beban belajar (Pertemuan 2) |
@@ -78,8 +78,8 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 | Masalah | Penyelesaian |
 |---|---|
 | Link dibuka dari WhatsApp dan muncul peringatan "Buka di Chrome" | Ketuk ⋮ › *Buka di Chrome* (atau *Buka di browser*). |
-| Siswa masuk sebagai temannya | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan nama yang benar. Catat kejadiannya untuk pembersihan data. |
-| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan nama dan kelas yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
+| Siswa masuk sebagai temannya | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan kode yang benar. Catat kejadiannya untuk pembersihan data. |
+| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan kode yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
 | HP dibiarkan 20 menit | Sesi tertutup otomatis. Progres tetap tersimpan, siswa cukup masuk lagi. |
 | Gambar 3D tidak muncul / HP lambat | Aplikasi otomatis memakai gambar 2D. Kegiatan tetap bisa dilanjutkan. |
 | Siswa menghapus data Chrome | Data di HP itu hilang. Karena itu ekspor dilakukan di akhir **setiap** pertemuan. Ingatkan siswa untuk tidak membersihkan Chrome selama penelitian. |

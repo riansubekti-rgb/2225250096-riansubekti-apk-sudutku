@@ -33,17 +33,16 @@ test('siswa: masuk → pemanasan → kenali → lab → misi 3D → ganti siswa'
   // Ganti siswa
   await page.getByRole('link', { name: /Profil Raka/ }).click();
   await page.getByRole('button', { name: /Keluar & ganti siswa/ }).click();
-  await expect(page.getByLabel('Nama siswa')).toBeVisible();
+  await expect(page.getByLabel('Kode siswa')).toBeVisible();
 
   expect(errors).toEqual([]);
 });
 
-test('halaman Masuk: nama & kelas bebas; tanpa Mode Peneliti & kode dari guru', async ({ page }) => {
+test('halaman Masuk: hanya kode; salah ketik ditolak; tanpa Mode Peneliti', async ({ page }) => {
   await page.goto('/masuk');
-  await expect(page.getByRole('button', { name: 'Masuk' })).toBeDisabled();
+  await expect(page.getByRole('textbox')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Mode Peneliti' })).toHaveCount(0);
-  await loginNew(page, RAKA, 'Melati 2');
-  await expect(page.getByText(/kode dari guru/i)).toHaveCount(0);
-  await page.getByRole('link', { name: /Profil Raka/ }).click();
-  await expect(page.getByText('Kelas MELATI 2')).toBeVisible();
+  await page.getByLabel('Kode siswa').fill('A07J');
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('belum tepat');
 });

@@ -1,28 +1,14 @@
-import { codeFor, normalizeClass, normalizeName, sameStudent } from './identity';
-import { isValidStudentCode } from './studentCode';
+import { cleanClass, codeLetter, normalizeName } from './identity';
+import { isValidStudentCode, makeStudentCode } from './studentCode';
+import { makeRng } from '../random';
 
-describe('masuk dengan nama & kelas', () => {
-  it.each([['7a', '7A'], ['VII-A', '7A'], ['kelas 7 b', '7B'], ['viii c', '8C'], ['IX D', '9D']])('%s → %s', (raw, out) => {
-    expect(normalizeClass(raw)).toBe(out);
+describe('nama & kelas siswa', () => {
+  it('merapikan nama dan kelas', () => {
+    expect(normalizeName('  Rani   P ')).toBe('Rani P');
+    expect(cleanClass(' vii  a ')).toBe('VII A');
   });
-  it('kelas bebas: isian apa pun tetap menghasilkan kode yang sah', () => {
-    for (const c of ['A', '10 IPA 2', 'Melati', '-', '7.1', 'Kelas']) {
-      expect(normalizeClass(c)).not.toBe('');
-      expect(isValidStudentCode(codeFor('Rani', c))).toBe(true);
-    }
-    expect(sameStudent({ nickname: 'Rani', classCode: 'MELATI' }, 'rani', 'melati')).toBe(true);
-  });
-  it('merapikan spasi nama', () => expect(normalizeName('  Rani   P ')).toBe('Rani P'));
-  it('siswa yang sama dikenali; huruf besar-kecil tidak berpengaruh', () => {
-    expect(sameStudent({ nickname: 'Rani', classCode: '7A' }, ' rani ', 'vii a')).toBe(true);
-    expect(sameStudent({ nickname: 'Rani', classCode: 'A' }, 'Rani', '7A')).toBe(true); // profil lama
-    expect(sameStudent({ nickname: 'Rani', classCode: '7B' }, 'Rani', '7A')).toBe(false);
-  });
-  it('kode sama di HP mana pun, berbeda antarsiswa', () => {
-    expect(codeFor('Rani', '7A')).toBe(codeFor(' rani', 'VII-A'));
-    const names = Array.from({ length: 200 }, (_, i) => `Siswa ${i}`);
-    const codes = names.map((n) => codeFor(n, '7A'));
-    expect(new Set(codes).size).toBe(200);
-    expect(codes.every(isValidStudentCode)).toBe(true);
+  it('kelas bebas: isian apa pun menghasilkan kode yang sah', () => {
+    expect(codeLetter('7b')).toBe('B');
+    for (const c of ['A', '10 IPA 2', 'Melati', '-', '7.1', '1 O S']) expect(isValidStudentCode(makeStudentCode(codeLetter(c), makeRng(3)))).toBe(true);
   });
 });

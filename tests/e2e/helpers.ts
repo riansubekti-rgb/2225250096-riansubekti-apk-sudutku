@@ -1,11 +1,17 @@
 import type { Page } from '@playwright/test';
 
-export async function loginNew(page: Page, name: string, cls = '7A') {
+/** Siswa baru: buat kode, catat, masuk. Mengembalikan kodenya ("AK7-QM2"). */
+export async function loginNew(page: Page, name: string, cls = '7A'): Promise<string> {
   await page.goto('/masuk');
+  await page.getByRole('button', { name: /Belum punya kode/ }).click();
   await page.getByLabel('Nama siswa').fill(name);
   await page.getByLabel('Kelas').fill(cls);
-  await page.getByRole('button', { name: 'Masuk' }).click();
+  await page.getByRole('button', { name: /Buat kodeku/ }).click();
+  const code = (await page.getByTestId('kode-baru').innerText()).trim();
+  await page.getByLabel('Aku sudah mencatat kodeku').check();
+  await page.getByRole('button', { name: /Masuk & mulai belajar/ }).click();
   await page.getByText(`Hai, ${name}!`).waitFor();
+  return code;
 }
 
 export async function researcherOpen(page: Page, pin: string, toggles: RegExp[]) {
