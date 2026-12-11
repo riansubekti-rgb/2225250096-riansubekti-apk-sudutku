@@ -1,6 +1,6 @@
 import tanyaRaw from '../../../content/mascot/tanya.json';
 import templatesRaw from '../../../content/problems/templates.json';
-import { intentOf, matchKb, normalize, type KbEntry } from './assistant';
+import { intentOf, isAngleProblemRequest, matchKb, normalize, type KbEntry } from './assistant';
 import { checkWork, makeProblem } from './workCheck';
 import { makePair, solvePair } from '../problems/pair';
 import type { ProblemTemplate } from '../problems/generator';
@@ -10,10 +10,10 @@ const templates = templatesRaw.templates as unknown as ProblemTemplate[];
 
 describe('maksud siswa', () => {
   it.each([
-    ['Apa itu sudut berpelurus?', 'material'],
-    ['jelaskan materi sudut dong', 'material'],
-    ['rumus penyiku', 'material'],
-    ['berapa pelurus 40', 'material'],
+    ['Apa itu sudut berpelurus?', 'chat'],
+    ['jelaskan materi sudut dong', 'chat'],
+    ['rumus penyiku', 'chat'],
+    ['berapa pelurus 40', 'chat'],
     ['Penyiku dari 35 berapa?', 'chat'],
     ['Buatkan soal berpelurus', 'create'],
     ['mau latihan soal yang susah', 'create'],
@@ -24,6 +24,16 @@ describe('maksud siswa', () => {
     ['2x + 4x = 90, x = 12', 'check'],
     ['apakah x = 12 benar?', 'check'],
   ])('%s → %s', (t, i) => expect(intentOf(t)).toBe(i));
+});
+
+describe('permintaan soal', () => {
+  it.each([
+    ['Buatkan soal', true],
+    ['tolong buatkan soal berpenyiku yang susah dong', true],
+    ['buatkan soal tentang sudut bertolak belakang', true],
+    ['buatkan soal pecahan', false],
+    ['bikin soal bahasa inggris', false],
+  ])('%s → soal sudut: %s', (t, v) => expect(isAngleProblemRequest(t)).toBe(v));
 });
 
 describe('obrolan ringan', () => {

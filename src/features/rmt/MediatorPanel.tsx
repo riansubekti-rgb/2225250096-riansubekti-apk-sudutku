@@ -44,7 +44,7 @@ export function MediatorPanel({ relation, step, ctx }: { relation: Relation; ste
       )}
       {lockedNext && <p className="text-sm text-ink-muted">Coba jawab dulu, ya. Petunjuk terakhir terbuka setelah kamu mencoba.</p>}
       <Link to="/tanya" className="text-center text-sm font-bold text-accent underline">
-        💬 Salah di mana, ya? Tanya Busu
+        💬 Masih bingung? Tanya Busu
       </Link>
     </aside>
   );

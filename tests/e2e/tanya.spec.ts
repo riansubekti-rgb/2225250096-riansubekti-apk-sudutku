@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { RAKA, SINTA } from './codes';
 import { loginNew } from './helpers';
 
-test('Tanya Busu: menolak materi, mencari letak salah, dan membuat soal', async ({ page }) => {
+test('Tanya Busu tanpa AI: jujur tidak tersambung, tetap mencari letak salah dan membuat soal', async ({ page }) => {
   let aiCalls = 0;
   await page.route('**/api/tutor', (route) => {
     aiCalls++;
@@ -15,13 +15,10 @@ test('Tanya Busu: menolak materi, mencari letak salah, dan membuat soal', async 
     await page.getByRole('button', { name: 'Kirim pertanyaan' }).click();
   };
 
-  // Materi ditolak di HP, tanpa bertanya ke AI
   await ask('Apa itu sudut berpelurus?');
-  await expect(page.getByText(/tidak bisa membahas materi/)).toHaveCount(1);
+  await expect(page.getByText(/sedang tidak bisa dihubungi/)).toBeVisible();
   await expect(page.getByRole('link', { name: /Tonton video/ })).toBeVisible();
-  await ask('penyiku dari 35 berapa');
-  await expect(page.getByText(/tidak bisa membahas materi/)).toHaveCount(2);
-  expect(aiCalls).toBe(0);
+  expect(aiCalls).toBe(1);
 
   // Letak kesalahan ditunjukkan, jawabannya tidak dibocorkan
   await ask('2x + 4x = 90, 6x = 90, x = 12');
@@ -65,4 +62,22 @@ test('Tanya Busu memakai Busu AI (OpenRouter) bila tersedia, tanpa mengirim kode
   await expect.poll(() => sent.length).toBe(2);
   expect(sent[1]).toMatchObject({ attempted: true });
   expect((sent[1]!.history as unknown[]).length).toBe(2);
+});
+
+test('Tanya Busu: topik apa saja diteruskan ke Busu AI', async ({ page }) => {
+  const sent: string[] = [];
+  await page.route('**/api/tutor', async (route) => {
+    sent.push((route.request().postDataJSON() as { question: string }).question);
+    await route.fulfill({ json: { text: `Jawaban ke-${sent.length} dari Busu.` } });
+  });
+  await loginNew(page, RAKA);
+  await page.goto('/tanya');
+  await expect(page.getByText(/Busu AI aktif/)).toBeVisible();
+  const questions = ['Apa itu sudut berpelurus?', 'kenapa langit biru?', 'siapa penemu lampu', 'buatkan soal pecahan'];
+  for (const [i, q] of questions.entries()) {
+    await page.getByLabel('Pertanyaan untuk Busu').fill(q);
+    await page.getByRole('button', { name: 'Kirim pertanyaan' }).click();
+    await expect(page.getByText(`Jawaban ke-${i + 1} dari Busu.`)).toBeVisible();
+  }
+  expect(sent).toEqual(questions);
 });

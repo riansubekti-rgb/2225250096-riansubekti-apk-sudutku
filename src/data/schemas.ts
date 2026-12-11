@@ -293,7 +293,7 @@ export const TanyaSchema = z.object({
   greeting: z.string(),
   suggestions: z.array(z.string()).min(1),
   texts: z.object({
-    refuse: BusuReplySchema,
+    offline: BusuReplySchema,
     needWork: BusuReplySchema,
     needAnswer: BusuReplySchema,
     problem: BusuReplySchema,

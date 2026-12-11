@@ -47,8 +47,8 @@ SudutKu dipakai oleh siswa SMP, yaitu anak di bawah umur. Karena itu aplikasi di
 >
 > **Tambahan: Busu AI daring (fitur *Tanya Busu*)**
 >
-> Aplikasi memiliki fitur tanya-jawab dengan maskot Busu. Jika ada internet, pertanyaan anak dapat dijawab oleh kecerdasan buatan (AI) melalui layanan OpenRouter (Amerika Serikat), yang hanya meneruskannya ke penyedia AI yang tidak menyimpan dan tidak memakai data untuk melatih AI. AI ini diatur untuk **menuntun anak berpikir, bukan memberikan jawaban langsung**, dan hanya membahas materi sudut.
-> - Yang dikirim hanya **teks pertanyaan anak** tentang materi sudut. Nama, kode siswa, nomor HP, dan email **tidak dikirim**; bila terketik, aplikasi menghapusnya otomatis.
+> Aplikasi memiliki fitur tanya-jawab dengan maskot Busu. Jika ada internet, pertanyaan anak dapat dijawab oleh kecerdasan buatan (AI) melalui layanan OpenRouter (Amerika Serikat), yang hanya meneruskannya ke penyedia AI yang tidak menyimpan dan tidak memakai data untuk melatih AI. AI ini diatur untuk **menuntun anak berpikir, bukan memberikan jawaban langsung**. Anak boleh bertanya tentang **topik apa saja**; AI diberi aturan agar jawabannya aman untuk anak, tetapi jawaban AI tetap bisa keliru.
+> - Yang dikirim hanya **teks percakapan anak** dengan Busu. Nama, kode siswa, nomor HP, dan email **tidak dikirim**; bila terketik, aplikasi menghapusnya otomatis.
 > - Percakapan tidak disimpan oleh aplikasi SudutKu.
 > - Tanpa izin ini, anak tetap bisa memakai Tanya Busu dengan jawaban offline (tanpa AI).
 >

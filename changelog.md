@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.9.0] — 2026-12-11 — Busu AI membahas apa saja
+
+### Diubah
+- **Tanya Busu boleh membahas topik apa saja** (D28, menggantikan D25), dengan aturan aman untuk anak di instruksi AI. Untuk soal, Busu tetap tidak memberi jawaban akhir sebelum siswa mencoba (RMT). Mencari letak kesalahan & membuat soal sudut tetap dikerjakan di HP.
+- Surat izin orang tua & dokumen privasi disesuaikan (topik tidak lagi dibatasi pada sudut).
+
 ## [0.8.0] — 2026-12-11 — Busu pencari salah, video pembelajaran, masuk dengan nama & kelas
 
 ### Diubah

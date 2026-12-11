@@ -1,4 +1,4 @@
-import { REFUSAL, buildMessages, extractText, parseRequest, scrub, systemPrompt } from '../../api/_core';
+import { buildMessages, extractText, parseRequest, scrub, systemPrompt } from '../../api/_core';
 
 const base = { relation: 'supplementary', step: 6, stepTitle: 'Latihan', task: '55° dan b', attempt: '', attempted: false, question: 'bagaimana caranya?' };
 
@@ -32,12 +32,13 @@ describe('inti tutor AI (OpenRouter)', () => {
     expect(p2).toContain('SUDAH mencoba');
   });
 
-  it('AI dilarang membahas materi dan hanya mencari letak kesalahan (D25)', () => {
+  it('topik bebas, tetapi aturan keamanan anak selalu ada (D28)', () => {
     for (const attempted of [true, false]) {
       const p = systemPrompt(parseRequest({ ...base, relation: 'general', step: 0, attempted })!);
-      expect(p).toContain('JANGAN membahas materi');
-      expect(p).toContain('JANGAN memberi jawaban akhir');
-      expect(p).toContain(REFUSAL);
+      expect(p).toContain('membahas APA SAJA');
+      expect(p).toContain('anak di bawah umur');
+      expect(p).toContain('guru BK');
+      expect(p).toContain('data pribadi');
     }
   });
 

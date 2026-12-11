@@ -127,11 +127,11 @@ bu = load('mascot/busu.json')
 tq = load('mascot/tanya.json')
 out += ['## 5b. Maskot Busu & Tanya Busu', '', '**Perkenalan di halaman Masuk:**'] + [f"- ({l['mood']}) {l['text']}" for l in bu['intro']]
 out += ['', '**Kalimat saat Busu diketuk di Beranda:**'] + [f"- ({l['mood']}) {l['text']}" for l in bu['tapLines']]
-out += ['', '**Tanya Busu (mencari kesalahan & membuat soal; tidak membahas materi)** — sapaan: ' + tq['greeting'], '', '| Topik | Contoh kata kunci | Jawaban Busu |', '|---|---|---|']
+out += ['', '**Tanya Busu (topik bebas lewat Busu AI; mencari kesalahan & membuat soal di HP)** — sapaan: ' + tq['greeting'], '', '| Topik | Contoh kata kunci | Jawaban Busu |', '|---|---|---|']
 for e in tq['entries']:
     out.append(f"| {e['id']} | {', '.join(e['keywords'][:3])} | {e['answer']} |")
 out += ['', *[f"- {k}: {v['text']}" for k, v in tq['texts'].items()], '',
-        'Busu tidak membahas materi. Ia memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.']
+        'Pertanyaan lain dijawab Busu AI. Busu memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.']
 out.append(NOTE)
 
 # 6. Instrumen kuesioner (draf)

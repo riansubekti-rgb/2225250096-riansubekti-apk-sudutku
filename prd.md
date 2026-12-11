@@ -298,6 +298,7 @@ Buka aplikasi → Masuk (kode kelas + kode siswa)
 | D25 | Tanya Busu tanpa materi (v0.8) | **Permintaan peneliti:** Busu/AI tidak membahas materi; hanya membantu mencari letak kesalahan dan membuatkan soal (soal dari generator aplikasi, bukan dari AI). Menggantikan isi D15 |
 | D26 | Masuk dengan nama & kelas (v0.8) | **Permintaan peneliti:** menggantikan D12/D22/D23. Cukup nama panggilan + kelas; kode penelitian dibuat otomatis (sama di HP mana pun untuk nama & kelas yang sama). Nama tetap tidak diekspor. Nama kembar dalam satu kelas harus dibedakan (mis. "Rani P") |
 | D27 | Video pembelajaran (v0.8) | Animasi di dalam aplikasi dengan narasi suara HP (bukan berkas MP4): ringan, jalan tanpa internet. Tidak berputar sendiri; siswa yang mengatur |
+| D28 | Busu AI topik bebas (v0.9) | **Permintaan peneliti**, menggantikan D25: Busu AI boleh membahas apa saja, dengan aturan aman untuk anak. Aturan RMT tetap: tidak memberi jawaban akhir soal sebelum siswa mencoba. Perlu diketahui dosen pembimbing & orang tua |
 | D14 | Kebocoran tes | Materi, latihan, dan misi tidak boleh memakai butir/konteks yang sama dengan pretest/posttest — dicek otomatis di `content.test.ts` |
 
 **Usulan pembagian 2 pertemuan** (perlu dikonfirmasi):

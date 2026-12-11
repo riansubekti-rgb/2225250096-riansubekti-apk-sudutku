@@ -279,19 +279,19 @@ _Catatan validator:_ ______________________________________
 - (wink) Kalau lihat kotak kecil di pojok sudut, itu tandanya siku-siku. Sembilan puluh derajat!
 - (proud) Salah itu nggak apa-apa! Setiap kali mencoba lagi, otakmu makin kuat. Semangat!
 
-**Tanya Busu (mencari kesalahan & membuat soal; tidak membahas materi)** — sapaan: Haiii! Aku Busu! Aku bisa bantu mencari di mana salahmu, atau membuatkan soal. Tulis langkahmu dipisah koma, misalnya: 2x + 4x = 90, 6x = 90, x = 12.
+**Tanya Busu (topik bebas lewat Busu AI; mencari kesalahan & membuat soal di HP)** — sapaan: Haiii! Aku Busu! Kamu boleh tanya apa saja kepadaku. Aku juga bisa mencari di mana salahmu dan membuatkan soal, lho!
 
 | Topik | Contoh kata kunci | Jawaban Busu |
 |---|---|---|
-| salam | halo, hai, hi | Hai juga! Mau kuperiksa pekerjaanmu, atau mau kubuatkan soal? |
+| salam | halo, hai, hi | Hai juga! Mau tanya apa hari ini? |
 | terima-kasih | terima kasih, oke paham, sudah paham | Sama-sama! Senang bisa membantu. Semangat terus belajarnya! |
-| siapa-busu | siapa kamu, kamu siapa, siapa busu | Aku Busu, si busur derajat! Aku bisa mencari di mana letak salahmu dan membuatkan soal. |
+| siapa-busu | siapa kamu, kamu siapa, siapa busu | Aku Busu, si busur derajat! Aku teman belajarmu. Tanya apa saja, ya! |
 | pembuat | siapa pembuat, yang membuat, siapa yang buat | SudutKu dan aku dibuat oleh Kak Rian Subekti, mahasiswa S1 Pendidikan Matematika. Tujuannya supaya kamu mudah memahami materi garis dan sudut. |
 | tiga-d | 3d, putar gambar, lihat sebagai 2d | Di Misi Dunia Nyata, geser gambar dengan satu jari untuk memutarnya, dan cubit untuk memperbesar. Ketuk “Lihat sebagai 2D” untuk melihat model matematikanya. |
 | tes | pretest, posttest, tes awal | Tes Awal dan Tes Akhir dikerjakan sendiri tanpa bantuanku, ya. Dari situ gurumu bisa tahu seberapa besar kemajuanmu. Kamu pasti bisa! |
 | bosan | bosan, malas, ngantuk | Wah, ayo semangat! Coba Lab Sudut: geser garisnya dan lihat angkanya berubah. Atau kumpulkan lencana di Misi Dunia Nyata! |
 
-- refuse: Maaf, aku tidak bisa membahas materi. Aku bisa mencari di mana salahmu atau membuatkan soal. Kalau mau belajar materinya, tonton videonya, ya!
+- offline: Maaf, Busu AI sedang tidak bisa dihubungi. Coba tanya lagi sebentar lagi, ya! Sambil menunggu, aku tetap bisa memeriksa langkahmu atau membuatkan soal.
 - needWork: Tulis dulu soal dan langkahmu dipisah koma, ya. Misalnya: 2x + 4x = 90, 6x = 90, x = 12. Nanti kucari di mana salahnya.
 - needAnswer: Tulis dulu jawaban atau langkahmu untuk soal tadi, ya. Nanti kucari di mana salahnya.
 - problem: Ini soal untukmu!
@@ -302,7 +302,7 @@ _Catatan validator:_ ______________________________________
 - wrongRule: Sepertinya salahnya di langkah Aturan. Lihat lagi gambarnya: apakah aturan yang kamu pakai sudah cocok dengan hubungan sudutnya?
 - wrongCompute: Belum tepat. Sepertinya salahnya di langkah Hitung. Coba tulis langkahmu satu per satu dipisah koma, nanti kutunjukkan letaknya.
 
-Busu tidak membahas materi. Ia memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.
+Pertanyaan lain dijawab Busu AI. Busu memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.
 
 _Catatan validator:_ ______________________________________
 

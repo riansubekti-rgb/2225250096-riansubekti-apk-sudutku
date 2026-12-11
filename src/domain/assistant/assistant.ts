@@ -1,8 +1,8 @@
 import type { FigureSpec } from '../geometry/figure';
 
 /**
- * "Otak" Tanya Busu. Sesuai keputusan peneliti (D25), Busu TIDAK membahas materi; ia hanya
- * (1) membantu mencari letak kesalahan dan (2) membuatkan soal. Materi ada di menu belajar & video.
+ * Memilah pesan siswa di Tanya Busu (D28): mencari letak kesalahan dan membuat soal sudut dikerjakan
+ * di HP; selebihnya (topik apa saja) dijawab Busu AI.
  */
 
 export interface KbEntry {
@@ -14,13 +14,13 @@ export interface KbEntry {
 }
 
 export interface Answer {
-  kind: 'kb' | 'problem' | 'check' | 'need-work' | 'refuse' | 'ai';
+  kind: 'kb' | 'problem' | 'check' | 'need-work' | 'offline' | 'ai';
   id: string;
   mood: string;
   text: string;
   figure?: FigureSpec;
   followups?: string[];
-  /** tautan ke menu belajar (mis. saat Busu menolak membahas materi) */
+  /** tautan ke menu belajar (mis. saat Busu AI tidak tersedia) */
   link?: { to: string; label: string };
 }
 
@@ -46,20 +46,24 @@ export function normalize(text: string): string {
   return s.replace(/[^a-z0-9+\-=x ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-export type Intent = 'create' | 'check' | 'material' | 'chat';
+export type Intent = 'create' | 'check' | 'chat';
 
 const CHECK = /\b(salah|salahnya|salahku|kesalahan|keliru|benar|bener|betul|cek|periksa|koreksi|jawabanku|jawabannya|hitunganku|caraku|langkahku)\b/;
 const CREATE =
   /\b(buat|buatkan|buatin|bikin|bikinin|bikinkan|kasih|kasi|beri|berikan|minta|mau|ingin|pengen|tambah)\b.*\b(soal|soalnya|latihan)\b|\bsoal (lagi|baru|lain|berikutnya|pelurus|penyiku|tolak)\b/;
-const MATERIAL =
-  /^(apa itu|apa beda|kenapa|bagaimana|berapa)\b|\b(jelaskan|jelasin|terangkan|ajari|ajarin|pengertian|definisi|maksudnya|arti|rumus|materi|beda|contoh)\b/;
+/** Kata yang tidak menunjuk topik lain; sisanya berarti siswa ingin soal tentang hal lain (mis. "soal pecahan"). */
+const PLAIN_REQUEST =
+  /\b(busu|tolong|coba|dong|ya|kak|aku|saya|buat|buatkan|buatin|bikin|bikinin|bikinkan|kasih|kasi|beri|berikan|minta|mau|ingin|pengen|tambah|soal|soalnya|latihan|lagi|baru|lain|berikutnya|yang|untuk|tentang|satu|1|sudut|garis|dan|hubungan|antar|materi|pelurus|penyiku|tolak|belakang|mudah|gampang|angka|x|aljabar|susah|sulit|sukar|menantang)\b/g;
 
-/** Maksud siswa. Permintaan materi ditolak di HP, tanpa dikirim ke AI. */
+/** Permintaan soal sudut → dibuat generator aplikasi; soal topik lain → Busu AI. */
+export function isAngleProblemRequest(text: string): boolean {
+  return normalize(text).replace(PLAIN_REQUEST, '').trim() === '';
+}
+
 export function intentOf(text: string): Intent {
   const n = normalize(text);
   if (CREATE.test(n) && !CHECK.test(n)) return 'create';
   if (CHECK.test(n) || /[\dx]\s*=\s*[-\dx]/.test(n)) return 'check';
-  if (MATERIAL.test(n)) return 'material';
   return 'chat';
 }
 

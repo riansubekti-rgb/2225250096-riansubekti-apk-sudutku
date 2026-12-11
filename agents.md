@@ -33,7 +33,7 @@ npm run dev -- --host  # buka dari ponsel Android di jaringan Wi-Fi yang sama
 6. Akses Web API platform (vibration, share, storage persist, install prompt) hanya lewat `src/platform/**`, dan selalu dengan *feature detection* serta *fallback*.
 7. **Distribusi hanya PWA.** Satu-satunya server yang disetujui adalah `api/tutor.ts` (tutor AI via OpenRouter, model gratis, D24). Jangan menambahkan Capacitor, backend lain, atau `fetch` ke layanan luar tanpa persetujuan (D3/D4/D24 di prd.md §12). API key hanya di environment variable server, tidak pernah di kode peramban.
 8b. **Model pembelajaran = RMT** (Kinard & Kozulin, 2008; lihat [rmt.md](rmt.md)). Jangan mengubah 3 fase/6 langkah atau aturan "AI tidak memberi jawaban akhir sebelum siswa mencoba" tanpa persetujuan peneliti.
-8c. **Tanya Busu tidak membahas materi** (D25): hanya mencari letak kesalahan dan membuatkan soal. Materi ada di menu belajar dan `/video`.
+8c. **Tanya Busu boleh membahas topik apa saja** (D28), tetapi aturan keamanan anak di `systemPrompt` (api/_core.ts) tidak boleh dihapus.
 8. Semua aset (termasuk chunk Three.js dan font) harus masuk *precache* service worker. Uji mode pesawat sebelum menyatakan selesai.
 
 ## 4. Aturan Desain Cognitive Load (cek setiap mengubah UI)

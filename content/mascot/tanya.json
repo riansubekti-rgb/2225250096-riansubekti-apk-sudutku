@@ -1,15 +1,17 @@
 {
-  "version": "0.2.0-draft",
-  "note": "Tanya Busu TIDAK membahas materi (D25): hanya mencari letak kesalahan & membuatkan soal. entries = obrolan ringan saja. DRAF, perlu ditinjau peneliti.",
-  "greeting": "Haiii! Aku Busu! Aku bisa bantu mencari di mana salahmu, atau membuatkan soal. Tulis langkahmu dipisah koma, misalnya: 2x + 4x = 90, 6x = 90, x = 12.",
+  "version": "0.3.0-draft",
+  "note": "Tanya Busu membahas topik apa saja lewat Busu AI (D28); mencari letak kesalahan & membuat soal sudut dikerjakan di HP. entries = obrolan ringan saat tanpa internet. DRAF, perlu ditinjau peneliti.",
+  "greeting": "Haiii! Aku Busu! Kamu boleh tanya apa saja kepadaku. Aku juga bisa mencari di mana salahmu dan membuatkan soal, lho!",
   "suggestions": [
+    "Apa itu sudut berpelurus?",
+    "Ceritakan fakta seru",
     "Buatkan soal",
     "Di mana salahku?"
   ],
   "texts": {
-    "refuse": {
-      "mood": "wink",
-      "text": "Maaf, aku tidak bisa membahas materi. Aku bisa mencari di mana salahmu atau membuatkan soal. Kalau mau belajar materinya, tonton videonya, ya!",
+    "offline": {
+      "mood": "sad",
+      "text": "Maaf, Busu AI sedang tidak bisa dihubungi. Coba tanya lagi sebentar lagi, ya! Sambil menunggu, aku tetap bisa memeriksa langkahmu atau membuatkan soal.",
       "followups": [
         "Buatkan soal",
         "Di mana salahku?"
@@ -71,7 +73,7 @@
         "permisi"
       ],
       "mood": "happy",
-      "answer": "Hai juga! Mau kuperiksa pekerjaanmu, atau mau kubuatkan soal?"
+      "answer": "Hai juga! Mau tanya apa hari ini?"
     },
     {
       "id": "terima-kasih",
@@ -95,7 +97,7 @@
         "nama kamu"
       ],
       "mood": "proud",
-      "answer": "Aku Busu, si busur derajat! Aku bisa mencari di mana letak salahmu dan membuatkan soal."
+      "answer": "Aku Busu, si busur derajat! Aku teman belajarmu. Tanya apa saja, ya!"
     },
     {
       "id": "pembuat",

@@ -162,7 +162,7 @@ export function HomePage() {
           <Busu mood="wink" size={48} />
           <span className="flex-1">
             <span className="block font-bold">💬 Tanya Busu</span>
-            <span className="block text-sm text-ink-muted">Cari letak salahmu, atau minta soal!</span>
+            <span className="block text-sm text-ink-muted">Tanya apa saja, atau minta soal!</span>
           </span>
           <span aria-hidden className="text-xl text-accent">›</span>
         </Link>

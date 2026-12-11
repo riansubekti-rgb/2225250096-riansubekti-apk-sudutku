@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import raw from '../../../content/mascot/tanya.json';
 import { TanyaSchema, TemplatesSchema } from '../../data/schemas';
 import templatesRaw from '../../../content/problems/templates.json';
-import { intentOf, matchKb, normalize, type Answer } from '../../domain/assistant/assistant';
+import { intentOf, isAngleProblemRequest, matchKb, normalize, type Answer } from '../../domain/assistant/assistant';
 import { checkWork, makeProblem, problemText, type WorkResult } from '../../domain/assistant/workCheck';
 import { figureFor, labelOf, type PairProblem } from '../../domain/problems/pair';
 import { RELATION_LABEL } from '../../domain/geometry/relation';
@@ -102,10 +102,13 @@ function replyFor(w: Exclude<WorkResult, { kind: 'need-work' }>): Answer {
   }
 }
 
+/** Jawaban singkat untuk soal dari Busu: "30", "x = 30", "70°". */
+const BARE_ANSWER = /^\s*(x\s*=\s*)?\d+\s*(°|derajat)?\s*[.!?]?\s*$/i;
+
 /**
- * Tanya Busu (D25): TIDAK membahas materi. Busu hanya (1) mencari letak kesalahan siswa — dihitung di HP bila
- * langkahnya terbaca, atau lewat Busu AI (/api/tutor) bila berupa kalimat — dan (2) membuatkan soal dari
- * generator aplikasi (jawabannya pasti benar, bukan butir tes).
+ * Tanya Busu (D28): topik apa saja dijawab Busu AI (/api/tutor) dengan aturan aman untuk anak. Dua hal dikerjakan
+ * di HP karena harus tepat: mencari letak kesalahan (bila langkahnya terbaca) dan membuat soal sudut
+ * (jawabannya pasti benar, bukan butir tes).
  * Teks pertanyaan tidak disimpan; yang dicatat hanya jenis jawaban (untuk penelitian).
  */
 export function TanyaBusu() {
@@ -118,8 +121,6 @@ export function TanyaBusu() {
   const [thinking, setThinking] = useState(false);
   const [aiAllowed, setAiAllowed] = useState(false);
   const [aiTurns, setAiTurns] = useState<TutorTurn[]>([]);
-  /** sedang berdiskusi dengan Busu AI tentang letak kesalahan */
-  const [aiTalking, setAiTalking] = useState(false);
   /** soal buatan Busu yang sedang dikerjakan */
   const [problem, setProblem] = useState<PairProblem | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -149,36 +150,32 @@ export function TanyaBusu() {
     };
     // jeda singkat agar terasa seperti Busu sedang berpikir
     const local = (a: Answer) => void window.setTimeout(() => reply(a), 450);
-    const refuse: Answer = { kind: 'refuse', id: 'refuse', ...T.refuse, link: { to: '/video', label: '🎬 Tonton video pembelajaran' } };
-
     const intent = intentOf(text);
-    if (intent === 'create') {
+    if (intent === 'create' && (!aiOn || isAngleProblemRequest(text))) {
       const p = makeProblem(normalize(text), templates, Date.now() >>> 0, isTestItem);
       setProblem(p);
       setAiTurns([]);
-      setAiTalking(false);
       return local({ kind: 'problem', id: p.id, mood: T.problem.mood, text: `${T.problem.text} ${problemText(p)}`, figure: figureFor(p, false) });
     }
-    if (intent === 'material') return local(refuse);
 
-    // Angka saja dianggap jawaban untuk soal dari Busu.
-    if (intent === 'check' || (problem !== null && /\d/.test(text))) {
+    const checking = intent === 'check' || (problem !== null && BARE_ANSWER.test(text));
+    if (checking) {
       const w = checkWork(text, problem);
       if (w.kind !== 'need-work') {
         if (problem) void logEvent('busu_problem', { problemId: problem.id, result: w.kind });
         if (w.kind === 'correct') setProblem(null);
         return local(replyFor(w));
       }
-    } else {
-      const small = matchKb(data.entries, text);
-      if (small) return local({ kind: 'kb', id: small.id, mood: small.mood, text: small.answer });
-      // Obrolan bebas hanya dilayani sebagai lanjutan pemeriksaan bersama Busu AI.
-      if (!aiTalking) return local(refuse);
     }
 
-    const needWork: Answer = { kind: 'need-work', id: 'need-work', ...(problem ? T.needAnswer : T.needWork) };
-    const hasWork = /\d/.test(text) || aiTurns.some((h) => h.role === 'user' && /\d/.test(h.content));
-    if (!aiOn || !hasWork) return local(needWork);
+    /** Jawaban bila Busu AI tidak bisa dihubungi. */
+    const fallback = (): Answer => {
+      if (checking) return { kind: 'need-work', id: 'need-work', ...(problem ? T.needAnswer : T.needWork) };
+      const small = matchKb(data.entries, text);
+      if (small) return { kind: 'kb', id: small.id, mood: small.mood, text: small.answer };
+      return { kind: 'offline', id: 'offline', ...T.offline, link: { to: '/video', label: '🎬 Tonton video pembelajaran' } };
+    };
+    if (!aiOn) return local(fallback());
 
     void askTutor({
       relation: problem?.relation ?? 'general',
@@ -186,17 +183,17 @@ export function TanyaBusu() {
       stepTitle: 'Tanya Busu',
       task: problem ? describeProblem(problem) : '',
       attempt: text,
-      attempted: hasWork,
+      // sudah menunjukkan pekerjaan, atau melanjutkan bimbingan Busu = sudah mencoba
+      attempted: (checking && /\d/.test(text)) || aiTurns.some((h) => h.role === 'user'),
       question: text,
       history: aiTurns,
     }).then((res) => {
       if (!res.ok) {
         if (res.reason === 'not_configured') aiUnavailable = true;
         void logEvent('ask_busu_ai', { ok: false, reason: res.reason });
-        reply(needWork);
+        reply(fallback());
         return;
       }
-      setAiTalking(true);
       reply({ kind: 'ai', id: 'ai', mood: 'happy', text: res.text });
     });
   };
@@ -230,7 +227,7 @@ export function TanyaBusu() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={200}
-          placeholder="Tulis langkahmu, atau minta soal…"
+          placeholder="Tanya apa saja…"
           aria-label="Pertanyaan untuk Busu"
           className="min-h-touch min-w-0 flex-1 rounded-card border-2 border-line bg-surface px-3"
         />

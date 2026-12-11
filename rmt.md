@@ -43,10 +43,10 @@ Tugas Fase I **orisinal** (tema sudut), bukan salinan Instrumental Enrichment ya
 
 ## 3. Busu sebagai mediator (AI tutor)
 
-1. **Petunjuk bertahap offline** di setiap langkah (3 tingkat, di `content/rmt/rmt.json`). Tingkat 3 baru terbuka setelah siswa mencoba. Di bawahnya ada tautan "💬 Salah di mana, ya? Tanya Busu".
+1. **Petunjuk bertahap offline** di setiap langkah (3 tingkat, di `content/rmt/rmt.json`). Tingkat 3 baru terbuka setelah siswa mencoba. Di bawahnya ada tautan "💬 Masih bingung? Tanya Busu".
 2. **Busu AI daring (OpenRouter, model gratis) — hanya di fitur Tanya Busu** (v0.7; penyedia sejak v0.7.2: OpenRouter), bila peneliti mengizinkan dan ada internet:
    - Peramban mengirim permintaan ke server `api/tutor.ts` (Vercel Edge). **API key hanya ada di environment variable server** (`OPENROUTER_API_KEY`; opsional `OPENROUTER_MODEL`, bawaan `openrouter/free` = router yang memilih model gratis yang sedang tersedia). Setiap permintaan memakai `provider.data_collection = "deny"`, sehingga hanya dikirim ke penyedia yang tidak menyimpan atau melatih dengan data. Bila batas gratis tercapai atau tidak ada model gratis yang memenuhi, siswa mendapat jawaban offline.
-   - Sejak v0.8 (D25) Busu **tidak membahas materi**. Instruksi sistem (`api/_core.ts`) membatasi Busu sebagai mediator yang hanya membantu siswa menemukan letak kesalahannya: maksimal 2 kalimat + 1 pertanyaan, **tanpa jawaban akhir**. Soal dibuat generator aplikasi.
+   - Sejak v0.9 (D28) Busu AI boleh membahas **topik apa saja** dengan aturan aman untuk anak. Saat menjelaskan pelajaran ia berperan sebagai mediator, dan **tidak memberi jawaban akhir soal sebelum siswa mencoba**.
    - Konteks yang dikirim: pertanyaan siswa, apakah ia sudah mencoba (ada pertanyaan sebelumnya), dan maksimal 8 giliran percakapan. Kode siswa, email, dan nomor HP dihapus otomatis. **Nama dan kode siswa tidak dikirim.**
    - Bila AI tidak tersedia (offline, belum ada API key, atau sakelar mati), Tanya Busu otomatis memakai jawaban offline seperti sebelumnya.
 
