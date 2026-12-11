@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 
-export async function loginNew(page: Page, name: string, cls = '7A') {
+export async function loginNew(page: Page, code: string, cls = '7A') {
   await page.goto('/masuk');
-  await page.getByLabel('Nama siswa').fill(name);
+  await page.getByLabel('Kode siswa').fill(code);
   await page.getByLabel('Kelas').fill(cls);
   await page.getByRole('button', { name: 'Masuk' }).click();
-  await page.getByText(`Hai, ${name}!`).waitFor();
+  await page.getByText('Hai, Teman!').waitFor();
 }
 
 export async function researcherOpen(page: Page, pin: string, toggles: RegExp[]) {

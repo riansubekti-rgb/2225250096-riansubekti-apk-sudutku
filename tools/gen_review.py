@@ -115,7 +115,7 @@ for i, m in enumerate(ms['missions'], 1):
     x, s1, s2 = solve(m['relation'], m['e1'], m['e2'])
     it = m['interpret']
     out += [f"### Misi {i}: {m['title']} — konteks {m['pisaContext']}, {REL[m['relation']]}",
-            f"- Konteks: {m['context']}", f"- Pertanyaan: {m['ask']}",
+            f"- Cerita ({m['story']['place']}): {m['story']['who']}: {m['story']['hook']} → {m['story']['thanks']}", f"- Konteks: {m['context']}", f"- Pertanyaan: {m['ask']}",
             f"- Jawaban: x = {fmt(x)}; sudut {fmt(s1)}° dan {fmt(s2)}°",
             f"- Tafsirkan: {it['question']}"] + \
            [f"  - {'**' if j == it['answer'] else ''}{o}{' ✅**' if j == it['answer'] else ''}" for j, o in enumerate(it['options'])] + \

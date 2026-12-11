@@ -152,6 +152,8 @@ export const TemplatesSchema = z.object({
   ),
 });
 
+const MoodSchema = z.enum(['happy', 'think', 'cheer', 'oops', 'wink', 'wow', 'sad', 'proud']);
+
 /** Video pembelajaran: adegan bergambar animasi + narasi (content/video/lessons.json). */
 export const LessonsSchema = z.object({
   version: z.string(),
@@ -161,6 +163,8 @@ export const LessonsSchema = z.object({
       z.object({
         id: z.string(),
         relation: RelationSchema,
+        /** latar cerita (src/features/video/Backdrop.tsx) */
+        theme: z.enum(['bridge', 'rocket', 'stage']),
         title: z.string(),
         /** soal contoh di video; jawabannya diuji & tidak boleh sama dengan butir tes */
         example: z.object({ e1: z.string(), e2: z.string(), x: z.number().int().positive() }),
@@ -168,6 +172,9 @@ export const LessonsSchema = z.object({
         scenes: z
           .array(
             z.object({
+              /** real = dengan latar cerita; math = latar dipudarkan */
+              show: z.enum(['real', 'math']),
+              mood: MoodSchema,
               say: z.string().max(200),
               /** besar sudut a di awal & akhir adegan (beranimasi bila berbeda) */
               from: z.number().gt(0).lt(180),
@@ -176,6 +183,10 @@ export const LessonsSchema = z.object({
               labels: z.tuple([z.string(), z.string()]),
               /** baris rumus; muncul satu per satu */
               lines: z.array(z.string()).max(3),
+              /** tebak-tebakan: video berhenti menunggu jawaban siswa */
+              quiz: z
+                .object({ options: z.array(z.string()).length(3), answer: z.number().int().min(0).max(2), right: z.string(), wrong: z.string() })
+                .optional(),
             }),
           )
           .min(3),
@@ -239,6 +250,9 @@ export const MissionsSchema = z.object({
     z.object({
       id: z.string(),
       sceneId: z.enum(['crossbuck', 'door', 'garden', 'kite', 'chair', 'square']),
+      /** suasana 3D (src/three/decor.ts) */
+      decor: z.enum(['railway', 'sky', 'beach', 'park', 'garden', 'bedroom', 'school', 'workshop']),
+      story: z.object({ place: z.string().max(20), icon: z.string(), who: z.string(), face: z.string(), hook: z.string().max(160), thanks: z.string().max(120) }),
       title: z.string(),
       context: z.string().max(220),
       ask: z.string(),
@@ -282,7 +296,6 @@ export const AccessCodesSchema = z.object({
   ),
 });
 
-const MoodSchema = z.enum(['happy', 'think', 'cheer', 'oops', 'wink', 'wow', 'sad', 'proud']);
 const BusuLineSchema = z.object({ mood: MoodSchema, text: z.string().max(220) });
 
 const BusuReplySchema = z.object({ mood: MoodSchema, text: z.string().max(220), followups: z.array(z.string()).optional() });

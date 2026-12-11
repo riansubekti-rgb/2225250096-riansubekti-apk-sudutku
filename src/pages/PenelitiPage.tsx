@@ -5,13 +5,14 @@ import { deliverFile } from '../platform/share';
 import { getPersistResult } from '../platform/storage';
 import { db } from '../data/db';
 import { ALL_VALIDATED } from '../features/research/instruments';
+import { CodeCards } from '../features/research/CodeCards';
 import { StudentList } from '../features/research/StudentList';
 import codesRaw from '../../content/instruments/access-codes.json';
 import { AccessCodesSchema } from '../data/schemas';
 
 const ACCESS = AccessCodesSchema.parse(codesRaw);
 
-/** Mode Peneliti (F13): dilindungi PIN; buka/kunci instrumen, pertemuan, ekspor data, daftar siswa. */
+/** Mode Peneliti (F13): dilindungi PIN; buka/kunci instrumen, pertemuan, ekspor data, kartu kode. */
 export function PenelitiPage() {
   const [stage, setStage] = useState<'loading' | 'create' | 'enter' | 'open'>('loading');
   useEffect(() => {
@@ -169,6 +170,12 @@ function Dashboard() {
 
       <section className="card divide-y divide-line">
         <Toggle
+          label="Izinkan siswa membuat kode sendiri"
+          desc="Matikan saat penelitian resmi bila semua siswa memakai kartu kode dari Anda."
+          checked={r.allowSelfCode}
+          onChange={(v) => void update({ allowSelfCode: v })}
+        />
+        <Toggle
           label="Busu AI daring di Tanya Busu"
           desc="Pertanyaan siswa dikirim ke OpenRouter bila ada internet (tanpa nama/kode). Matikan bila belum ada izin orang tua."
           checked={r.allowOnlineAI}
@@ -200,6 +207,8 @@ function Dashboard() {
       </section>
 
       <StudentList />
+
+      <CodeCards />
     </div>
   );
 }

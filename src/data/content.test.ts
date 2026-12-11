@@ -36,7 +36,7 @@ describe('pemanasan & misi', () => {
 
   it('konteks misi berbeda dari konteks butir tes', () => {
     const testWords = ['gunting', 'laptop', 'palang', 'jalan merdeka', 'kertas'];
-    for (const m of ms) for (const w of testWords) expect(m.context.toLowerCase()).not.toContain(w);
+    for (const m of ms) for (const w of testWords) expect(`${m.context} ${m.story.hook} ${m.story.place}`.toLowerCase()).not.toContain(w);
   });
 });
 

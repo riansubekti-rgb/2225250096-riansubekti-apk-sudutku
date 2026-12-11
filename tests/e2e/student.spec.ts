@@ -27,20 +27,25 @@ test('siswa: masuk → pemanasan → kenali → lab → misi 3D → ganti siswa'
 
   // Misi 3D termuat (atau gambar 2D cadangan bila WebGL tidak ada)
   await page.goto('/misi?misi=0');
+  await page.getByRole('button', { name: /Mulai misi/ }).click();
   await expect(page.locator('canvas, svg[role="img"]').first()).toBeVisible({ timeout: 15_000 });
 
   // Ganti siswa
-  await page.getByRole('link', { name: /Profil Raka/ }).click();
+  await page.getByRole('link', { name: /Profil Teman/ }).click();
   await page.getByRole('button', { name: /Keluar & ganti siswa/ }).click();
-  await expect(page.getByLabel('Nama siswa')).toBeVisible();
+  await expect(page.getByLabel('Kode siswa')).toBeVisible();
 
   expect(errors).toEqual([]);
 });
 
-test('kelas yang salah ketik ditolak', async ({ page }) => {
+test('kode atau kelas yang salah ketik ditolak', async ({ page }) => {
   await page.goto('/masuk');
-  await page.getByLabel('Nama siswa').fill('Raka');
+  await page.getByLabel('Kode siswa').fill('A07J');
   await page.getByLabel('Kelas').fill('tujuh');
   await page.getByRole('button', { name: 'Masuk' }).click();
-  await expect(page.getByRole('alert')).toContainText('belum tepat');
+  await expect(page.getByRole('alert')).toContainText('Kode');
+  await page.getByLabel('Kode siswa').fill(RAKA);
+  await page.getByRole('button', { name: 'Masuk' }).click();
+  await expect(page.getByRole('alert')).toContainText('Kelasnya belum tepat');
+  await expect(page.getByRole('link', { name: 'Mode Peneliti' })).toHaveCount(0);
 });

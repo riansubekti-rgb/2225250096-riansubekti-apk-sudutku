@@ -299,6 +299,8 @@ Buka aplikasi → Masuk (kode kelas + kode siswa)
 | D26 | Masuk dengan nama & kelas (v0.8) | **Permintaan peneliti:** menggantikan D12/D22/D23. Cukup nama panggilan + kelas; kode penelitian dibuat otomatis (sama di HP mana pun untuk nama & kelas yang sama). Nama tetap tidak diekspor. Nama kembar dalam satu kelas harus dibedakan (mis. "Rani P") |
 | D27 | Video pembelajaran (v0.8) | Animasi di dalam aplikasi dengan narasi suara HP (bukan berkas MP4): ringan, jalan tanpa internet. Tidak berputar sendiri; siswa yang mengatur |
 | D28 | Busu AI topik bebas (v0.9) | **Permintaan peneliti**, menggantikan D25: Busu AI boleh membahas apa saja, dengan aturan aman untuk anak. Aturan RMT tetap: tidak memberi jawaban akhir soal sebelum siswa mencoba. Perlu diketahui dosen pembimbing & orang tua |
+| D29 | Masuk kode + kelas (v0.10) | **Permintaan peneliti**, menggantikan D26: kode siswa (kartu dari peneliti atau buat sendiri) + kelas. Kode yang sama dengan kelas berbeda ditolak. Tautan Mode Peneliti disembunyikan; halaman `/peneliti` tetap ada karena satu-satunya jalan mengekspor data |
+| D30 | Video & misi dibuat menarik (v0.10) | **Permintaan peneliti:** cerita, tokoh, tebak-tebakan, bintang & pangkat, suasana 3D. Dijaga agar tetap bermakna: benda di latar video bergerak mengikuti sudut; suasana 3D diam, berwarna pastel, dan tidak menutupi sudut; tidak ada yang berputar sendiri |
 | D14 | Kebocoran tes | Materi, latihan, dan misi tidak boleh memakai butir/konteks yang sama dengan pretest/posttest — dicek otomatis di `content.test.ts` |
 
 **Usulan pembagian 2 pertemuan** (perlu dikonfirmasi):

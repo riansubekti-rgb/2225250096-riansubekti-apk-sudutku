@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import raw from '../../content/literacy/missions.json';
 import { MissionsSchema, type Mission } from '../data/schemas';
@@ -12,33 +12,42 @@ import { relationMisconception } from '../domain/checker/misconception';
 import { hasWebGL } from '../platform/webgl';
 import { logEvent, recordAttempt } from '../data/log';
 import type { Scene3DHandle } from '../three/Scene3D';
-import { loadDoneMissions } from '../features/progress/progress';
+import { FreePlay } from '../features/missions/FreePlay';
+import { MissionMap } from '../features/missions/MissionMap';
+import { StoryBubble } from '../features/missions/StoryBubble';
+import { missionStars } from '../domain/missions/stars';
+import { useVoice } from '../components/mascot/voiceStore';
+import { playSfx, type Sfx } from '../platform/sfx';
+
+const sfx = (k: Sfx) => {
+  if (useVoice.getState().enabled) playSfx(k);
+};
 
 const Scene3D = lazy(() => import('../three/Scene3D'));
 const data = MissionsSchema.parse(raw);
 const WEBGL = typeof document !== 'undefined' && hasWebGL();
 
-type Phase = 'formulate' | 'employ' | 'interpret' | 'done';
-const PHASE_LABEL: Record<Exclude<Phase, 'done'>, string> = {
+type Phase = 'brief' | 'formulate' | 'employ' | 'interpret' | 'done';
+const PHASE_LABEL = {
   formulate: '1 Rumuskan',
   employ: '2 Terapkan',
   interpret: '3 Tafsirkan',
-};
+} as const;
 
 /** Misi Dunia Nyata (F7): literasi matematis PISA — rumuskan → terapkan → tafsirkan, dengan ilustrasi 3D. */
 export function MisiPage() {
   const [params, setParams] = useSearchParams();
-  if (params.get('misi') === null) return <MissionList onPick={(i) => setParams({ misi: String(i) })} />;
+  if (params.get('misi') === null) return <MissionMap missions={data.missions} onPick={(i) => setParams({ misi: String(i) })} />;
   const idx = Math.min(Math.max(Number(params.get('misi')) || 0, 0), data.missions.length);
   const m = data.missions[idx];
   if (!m) return <AllDone />;
-  return <MissionView key={m.id} m={m} no={idx + 1} onNext={() => setParams({ misi: String(idx + 1) })} />;
+  return <MissionView key={m.id} m={m} no={idx + 1} onNext={() => setParams({ misi: String(idx + 1) })} onMap={() => setParams({})} />;
 }
 
-function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => void }) {
+function MissionView({ m, no, onNext, onMap }: { m: Mission; no: number; onNext: () => void; onMap: () => void }) {
   const pair = useMemo(() => makePair(m.id, m.relation, m.e1, m.e2), [m]);
   const sol = useMemo(() => solvePair(pair), [pair]);
-  const [phase, setPhase] = useState<Phase>('formulate');
+  const [phase, setPhase] = useState<Phase>('brief');
   const [use3d, setUse3d] = useState(WEBGL);
   const [planar, setPlanar] = useState(false);
   const [choice, setChoice] = useState<Relation | null>(null);
@@ -46,6 +55,8 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
   const [interp, setInterp] = useState<number | null>(null);
   const scene = useRef<Scene3DHandle>(null);
   const shownAt = useRef(Date.now());
+  const mistakes = useRef(0);
+  const [stars, setStars] = useState(0);
 
   const lbl = (e: typeof pair.e1) => (e.a === 1 && e.b === 0 ? '?' : labelOf(e));
   const labels: [string, string] = [lbl(pair.e1), lbl(pair.e2)];
@@ -56,6 +67,7 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
     const ok = rel === m.relation;
     setChoice(rel);
     setTries((t) => t + 1);
+    sfx(ok ? 'good' : 'bad');
     void recordAttempt({
       problemId: m.id,
       relation: m.relation,
@@ -70,21 +82,87 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
     });
   };
 
+  const finish = () => {
+    const n = missionStars({ modelFirstTry: tries === 1 && choice === m.relation, flawless: mistakes.current === 0 && interp === m.interpret.answer });
+    setStars(n);
+    setPhase('done');
+    sfx('win');
+    window.scrollTo?.({ top: 0 });
+    void logEvent('mission_complete', { missionId: m.id, interpretCorrect: interp === m.interpret.answer, stars: n });
+  };
+
   const showPlanar = async () => {
     await scene.current?.toPlanar();
     setPlanar(true);
     void logEvent('scene3d_to2d', { missionId: m.id });
   };
 
+  if (phase === 'brief') {
+    return (
+      <div className="flex flex-1 flex-col gap-4">
+        <div
+          className="flex flex-col items-center gap-1 rounded-card p-5 text-center"
+          style={{ background: 'linear-gradient(135deg, var(--hero-from), var(--hero-to))', color: 'var(--on-hero)' }}
+        >
+          <span aria-hidden className="text-7xl">
+            {m.story.icon}
+          </span>
+          <p className="text-sm opacity-90">
+            Misi {no} · {m.story.place}
+          </p>
+          <h2 className="text-2xl font-bold leading-tight">{m.title}</h2>
+        </div>
+        <StoryBubble face={m.story.face} who={m.story.who} text={m.story.hook} />
+        <button
+          type="button"
+          className="btn-primary text-lg"
+          onClick={() => {
+            shownAt.current = Date.now();
+            void logEvent('mission_start', { missionId: m.id });
+            setPhase('formulate');
+          }}
+        >
+          🚀 Mulai misi!
+        </button>
+        <button type="button" className="btn-secondary" onClick={onMap}>
+          Lihat peta
+        </button>
+      </div>
+    );
+  }
+
+  if (phase === 'done') {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-center gap-1 pt-2 text-center">
+          <p className="text-2xl font-bold">Misi berhasil!</p>
+          <p role="img" aria-label={`${stars} dari 3 bintang`} className="text-5xl tracking-widest">
+            {'⭐'.repeat(stars)}
+            <span className="opacity-30">{'⭐'.repeat(3 - stars)}</span>
+          </p>
+          {stars < 3 && <p className="text-sm text-ink-muted">Bintang penuh: tebak hubungannya sekali jadi, lalu hitung dan tafsirkan tanpa salah.</p>}
+        </div>
+        <StoryBubble face={m.story.face} who={m.story.who} text={m.story.thanks} />
+        <FreePlay relation={m.relation} start={sol.angle1} missionId={m.id} />
+        <button type="button" className="btn-primary" onClick={onNext}>
+          Misi berikutnya →
+        </button>
+        <button type="button" className="btn-secondary" onClick={onMap}>
+          🗺️ Kembali ke peta misi
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold leading-tight">
-          Misi {no}: {m.title}
+          <span aria-hidden>{m.story.icon}</span> {m.title}
         </h2>
       </div>
       <ol className="grid grid-cols-3 gap-1 text-center text-xs font-bold" aria-label="Tahap misi">
-        {(Object.keys(PHASE_LABEL) as Exclude<Phase, 'done'>[]).map((p) => (
+        {(Object.keys(PHASE_LABEL) as (keyof typeof PHASE_LABEL)[]).map((p) => (
           <li
             key={p}
             aria-current={p === phase ? 'step' : undefined}
@@ -104,6 +182,7 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
                 <Scene3D
                   ref={scene}
                   sceneId={m.sceneId}
+                  decor={m.decor}
                   a={sol.angle1}
                   labels={labels}
                   relation={m.relation}
@@ -175,7 +254,10 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
             problem={pair}
             mode="independent"
             given={['identify']}
-            onDone={() => setPhase('interpret')}
+            onDone={(s) => {
+              mistakes.current = s.mistakes;
+              setPhase('interpret');
+            }}
           />
         </>
       )}
@@ -197,6 +279,7 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
                 onClick={() => {
                   if (interp !== null) return;
                   setInterp(i);
+                  sfx(i === m.interpret.answer ? 'good' : 'bad');
                   void recordAttempt({
                     problemId: m.id,
                     relation: m.relation,
@@ -223,70 +306,14 @@ function MissionView({ m, no, onNext }: { m: Mission; no: number; onNext: () => 
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => {
-                  void logEvent('mission_complete', { missionId: m.id, interpretCorrect: interp === m.interpret.answer });
-                  onNext();
-                }}
+                onClick={finish}
               >
-                Misi berikutnya →
+                Selesaikan misi 🏁
               </button>
             </>
           )}
         </>
       )}
-    </div>
-  );
-}
-
-const REL_VAR: Record<Relation, string> = {
-  supplementary: 'var(--rel-sup)',
-  complementary: 'var(--rel-comp)',
-  vertical: 'var(--rel-vert)',
-};
-
-/** Daftar misi: siswa memilih sendiri; misi yang sudah selesai ditandai ✓. */
-function MissionList({ onPick }: { onPick: (i: number) => void }) {
-  const [done, setDone] = useState<Set<string> | null>(null);
-  useEffect(() => {
-    void loadDoneMissions().then(setDone);
-  }, []);
-  if (!done) return null;
-  return (
-    <div className="flex flex-col gap-3">
-      <MascotBubble mood="wink">
-        {`Ada ${data.missions.length} misi dunia nyata! Kamu sudah menyelesaikan ${done.size}. Pilih misi yang ingin kamu coba.`}
-      </MascotBubble>
-      <ol className="grid grid-cols-1 gap-2 min-[600px]:grid-cols-2">
-        {data.missions.map((m, i) => {
-          const ok = done.has(m.id);
-          const algebra = /x/.test(m.e1) && m.e1 !== 'x';
-          return (
-            <li key={m.id}>
-              <button
-                type="button"
-                onClick={() => onPick(i)}
-                className={`flex min-h-touch w-full items-center gap-3 rounded-card border bg-surface px-3 py-3 text-left shadow-sm ${ok ? 'border-accent' : 'border-line'}`}
-              >
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold"
-                  style={{ borderColor: REL_VAR[m.relation], color: REL_VAR[m.relation] }}
-                >
-                  {ok ? '✓' : i + 1}
-                </span>
-                <span className="flex-1">
-                  <span className="block font-bold leading-tight">{m.title}</span>
-                  <span className="block text-xs text-ink-muted">
-                    {RELATION_LABEL[m.relation]} · {algebra ? 'pakai x' : 'angka'}
-                  </span>
-                </span>
-                <span aria-hidden className="text-xl text-accent">
-                  ›
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }

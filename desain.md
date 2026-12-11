@@ -159,7 +159,7 @@ Prinsip: **3D menunjukkan "di mana sudut ini ada di dunia nyata", bukan pamer ef
 Aturan visual 3D:
 - Gaya *low-poly* datar, warna objek netral pastel. **Hanya busur sudut yang memakai warna hubungan.**
 - Busur dan label sudut digambar di atas objek (selalu terlihat, tidak tertutup), dengan label teks yang menghadap kamera.
-- Latar polos, tanpa *skybox* dan tanpa animasi idle. Pencahayaan: 1 directional + 1 ambient.
+- Latar suasana tempat (D30: langit, kereta, pantai, dll.) berwarna pastel, **diam**, di belakang objek utama; tanpa animasi idle. Pencahayaan: 1 directional + 1 ambient.
 - Kamera awal sudah memperlihatkan sudut dengan jelas. Rotasi dibatasi agar siswa tidak "tersesat". Ada tombol "Atur ulang".
 - Tombol **"Lihat sebagai gambar 2D"**: kamera berpindah ke tampilan tegak lurus terhadap bidang sudut, lalu SVG 2D muncul (jembatan dari dunia nyata ke model matematis, sesuai proses *merumuskan* PISA).
 - Transisi kamera ≤ 600 ms dan dinonaktifkan bila `prefers-reduced-motion` aktif.

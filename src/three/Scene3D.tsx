@@ -1,7 +1,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { createEngine, type Engine } from './engine';
 import { SCENES } from './scenes';
-import type { SceneId } from './sceneIds';
+import { buildDecor, SKY } from './decor';
+import type { DecorId, SceneId } from './sceneIds';
 import type { Relation } from '../domain/geometry/relation';
 
 export interface Scene3DHandle {
@@ -21,17 +22,19 @@ function cssVar(name: string): string {
  */
 const Scene3D = forwardRef<
   Scene3DHandle,
-  { sceneId: SceneId; a: number; labels: [string, string]; relation: Relation; onFail: () => void; ariaLabel: string }
->(function Scene3D({ sceneId, a, labels, relation, onFail, ariaLabel }, ref) {
+  { sceneId: SceneId; decor: DecorId; a: number; labels: [string, string]; relation: Relation; onFail: () => void; ariaLabel: string }
+>(function Scene3D({ sceneId, decor, a, labels, relation, onFail, ariaLabel }, ref) {
   const box = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
 
   useEffect(() => {
     if (!box.current) return;
     try {
+      const built = SCENES[sceneId](a, labels);
+      built.root.add(buildDecor(decor, built.floorY ?? -1.5));
       engine.current = createEngine(
         box.current,
-        SCENES[sceneId](a, labels),
+        built,
         { rel: cssVar(REL_VAR[relation]), ask: cssVar('--ask'), muted: cssVar('--ink-muted') },
         { reduceMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false, onLost: onFail },
       );
@@ -44,14 +47,14 @@ const Scene3D = forwardRef<
     };
     // labels berupa array baru tiap render; adegan cukup dibuat ulang bila isinya berubah.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sceneId, a, labels[0], labels[1], relation]);
+  }, [sceneId, decor, a, labels[0], labels[1], relation]);
 
   useImperativeHandle(ref, () => ({
     toPlanar: () => engine.current?.toPlanar() ?? Promise.resolve(),
     resetView: () => engine.current?.resetView() ?? Promise.resolve(),
   }));
 
-  return <div ref={box} role="img" aria-label={ariaLabel} className="relative h-[280px] w-full overflow-hidden rounded-card bg-bg" />;
+  return <div ref={box} role="img" aria-label={ariaLabel} className="relative h-[280px] w-full overflow-hidden rounded-card" style={{ background: `linear-gradient(${SKY[decor]}, color-mix(in srgb, ${SKY[decor]} 45%, white))` }} />;
 });
 
 export default Scene3D;

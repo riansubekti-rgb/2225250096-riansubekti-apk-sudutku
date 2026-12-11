@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.10.0] — 2026-12-11 — Video bercerita, misi petualangan, masuk dengan kode + kelas
+
+### Diubah
+- **Masuk dengan kode siswa + kelas** (D29, menggantikan D26). Siswa tanpa kode bisa membuatnya di halaman Masuk. Kartu kode kembali ada di Mode Peneliti.
+- Tautan **Mode Peneliti dihilangkan** dari halaman Masuk; tetap bisa dibuka lewat alamat `/peneliti` (dilindungi PIN) untuk ekspor data.
+- **Video pembelajaran** menjadi 3 episode cerita (Jembatan Angkat, Roket, Konser Laser) dengan tebak-tebakan interaktif, Busu sebagai pembawa acara, dan efek suara.
+- **Misi Dunia Nyata** menjadi petualangan (D30): peta, tokoh yang minta tolong, bintang 1–3, pangkat, suasana 3D (kereta, pantai, taman, sekolah, dll.), dan "Main bebas" setelah misi selesai. Soal, angka, dan kunci misi **tidak berubah**.
+
 ## [0.9.0] — 2026-12-11 — Busu AI membahas apa saja
 
 ### Diubah

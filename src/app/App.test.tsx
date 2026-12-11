@@ -2,6 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { App } from './App';
 import { db } from '../data/db';
 import { useSession } from '../data/session';
+import { makeStudentCode } from '../domain/profile/studentCode';
+import { makeRng } from '../domain/random';
+
+const CODE = makeStudentCode('A', makeRng(7));
 
 beforeEach(async () => {
   localStorage.clear();
@@ -10,8 +14,8 @@ beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()));
 });
 
-async function loginAs(name: string, cls = '7A') {
-  fireEvent.change(await screen.findByLabelText('Nama siswa'), { target: { value: name } });
+async function loginAs(code: string, cls = '7A') {
+  fireEvent.change(await screen.findByLabelText('Kode siswa'), { target: { value: code } });
   fireEvent.change(screen.getByLabelText('Kelas'), { target: { value: cls } });
   fireEvent.click(screen.getByRole('button', { name: 'Masuk' }));
 }
@@ -19,33 +23,42 @@ async function loginAs(name: string, cls = '7A') {
 describe('App', () => {
   it('belum masuk → diarahkan ke halaman Masuk', async () => {
     render(<App />);
-    expect(await screen.findByLabelText('Nama siswa')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Kode siswa')).toBeInTheDocument();
   });
 
   it('menolak kelas yang tidak jelas', async () => {
     render(<App />);
-    await loginAs('Raka', 'tujuh');
+    await loginAs(CODE, 'tujuh');
+    expect(await screen.findByRole('alert')).toHaveTextContent('belum tepat');
+    expect(await db.profiles.count()).toBe(0);
+  });
+
+  it('menolak kode yang salah ketik', async () => {
+    render(<App />);
+    await loginAs(CODE.slice(0, 5) + (CODE[5] === 'A' ? 'B' : 'A'));
     expect(await screen.findByRole('alert')).toHaveTextContent('belum tepat');
     expect(await db.profiles.count()).toBe(0);
   });
 
   it('siswa baru masuk, melihat peta belajar, lalu ganti siswa tanpa data tercampur', async () => {
     render(<App />);
-    await loginAs('Raka');
-    expect(await screen.findByText('Hai, Raka!')).toBeInTheDocument();
+    await loginAs(CODE);
+    expect(await screen.findByText('Hai, Teman!')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Lab Sudut/ })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: /Profil Raka/ }));
+    fireEvent.click(screen.getByRole('link', { name: /Profil Teman/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Keluar & ganti siswa/ }));
-    expect(await screen.findByLabelText('Nama siswa')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Kode siswa')).toBeInTheDocument();
 
     const sessions = await db.sessions.toArray();
     expect(sessions).toHaveLength(1);
     expect(sessions[0]!.endReason).toBe('switch');
 
-    // Masuk lagi dengan nama & kelas yang sama → konfirmasi profil lama, bukan profil baru.
-    await loginAs('raka', 'VII-A');
-    expect(await screen.findByText(/Apakah kamu/)).toHaveTextContent('Raka');
+    // Kode sama, kelas lain → ditolak. Kode & kelas sama → profil lama, bukan profil baru.
+    await loginAs(CODE, '7B');
+    expect(await screen.findByRole('alert')).toHaveTextContent('kelas lain');
+    await loginAs(CODE, 'VII-A');
+    expect(await screen.findByText('Hai, Teman!')).toBeInTheDocument();
     expect(await db.profiles.count()).toBe(1);
   });
 });

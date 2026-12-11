@@ -1,51 +1,77 @@
 {
-  "version": "0.1.0-draft",
-  "note": "Video pembelajaran (animasi + narasi Busu). Isi mengikuti content/concepts/concepts.json. DRAF, perlu ditinjau peneliti/ahli.",
+  "version": "0.2.0-draft",
+  "note": "Video pembelajaran berupa cerita: masalah nyata → tebak → temukan pola → konsep → tantangan. show 'real' = dengan latar cerita, 'math' = latar dipudarkan (konkret → model). Konteks SENGAJA berbeda dari butir pretest/posttest. DRAF, perlu ditinjau peneliti/ahli.",
   "lessons": [
     {
       "id": "pelurus",
       "relation": "supplementary",
-      "title": "Sudut Berpelurus",
+      "theme": "bridge",
+      "title": "Jembatan Angkat Busu",
       "example": { "e1": "65", "e2": "x", "x": 115 },
       "next": { "to": "/lab", "label": "Coba sendiri di Lab Sudut 🧪" },
       "scenes": [
-        { "say": "Lihat garis lurus ini. Sebuah sinar membaginya menjadi dua sudut, yaitu a dan b.", "from": 20, "to": 65, "labels": ["a", "b"], "lines": [] },
-        { "say": "Sinarnya digeser. Sudut a dan b berubah, tetapi coba perhatikan jumlahnya!", "from": 40, "to": 140, "labels": ["{a}°", "{b}°"], "lines": ["{a}° + {b}° = 180°"] },
-        { "say": "Jumlahnya selalu 180 derajat, karena keduanya membentuk garis lurus. Inilah sudut berpelurus.", "from": 140, "to": 65, "labels": ["a", "b"], "lines": ["∠a + ∠b = 180°"] },
-        { "say": "Contoh. Satu sudut besarnya 65 derajat, dan sudut lainnya x. Berapa x?", "from": 65, "to": 65, "labels": ["65°", "x"], "lines": ["65 + x = 180"] },
-        { "say": "Kurangi kedua ruas dengan 65. Jadi, x sama dengan 115 derajat.", "from": 65, "to": 65, "labels": ["65°", "115°"], "lines": ["65 + x = 180", "x = 180 − 65", "x = 115"] },
-        { "say": "Ingat kuncinya: cari garis lurusnya. Berpelurus berarti lurus, jumlahnya 180 derajat!", "from": 65, "to": 65, "labels": ["a", "b"], "lines": ["∠a + ∠b = 180°"] }
+        { "show": "real", "mood": "wow", "say": "Gawat! Kapalku mau lewat, tetapi jembatannya masih rendah. Ayo bantu aku mengangkatnya!", "from": 15, "to": 15, "labels": ["", ""], "lines": [] },
+        { "show": "real", "mood": "happy", "say": "Jembatan diangkat! Sekarang ada dua sudut di atas garis lurus, yaitu a dan b.", "from": 15, "to": 60, "labels": ["a", "b"], "lines": [] },
+        {
+          "show": "real", "mood": "think", "say": "Ayo tebak! Kalau jembatan diangkat lebih tinggi, sudut a membesar. Apa yang terjadi pada sudut b?", "from": 60, "to": 60, "labels": ["a", "b"], "lines": [],
+          "quiz": { "options": ["Ikut membesar", "Mengecil", "Tetap"], "answer": 1, "right": "Hebat, tebakanmu benar! Yuk kita buktikan.", "wrong": "Hmm, belum tepat. Yuk kita lihat buktinya." }
+        },
+        { "show": "real", "mood": "wow", "say": "Lihat! Sudut a bertambah, sudut b berkurang. Tetapi jumlahnya tidak pernah berubah!", "from": 40, "to": 140, "labels": ["{a}°", "{b}°"], "lines": ["{a}° + {b}° = 180°"] },
+        { "show": "math", "mood": "proud", "say": "Jumlahnya selalu 180 derajat, karena keduanya membentuk garis lurus. Inilah sudut berpelurus!", "from": 140, "to": 65, "labels": ["a", "b"], "lines": ["∠a + ∠b = 180°"] },
+        {
+          "show": "real", "mood": "think", "say": "Tantangan! Kapalku bisa lewat kalau sudut jembatannya 65 derajat. Berapa sudut x di sebelahnya?", "from": 65, "to": 65, "labels": ["65°", "x"], "lines": ["65 + x = 180"],
+          "quiz": { "options": ["25°", "65°", "115°"], "answer": 2, "right": "Tepat sekali! Kamu kapten yang hebat!", "wrong": "Belum tepat. Ingat, jumlah keduanya 180 derajat." }
+        },
+        { "show": "real", "mood": "cheer", "say": "180 kurang 65 sama dengan 115 derajat. Hore, kapalku bisa lewat!", "from": 65, "to": 65, "labels": ["65°", "115°"], "lines": ["65 + x = 180", "x = 180 − 65", "x = 115"] },
+        { "show": "math", "mood": "wink", "say": "Ingat kuncinya: cari garis lurusnya. Pelurus itu lurus, 180 derajat!", "from": 65, "to": 65, "labels": ["a", "b"], "lines": ["∠a + ∠b = 180°"] }
       ]
     },
     {
       "id": "penyiku",
       "relation": "complementary",
-      "title": "Sudut Berpenyiku",
+      "theme": "rocket",
+      "title": "Roket Busu Meluncur",
       "example": { "e1": "38", "e2": "x", "x": 52 },
       "next": { "to": "/lab", "label": "Coba sendiri di Lab Sudut 🧪" },
       "scenes": [
-        { "say": "Lihat tanda kotak kecil di pojok. Itu tanda sudut siku-siku, besarnya 90 derajat.", "from": 45, "to": 45, "labels": ["", ""], "lines": [] },
-        { "say": "Sebuah sinar membagi sudut siku-siku menjadi dua, yaitu a dan b. Perhatikan jumlahnya!", "from": 20, "to": 70, "labels": ["{a}°", "{b}°"], "lines": ["{a}° + {b}° = 90°"] },
-        { "say": "Jumlahnya selalu 90 derajat, karena keduanya membentuk sudut siku-siku. Inilah sudut berpenyiku.", "from": 70, "to": 38, "labels": ["a", "b"], "lines": ["∠a + ∠b = 90°"] },
-        { "say": "Contoh. Satu sudut besarnya 38 derajat, dan sudut lainnya x. Berapa x?", "from": 38, "to": 38, "labels": ["38°", "x"], "lines": ["38 + x = 90"] },
-        { "say": "Kurangi kedua ruas dengan 38. Jadi, x sama dengan 52 derajat.", "from": 38, "to": 38, "labels": ["38°", "52°"], "lines": ["38 + x = 90", "x = 90 − 38", "x = 52"] },
-        { "say": "Ingat kuncinya: cari tanda siku-sikunya. Berpenyiku berarti siku, jumlahnya 90 derajat!", "from": 38, "to": 38, "labels": ["a", "b"], "lines": ["∠a + ∠b = 90°"] }
+        { "show": "real", "mood": "wow", "say": "Halo, astronaut! Roketku siap meluncur. Menaranya tegak lurus dengan tanah, jadi sudutnya siku-siku.", "from": 60, "to": 60, "labels": ["", ""], "lines": [] },
+        { "show": "real", "mood": "happy", "say": "Roketku membagi sudut siku-siku itu menjadi dua: sudut a dari tanah, dan sudut b dari menara.", "from": 60, "to": 45, "labels": ["a", "b"], "lines": [] },
+        {
+          "show": "real", "mood": "think", "say": "Ayo tebak! Kalau roket dimiringkan mendekati tanah, sudut a mengecil. Apa yang terjadi pada sudut b?", "from": 45, "to": 45, "labels": ["a", "b"], "lines": [],
+          "quiz": { "options": ["Membesar", "Ikut mengecil", "Tetap"], "answer": 0, "right": "Hebat, tebakanmu benar! Yuk kita buktikan.", "wrong": "Hmm, belum tepat. Yuk kita lihat buktinya." }
+        },
+        { "show": "real", "mood": "wow", "say": "Lihat! Sudut a berkurang, sudut b bertambah. Tetapi jumlahnya tidak pernah berubah!", "from": 70, "to": 20, "labels": ["{a}°", "{b}°"], "lines": ["{a}° + {b}° = 90°"] },
+        { "show": "math", "mood": "proud", "say": "Jumlahnya selalu 90 derajat, karena keduanya membentuk sudut siku-siku. Inilah sudut berpenyiku!", "from": 20, "to": 38, "labels": ["a", "b"], "lines": ["∠a + ∠b = 90°"] },
+        {
+          "show": "real", "mood": "think", "say": "Tantangan! Roket harus miring 38 derajat dari tanah. Berapa sudut x dari menara?", "from": 38, "to": 38, "labels": ["38°", "x"], "lines": ["38 + x = 90"],
+          "quiz": { "options": ["142°", "52°", "38°"], "answer": 1, "right": "Tepat sekali! Siap meluncur!", "wrong": "Belum tepat. Ingat, jumlah keduanya 90 derajat." }
+        },
+        { "show": "real", "mood": "cheer", "say": "90 kurang 38 sama dengan 52 derajat. Tiga, dua, satu, meluncur!", "from": 38, "to": 38, "labels": ["38°", "52°"], "lines": ["38 + x = 90", "x = 90 − 38", "x = 52"] },
+        { "show": "math", "mood": "wink", "say": "Ingat kuncinya: cari tanda siku-sikunya. Penyiku itu siku, 90 derajat!", "from": 38, "to": 38, "labels": ["a", "b"], "lines": ["∠a + ∠b = 90°"] }
       ]
     },
     {
       "id": "tolak-belakang",
       "relation": "vertical",
-      "title": "Sudut Bertolak Belakang",
+      "theme": "stage",
+      "title": "Konser Laser Busu",
       "example": { "e1": "2x", "e2": "x+42", "x": 42 },
       "next": { "to": "/lab", "label": "Coba sendiri di Lab Sudut 🧪" },
       "scenes": [
-        { "say": "Dua garis lurus berpotongan, seperti gunting yang dibuka. Sudut a dan b saling berhadapan.", "from": 40, "to": 84, "labels": ["a", "b"], "lines": [] },
-        { "say": "Garisnya diputar. Perhatikan besar kedua sudut yang berhadapan!", "from": 40, "to": 130, "labels": ["{a}°", "{b}°"], "lines": ["{a}° = {b}°"] },
-        { "say": "Besarnya selalu sama. Inilah sudut bertolak belakang.", "from": 130, "to": 84, "labels": ["a", "b"], "lines": ["∠a = ∠b"] },
-        { "say": "Kenapa? Karena keduanya sama-sama berpelurus dengan sudut yang ada di antaranya.", "from": 84, "to": 84, "labels": ["a", "b"], "lines": ["∠a = 180° − sudut di antaranya", "∠b = 180° − sudut di antaranya"] },
-        { "say": "Contoh. Sudut 2x dan sudut x tambah 42 bertolak belakang, jadi besarnya sama. Berapa x?", "from": 84, "to": 84, "labels": ["2x", "x + 42"], "lines": ["2x = x + 42"] },
-        { "say": "Kurangi kedua ruas dengan x. Jadi, x sama dengan 42, dan besar kedua sudut 84 derajat.", "from": 84, "to": 84, "labels": ["84°", "84°"], "lines": ["2x = x + 42", "x = 42", "2 · 42 = 84"] },
-        { "say": "Ingat kuncinya: berhadapan di titik potong. Bertolak belakang berarti sama besar!", "from": 84, "to": 84, "labels": ["a", "b"], "lines": ["∠a = ∠b"] }
+        { "show": "real", "mood": "cheer", "say": "Selamat datang di konserku! Dua sinar laser bersilangan di atas panggung. Keren, kan?", "from": 60, "to": 60, "labels": ["", ""], "lines": [] },
+        { "show": "real", "mood": "happy", "say": "Lihat sudut a dan sudut b. Letaknya saling berhadapan di titik potong.", "from": 60, "to": 60, "labels": ["a", "b"], "lines": [] },
+        {
+          "show": "real", "mood": "think", "say": "Ayo tebak! Kalau satu laser diputar sehingga sudut a membesar, apa yang terjadi pada sudut b?", "from": 60, "to": 60, "labels": ["a", "b"], "lines": [],
+          "quiz": { "options": ["Mengecil", "Tetap", "Ikut membesar"], "answer": 2, "right": "Hebat, tebakanmu benar! Yuk kita buktikan.", "wrong": "Hmm, belum tepat. Yuk kita lihat buktinya." }
+        },
+        { "show": "real", "mood": "wow", "say": "Lihat! Kalau a berubah, b ikut berubah. Besarnya selalu kembar!", "from": 40, "to": 130, "labels": ["{a}°", "{b}°"], "lines": ["{a}° = {b}°"] },
+        { "show": "math", "mood": "proud", "say": "Inilah sudut bertolak belakang. Besarnya sama, karena keduanya berpelurus dengan sudut yang ada di antaranya.", "from": 130, "to": 84, "labels": ["a", "b"], "lines": ["∠a = 180° − sudut di antaranya", "∠b = 180° − sudut di antaranya", "∠a = ∠b"] },
+        {
+          "show": "real", "mood": "think", "say": "Tantangan! Dua sudut yang berhadapan besarnya 2x dan x tambah 42. Persamaan mana yang tepat?", "from": 84, "to": 84, "labels": ["2x", "x + 42"], "lines": [],
+          "quiz": { "options": ["2x + x + 42 = 180", "2x = x + 42", "2x + x + 42 = 90"], "answer": 1, "right": "Tepat sekali! Keduanya sama besar.", "wrong": "Belum tepat. Ingat, sudut yang berhadapan itu sama besar." }
+        },
+        { "show": "real", "mood": "cheer", "say": "Kurangi kedua ruas dengan x. Jadi, x sama dengan 42, dan besar kedua sudutnya 84 derajat. Keren!", "from": 84, "to": 84, "labels": ["84°", "84°"], "lines": ["2x = x + 42", "x = 42", "2 · 42 = 84"] },
+        { "show": "math", "mood": "wink", "say": "Ingat kuncinya: berhadapan di titik potong. Bertolak belakang itu kembar, sama besar!", "from": 84, "to": 84, "labels": ["a", "b"], "lines": ["∠a = ∠b"] }
       ]
     }
   ]

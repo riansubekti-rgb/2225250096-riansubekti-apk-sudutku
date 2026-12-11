@@ -148,7 +148,7 @@ export function HomePage() {
           </span>
           <span className="flex-1">
             <span className="block font-bold">Video Pembelajaran</span>
-            <span className="block text-sm text-ink-muted">Pahami tiap hubungan sudut dalam 1 menit!</span>
+            <span className="block text-sm text-ink-muted">Petualangan Busu dalam 3 episode!</span>
           </span>
           <span aria-hidden className="text-xl text-accent">›</span>
         </Link>

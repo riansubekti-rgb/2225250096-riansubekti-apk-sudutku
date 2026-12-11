@@ -35,6 +35,8 @@ export interface BuiltScene {
   arcs: ArcSpec[];
   arcRadius: number;
   rightMark?: boolean;
+  /** tinggi lantai, untuk meletakkan suasana */
+  floorY?: number;
   camera: CamSpec;
   planar: CamSpec;
 }
@@ -194,6 +196,12 @@ export function createEngine(
     });
 
   render();
+  // Kamera mendekat sekali saat adegan dibuka, agar siswa merasa memasuki tempatnya.
+  if (!opts.reduceMotion) {
+    const t = new THREE.Vector3(...built.camera.target);
+    camera.position.sub(t).multiplyScalar(1.5).add(t);
+    void flyTo(built.camera);
+  }
 
   return {
     toPlanar: () => flyTo(built.planar),

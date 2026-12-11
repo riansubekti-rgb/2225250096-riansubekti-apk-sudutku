@@ -142,6 +142,7 @@ _Catatan validator:_ ______________________________________
 ## 5. Misi Dunia Nyata (literasi matematis, ilustrasi 3D)
 
 ### Misi 1: Rambu Silang Perlintasan — konteks societal, Bertolak belakang
+- Cerita (Stasiun Kereta): Pak Masinis: Tolong! Rambu perlintasan kami roboh tertiup angin. Bantu aku memasangnya dengan sudut yang pas sebelum kereta lewat! → Rambunya sudah terpasang dan kereta bisa lewat dengan aman. Terima kasih, penyelamat!
 - Konteks: Rambu perlintasan kereta berbentuk huruf X dari dua papan yang bersilangan. Sudut di bagian atas besarnya 55°.
 - Pertanyaan: Berapa besar sudut di bagian bawah rambu?
 - Jawaban: x = 55; sudut 55° dan 55°
@@ -152,6 +153,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut atas dan bawah bertolak belakang. Jika satu berubah, yang lain ikut berubah dan tetap sama besar.
 
 ### Misi 2: Pintu Kamar — konteks personal, Berpelurus
+- Cerita (Kamar Nadia): Nadia: Aku mau menaruh lemari baru di dekat pintu, tapi takut lemarinya tertabrak. Bantu aku menghitung sudutnya, yuk! → Sekarang aku tahu di mana lemariku harus diletakkan. Kamu keren!
 - Konteks: Dilihat dari atas, dinding dan ambang pintu membentuk satu garis lurus. Pintu dibuka sehingga membentuk sudut 65° dengan ambang pintu.
 - Pertanyaan: Berapa besar sudut antara pintu dan dinding?
 - Jawaban: x = 115; sudut 65° dan 115°
@@ -162,6 +164,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Jumlah kedua sudut 180°. Jika sama besar, masing-masing 180° : 2 = 90°.
 
 ### Misi 3: Jalan Setapak di Pojok Taman — konteks societal, Berpenyiku
+- Cerita (Taman Kota): Bu Sari: Aku sedang membuat jalan setapak di pojok taman. Kalau sudutnya salah, bunganya bisa terinjak. Bantu aku, ya! → Jalan setapaknya rapi dan bunganya selamat. Terima kasih banyak!
 - Konteks: Pagar di pojok taman membentuk sudut siku-siku. Jalan setapak dibuat dari pojok itu dan membentuk sudut 33° dengan pagar bawah.
 - Pertanyaan: Berapa besar sudut antara jalan setapak dan pagar yang lain?
 - Jawaban: x = 57; sudut 33° dan 57°
@@ -172,6 +175,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Kedua sudut tetap berpenyiku, jadi 90° − 50° = 40°.
 
 ### Misi 4: Rangka Layang-Layang Hias — konteks personal, Berpelurus
+- Cerita (Lapangan Angin): Bayu: Lomba layang-layang sebentar lagi, tapi rangkaku miring! Bantu aku mencari sudut bambunya supaya bisa terbang tinggi. → Wah, layang-layangku terbang paling tinggi! Berkat kamu!
 - Konteks: Dua bilah bambu rangka layang-layang hias bersilangan. Dua sudut yang bersebelahan besarnya (3x + 10)° dan (x + 10)°.
 - Pertanyaan: Hitung nilai x dan besar kedua sudut.
 - Jawaban: x = 40; sudut 130° dan 50°
@@ -182,6 +186,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut bertolak belakang sama besar dengan sudut (3x + 10)° = 130°.
 
 ### Misi 5: Taman Bunga Baru — konteks occupational, Berpenyiku
+- Cerita (Kebun Bunga): Pak Tani: Ada kebun baru dengan ukuran sudut yang misterius, pakai huruf x! Bisakah kamu memecahkannya? → Hebat, misteri x terpecahkan! Kebunku jadi indah.
 - Konteks: Di pojok taman lain yang juga siku-siku, jalan setapak membagi pojok menjadi sudut 2x° dan (x + 15)°.
 - Pertanyaan: Hitung nilai x dan besar kedua sudut.
 - Jawaban: x = 25; sudut 50° dan 40°
@@ -192,6 +197,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut berpenyiku masing-masing harus kurang dari 90°. Tukang taman memakai 180°, padahal seharusnya 90°.
 
 ### Misi 6: Kursi Lipat Pantai — konteks personal, Bertolak belakang
+- Cerita (Pantai Ceria): Kak Tari: Aduh, kursi pantaiku goyang! Kaki atas dan bawahnya harus pas supaya aku tidak jatuh. Bantu aku, dong! → Kursinya kokoh sekali. Aku bisa bersantai sekarang. Terima kasih!
 - Konteks: Kaki kursi lipat pantai bersilangan membentuk huruf X. Sudut antara kedua kaki di bagian atas 64°.
 - Pertanyaan: Berapa besar sudut antara kedua kaki di bagian bawah?
 - Jawaban: x = 64; sudut 64° dan 64°
@@ -202,6 +208,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut atas dan bawah bertolak belakang, jadi selalu sama besar: 40°.
 
 ### Misi 7: Penggaris Siku Tukang Kayu — konteks occupational, Berpenyiku
+- Cerita (Bengkel Kayu): Pak Tukang: Aku mau memotong papan untuk rumah burung. Kalau sudutnya meleset, rumahnya bocor. Tolong hitungkan, ya! → Potongannya pas sekali! Burung-burung pasti betah.
 - Konteks: Tukang kayu meletakkan penggaris siku di papan, lalu menarik garis miring dari pojoknya. Garis itu membentuk sudut 24° dengan sisi mendatar.
 - Pertanyaan: Berapa besar sudut antara garis miring dan sisi tegak?
 - Jawaban: x = 66; sudut 24° dan 66°
@@ -212,6 +219,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Pojok penggaris siku besarnya 90°. Jika dibagi sama besar: 90° : 2 = 45°.
 
 ### Misi 8: Pintu Gerbang Sekolah — konteks societal, Berpelurus
+- Cerita (Sekolah): Pak Satpam: Gerbang sekolah macet! Aku perlu tahu sudutnya supaya bisa memperbaikinya sebelum bel pulang. → Gerbangnya lancar lagi. Teman-temanmu bisa pulang tepat waktu!
 - Konteks: Dilihat dari atas, pagar dan ambang gerbang membentuk garis lurus. Sudut pintu dengan ambang (2x + 20)° dan sudut pintu dengan pagar (x + 10)°.
 - Pertanyaan: Hitung nilai x dan besar kedua sudut.
 - Jawaban: x = 50; sudut 120° dan 60°
@@ -222,6 +230,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut pintu–ambang 120° dan sudut pintu–pagar 60°. Selisihnya 120° − 60° = 60°.
 
 ### Misi 9: Rambu Silang Baru — konteks societal, Bertolak belakang
+- Cerita (Stasiun Baru): Bu Kepala Stasiun: Stasiun baru akan dibuka besok! Ukuran rambunya ditulis pakai x. Hanya penjelajah hebat yang bisa memecahkannya. → Stasiun baru siap dibuka. Kamu memang penjelajah hebat!
 - Konteks: Rambu silang lain dibuat dengan sudut atas (4x − 30)° dan sudut bawah (2x + 20)°.
 - Pertanyaan: Hitung nilai x dan besar sudut atasnya.
 - Jawaban: x = 25; sudut 70° dan 70°
@@ -232,6 +241,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut samping berpelurus dengan sudut atas: 180° − 70° = 110°.
 
 ### Misi 10: Kursi Lipat Taman — konteks personal, Bertolak belakang
+- Cerita (Taman Piknik): Dimas: Kami mau piknik, tapi petunjuk merakit kursinya pakai x. Bingung! Kamu bisa bantu? → Kursinya jadi! Ayo ikut piknik bersama kami!
 - Konteks: Pada kursi lipat lain, sudut atas antara kakinya (2x + 15)° dan sudut bawahnya (3x − 10)°.
 - Pertanyaan: Hitung nilai x dan besar kedua sudut.
 - Jawaban: x = 25; sudut 65° dan 65°
@@ -242,6 +252,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Aturan yang tepat: 2x + 15 = 3x − 10, sehingga x = 25 dan kedua sudut 65°.
 
 ### Misi 11: Layang-Layang Festival — konteks personal, Berpelurus
+- Cerita (Festival Langit): Kak Juri: Selamat datang di festival! Aku harus memeriksa sudut rangka peserta. Bantu aku menilai, yuk! → Penilaianmu tepat. Kamu cocok menjadi juri!
 - Konteks: Pada layang-layang festival, salah satu sudut di persilangan kedua bilah besarnya 118°.
 - Pertanyaan: Berapa besar sudut yang bersebelahan dengannya?
 - Jawaban: x = 62; sudut 118° dan 62°
@@ -252,6 +263,7 @@ _Catatan validator:_ ______________________________________
 - Penjelasan: Sudut bertolak belakang sama besar, jadi 118°.
 
 ### Misi 12: Garis Potong di Papan — konteks occupational, Berpenyiku
+- Cerita (Studio Robot): Robi si Robot: Bip bop! Lenganku harus dipotong dengan sudut yang tepat. Data x belum lengkap. Tolong hitung! → Bip bop! Lenganku berfungsi sempurna. Terima kasih, manusia pintar!
 - Konteks: Garis miring dari pojok penggaris siku membagi pojok menjadi sudut (x + 20)° dan (2x + 10)°.
 - Pertanyaan: Hitung nilai x dan besar kedua sudut.
 - Jawaban: x = 20; sudut 40° dan 50°

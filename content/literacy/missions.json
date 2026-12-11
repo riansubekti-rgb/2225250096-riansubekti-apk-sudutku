@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-draft",
+  "version": "0.2.0-draft",
   "note": "Konteks SENGAJA berbeda dari butir pretest/posttest (gunting, jalan, kertas, palang, laptop) agar tes tidak bocor.",
   "missions": [
     {
@@ -21,6 +21,15 @@
         ],
         "answer": 0,
         "explain": "Sudut atas dan bawah bertolak belakang. Jika satu berubah, yang lain ikut berubah dan tetap sama besar."
+      },
+      "decor": "railway",
+      "story": {
+        "place": "Stasiun Kereta",
+        "icon": "🚂",
+        "who": "Pak Masinis",
+        "face": "👨‍✈️",
+        "hook": "Tolong! Rambu perlintasan kami roboh tertiup angin. Bantu aku memasangnya dengan sudut yang pas sebelum kereta lewat!",
+        "thanks": "Rambunya sudah terpasang dan kereta bisa lewat dengan aman. Terima kasih, penyelamat!"
       }
     },
     {
@@ -42,6 +51,15 @@
         ],
         "answer": 0,
         "explain": "Jumlah kedua sudut 180°. Jika sama besar, masing-masing 180° : 2 = 90°."
+      },
+      "decor": "bedroom",
+      "story": {
+        "place": "Kamar Nadia",
+        "icon": "🚪",
+        "who": "Nadia",
+        "face": "👧",
+        "hook": "Aku mau menaruh lemari baru di dekat pintu, tapi takut lemarinya tertabrak. Bantu aku menghitung sudutnya, yuk!",
+        "thanks": "Sekarang aku tahu di mana lemariku harus diletakkan. Kamu keren!"
       }
     },
     {
@@ -63,6 +81,15 @@
         ],
         "answer": 0,
         "explain": "Kedua sudut tetap berpenyiku, jadi 90° − 50° = 40°."
+      },
+      "decor": "garden",
+      "story": {
+        "place": "Taman Kota",
+        "icon": "🌳",
+        "who": "Bu Sari",
+        "face": "👩‍🌾",
+        "hook": "Aku sedang membuat jalan setapak di pojok taman. Kalau sudutnya salah, bunganya bisa terinjak. Bantu aku, ya!",
+        "thanks": "Jalan setapaknya rapi dan bunganya selamat. Terima kasih banyak!"
       }
     },
     {
@@ -84,6 +111,15 @@
         ],
         "answer": 0,
         "explain": "Sudut bertolak belakang sama besar dengan sudut (3x + 10)° = 130°."
+      },
+      "decor": "sky",
+      "story": {
+        "place": "Lapangan Angin",
+        "icon": "🪁",
+        "who": "Bayu",
+        "face": "👦",
+        "hook": "Lomba layang-layang sebentar lagi, tapi rangkaku miring! Bantu aku mencari sudut bambunya supaya bisa terbang tinggi.",
+        "thanks": "Wah, layang-layangku terbang paling tinggi! Berkat kamu!"
       }
     },
     {
@@ -105,6 +141,15 @@
         ],
         "answer": 0,
         "explain": "Sudut berpenyiku masing-masing harus kurang dari 90°. Tukang taman memakai 180°, padahal seharusnya 90°."
+      },
+      "decor": "garden",
+      "story": {
+        "place": "Kebun Bunga",
+        "icon": "🌷",
+        "who": "Pak Tani",
+        "face": "👨‍🌾",
+        "hook": "Ada kebun baru dengan ukuran sudut yang misterius, pakai huruf x! Bisakah kamu memecahkannya?",
+        "thanks": "Hebat, misteri x terpecahkan! Kebunku jadi indah."
       }
     },
     {
@@ -126,6 +171,15 @@
         ],
         "answer": 0,
         "explain": "Sudut atas dan bawah bertolak belakang, jadi selalu sama besar: 40°."
+      },
+      "decor": "beach",
+      "story": {
+        "place": "Pantai Ceria",
+        "icon": "🏖️",
+        "who": "Kak Tari",
+        "face": "🧕",
+        "hook": "Aduh, kursi pantaiku goyang! Kaki atas dan bawahnya harus pas supaya aku tidak jatuh. Bantu aku, dong!",
+        "thanks": "Kursinya kokoh sekali. Aku bisa bersantai sekarang. Terima kasih!"
       }
     },
     {
@@ -147,6 +201,15 @@
         ],
         "answer": 0,
         "explain": "Pojok penggaris siku besarnya 90°. Jika dibagi sama besar: 90° : 2 = 45°."
+      },
+      "decor": "workshop",
+      "story": {
+        "place": "Bengkel Kayu",
+        "icon": "🪚",
+        "who": "Pak Tukang",
+        "face": "👷",
+        "hook": "Aku mau memotong papan untuk rumah burung. Kalau sudutnya meleset, rumahnya bocor. Tolong hitungkan, ya!",
+        "thanks": "Potongannya pas sekali! Burung-burung pasti betah."
       }
     },
     {
@@ -168,6 +231,15 @@
         ],
         "answer": 0,
         "explain": "Sudut pintu–ambang 120° dan sudut pintu–pagar 60°. Selisihnya 120° − 60° = 60°."
+      },
+      "decor": "school",
+      "story": {
+        "place": "Sekolah",
+        "icon": "🏫",
+        "who": "Pak Satpam",
+        "face": "👮",
+        "hook": "Gerbang sekolah macet! Aku perlu tahu sudutnya supaya bisa memperbaikinya sebelum bel pulang.",
+        "thanks": "Gerbangnya lancar lagi. Teman-temanmu bisa pulang tepat waktu!"
       }
     },
     {
@@ -189,6 +261,15 @@
         ],
         "answer": 0,
         "explain": "Sudut samping berpelurus dengan sudut atas: 180° − 70° = 110°."
+      },
+      "decor": "railway",
+      "story": {
+        "place": "Stasiun Baru",
+        "icon": "🚉",
+        "who": "Bu Kepala Stasiun",
+        "face": "👩‍✈️",
+        "hook": "Stasiun baru akan dibuka besok! Ukuran rambunya ditulis pakai x. Hanya penjelajah hebat yang bisa memecahkannya.",
+        "thanks": "Stasiun baru siap dibuka. Kamu memang penjelajah hebat!"
       }
     },
     {
@@ -210,6 +291,15 @@
         ],
         "answer": 0,
         "explain": "Aturan yang tepat: 2x + 15 = 3x − 10, sehingga x = 25 dan kedua sudut 65°."
+      },
+      "decor": "park",
+      "story": {
+        "place": "Taman Piknik",
+        "icon": "🧺",
+        "who": "Dimas",
+        "face": "🧒",
+        "hook": "Kami mau piknik, tapi petunjuk merakit kursinya pakai x. Bingung! Kamu bisa bantu?",
+        "thanks": "Kursinya jadi! Ayo ikut piknik bersama kami!"
       }
     },
     {
@@ -231,6 +321,15 @@
         ],
         "answer": 0,
         "explain": "Sudut bertolak belakang sama besar, jadi 118°."
+      },
+      "decor": "sky",
+      "story": {
+        "place": "Festival Langit",
+        "icon": "🎏",
+        "who": "Kak Juri",
+        "face": "🧑",
+        "hook": "Selamat datang di festival! Aku harus memeriksa sudut rangka peserta. Bantu aku menilai, yuk!",
+        "thanks": "Penilaianmu tepat. Kamu cocok menjadi juri!"
       }
     },
     {
@@ -252,6 +351,15 @@
         ],
         "answer": 0,
         "explain": "Sudut dengan sisi mendatar 40°, lebih kecil dari 50°, jadi garisnya lebih dekat ke sisi mendatar."
+      },
+      "decor": "workshop",
+      "story": {
+        "place": "Studio Robot",
+        "icon": "🤖",
+        "who": "Robi si Robot",
+        "face": "🤖",
+        "hook": "Bip bop! Lenganku harus dipotong dengan sudut yang tepat. Data x belum lengkap. Tolong hitung!",
+        "thanks": "Bip bop! Lenganku berfungsi sempurna. Terima kasih, manusia pintar!"
       }
     }
   ]

@@ -1,7 +1,6 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { expect, test } from '@playwright/test';
 import { DIMAS } from './codes';
-import { codeFor } from '../../src/domain/profile/identity';
 import { loginNew, researcherOpen } from './helpers';
 
 test('penelitian: buka pretest → siswa mengerjakan → materi terbuka → ekspor ZIP', async ({ page }) => {
@@ -48,7 +47,7 @@ test('penelitian: buka pretest → siswa mengerjakan → materi terbuka → eksp
   const files = unzipSync(new Uint8Array(bytes));
   expect(Object.keys(files)).toContain('assessment_summary.csv');
   const summary = strFromU8(files['assessment_summary.csv']!);
-  expect(summary).toContain(codeFor(DIMAS, '7A'));
-  expect(summary).not.toContain(DIMAS);
+  expect(summary).toContain(DIMAS);
+  expect(summary).not.toContain('Teman');
   expect(strFromU8(files['assessments.csv']!).trim().split('\r\n')).toHaveLength(11);
 });

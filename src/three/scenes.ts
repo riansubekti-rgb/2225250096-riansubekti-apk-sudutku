@@ -177,6 +177,7 @@ function chair(a: number, labels: [string, string]): BuiltScene {
       { from: 270 - a / 2, to: 270 + a / 2, label: labels[1], colored: true },
     ],
     arcRadius: 0.5,
+    floorY: floor.position.y,
     camera: { pos: [2.6, 1.2, 4.6], target: [0, 0, 0] },
     planar: { pos: [0, 0, 6.2], target: [0, 0, 0] },
   };

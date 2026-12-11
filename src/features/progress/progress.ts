@@ -11,6 +11,27 @@ export async function loadDoneMissions(): Promise<Set<string>> {
   return new Set(events.map((e) => String(e.payload.missionId)));
 }
 
+/** Bintang terbaik tiap misi (misi yang selesai sebelum ada bintang dihitung 1). */
+export async function loadMissionStars(): Promise<Map<string, number>> {
+  const profileId = useSession.getState().profile?.id;
+  const best = new Map<string, number>();
+  if (profileId == null) return best;
+  const events = await db.events.where('profileId').equals(profileId).filter((e) => e.type === 'mission_complete').toArray();
+  for (const e of events) {
+    const id = String(e.payload.missionId);
+    best.set(id, Math.max(best.get(id) ?? 0, Number(e.payload.stars ?? 1)));
+  }
+  return best;
+}
+
+/** Id video yang sudah ditonton sampai selesai oleh profil aktif. */
+export async function loadWatchedVideos(): Promise<Set<string>> {
+  const profileId = useSession.getState().profile?.id;
+  if (profileId == null) return new Set();
+  const events = await db.events.where('profileId').equals(profileId).filter((e) => e.type === 'video_complete').toArray();
+  return new Set(events.map((e) => String(e.payload.video)));
+}
+
 /** Hitung lencana (F11) dari data milik profil aktif saja. */
 export async function loadProgress(): Promise<{ mastery: MasteryRec[]; earned: Set<string> }> {
   const profileId = useSession.getState().profile?.id;
