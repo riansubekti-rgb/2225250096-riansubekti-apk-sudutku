@@ -47,7 +47,7 @@ export default async function handler(request: Request): Promise<Response> {
     messages: buildMessages(req),
     temperature: 0.4,
     // Model gratis bisa berupa model "berpikir"; sediakan ruang token & sembunyikan proses berpikirnya.
-    max_tokens: 900,
+    max_tokens: 2000,
     reasoning: { effort: 'low', exclude: true },
     provider: { data_collection: DATA_COLLECTION },
   });

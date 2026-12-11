@@ -125,7 +125,9 @@ export function buildMessages(req: TutorRequest): { role: 'system' | 'user' | 'a
 
 /** Ambil teks jawaban dari respons API bergaya chat-completions (OpenRouter kompatibel OpenAI). */
 export function extractText(json: unknown): string {
-  const j = json as { choices?: { message?: { content?: unknown } }[] };
+  const j = json as { choices?: { finish_reason?: unknown; message?: { content?: unknown } }[] };
+  // Terpotong karena kehabisan token → anggap gagal, jangan tampilkan kalimat setengah jadi ke siswa.
+  if (j?.choices?.[0]?.finish_reason === 'length') return '';
   const c = j?.choices?.[0]?.message?.content;
   return typeof c === 'string' ? c.trim().slice(0, 1200) : '';
 }

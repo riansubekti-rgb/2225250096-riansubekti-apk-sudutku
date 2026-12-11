@@ -50,6 +50,7 @@ describe('inti tutor AI (OpenRouter)', () => {
 
   it('membaca respons chat-completions', () => {
     expect(extractText({ choices: [{ message: { content: ' Hai! ' } }] })).toBe('Hai!');
+    expect(extractText({ choices: [{ finish_reason: 'length', message: { content: 'Kalimat terpo' } }] })).toBe('');
     expect(extractText({})).toBe('');
   });
 });
