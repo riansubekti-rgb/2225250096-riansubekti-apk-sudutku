@@ -1,17 +1,20 @@
 import { db, type Profile } from './db';
-import { classOf } from '../domain/profile/studentCode';
+import { codeFor, normalizeClass, normalizeName, sameStudent } from '../domain/profile/identity';
 
-export function findProfile(studentCode: string): Promise<Profile | undefined> {
-  return db.profiles.where('studentCode').equals(studentCode).first();
+/** Profil di HP ini dengan nama & kelas tersebut. */
+export async function findProfile(name: string, cls: string): Promise<Profile | undefined> {
+  return (await db.profiles.toArray()).find((p) => sameStudent(p, name, cls));
 }
 
-export async function createProfile(studentCode: string, nickname: string, opts: { selfCreated?: boolean } = {}): Promise<Profile> {
+export async function createProfile(name: string, cls: string): Promise<Profile> {
+  let salt = 0;
+  // Kode harus unik di HP ini (sangat jarang bertabrakan).
+  while (await db.profiles.where('studentCode').equals(codeFor(name, cls, salt)).count()) salt++;
   const id = await db.profiles.add({
-    studentCode,
-    nickname: nickname.trim(),
-    classCode: classOf(studentCode),
+    studentCode: codeFor(name, cls, salt),
+    nickname: normalizeName(name),
+    classCode: normalizeClass(cls),
     createdAt: Date.now(),
-    ...(opts.selfCreated ? { selfCreated: true } : {}),
   });
   return (await db.profiles.get(id))!;
 }

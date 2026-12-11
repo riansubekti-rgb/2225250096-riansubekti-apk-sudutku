@@ -10,7 +10,7 @@ async function numpad(page: Page, value: number) {
 const next = (page: Page) => page.getByRole('button', { name: /^(Lanjut ke langkah berikutnya →|Selesai →)$/ }).click();
 
 test('RMT di dalam menu: Pemanasan (Fase I) → Kenali → Lab → Contoh → Latihan (Fase III) → Progres (refleksi & evaluasi)', async ({ page }) => {
-  await loginNew(page, RAKA, 'Raka');
+  await loginNew(page, RAKA);
   await expect(page.getByText('🧠 Fase I · Langkah 1–2')).toBeVisible();
   await expect(page.getByText('🧠 Fase III · Langkah 6')).toBeVisible();
   await expect(page.getByRole('link', { name: /Belajar Berpikir Teliti/ })).toHaveCount(0);

@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import raw from '../../../content/mascot/tanya.json';
-import { TanyaSchema } from '../../data/schemas';
-import { answer, buildVocab, type Answer, type KbEntry } from '../../domain/assistant/assistant';
+import { TanyaSchema, TemplatesSchema } from '../../data/schemas';
+import templatesRaw from '../../../content/problems/templates.json';
+import { intentOf, matchKb, normalize, type Answer } from '../../domain/assistant/assistant';
+import { checkWork, makeProblem, problemText, type WorkResult } from '../../domain/assistant/workCheck';
+import { figureFor, labelOf, type PairProblem } from '../../domain/problems/pair';
+import { RELATION_LABEL } from '../../domain/geometry/relation';
+import { isTestItem } from '../../data/exclusions';
+import { useTanya } from './useTanya';
 import { Busu, type BusuMood } from '../../components/mascot/Busu';
 import { useSpeech } from '../../components/mascot/useSpeech';
 import { AngleFigure } from '../../figure2d/AngleFigure';
@@ -10,14 +17,13 @@ import { getResearch } from '../../data/research';
 import { askTutor, isOnline, type TutorTurn } from '../../platform/tutor';
 
 const data = TanyaSchema.parse(raw);
-const kb = data.entries as KbEntry[];
-// bangun kosakata sekali saja
-buildVocab(kb);
+const T = data.texts;
+const templates = TemplatesSchema.parse(templatesRaw).templates;
 
 type Msg = { from: 'user'; text: string } | { from: 'busu'; a: Answer };
 
 function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
-  const speakText = [a.text, ...(a.steps ?? []).map((s) => `${s.text}. ${s.note}.`)].join(' ');
+  const speakText = a.text;
   // Busu langsung membacakan jawabannya; ketuk Busu/🔊 untuk mengulang. Ekspresi mengikuti kalimat.
   const { speaking, toggle, available, mood } = useSpeech({ text: speakText, auto: true, baseMood: a.mood as BusuMood });
   return (
@@ -33,16 +39,6 @@ function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="rounded-card rounded-tl-sm border border-line bg-surface px-3 py-2 text-[15px] leading-snug shadow-sm">
           <p>{a.text}</p>
-          {a.steps && a.steps.length > 0 && (
-            <ol className="mt-2 flex flex-col gap-1 border-t border-line pt-2">
-              {a.steps.map((s, i) => (
-                <li key={i}>
-                  <p className="font-bold tabular-nums">{s.text}</p>
-                  <p className="text-sm text-ink-muted">↳ {s.note}</p>
-                </li>
-              ))}
-            </ol>
-          )}
           {a.figure && (
             <div className="mt-2 rounded-card border border-line p-1">
               <AngleFigure spec={a.figure} />
@@ -59,6 +55,11 @@ function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
             </button>
           )}
         </div>
+        {a.link && (
+          <Link to={a.link.to} onClick={() => useTanya.getState().setOpen(false)} className="btn-secondary text-sm">
+            {a.link.label}
+          </Link>
+        )}
         {a.followups && a.followups.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {a.followups.map((f) => (
@@ -81,9 +82,30 @@ function BusuMsg({ a, onAsk }: { a: Answer; onAsk: (q: string) => void }) {
 /** Setelah server menjawab "belum diatur", jangan coba lagi di sesi ini. */
 let aiUnavailable = false;
 
+function describeProblem(p: PairProblem): string {
+  return `Dua sudut ${RELATION_LABEL[p.relation].toLowerCase()} besarnya ${labelOf(p.e1)} dan ${labelOf(p.e2)}. Cari x.`;
+}
+
+function replyFor(w: Exclude<WorkResult, { kind: 'need-work' }>): Answer {
+  const base = { kind: 'check' as const, id: w.kind };
+  switch (w.kind) {
+    case 'correct':
+      return { ...base, ...T.correct };
+    case 'so-far-ok':
+      return { ...base, ...T.soFarOk };
+    case 'angle-not-x':
+      return { ...base, ...T.angleNotX };
+    case 'wrong-line':
+      return { ...base, ...T.wrongLine, text: T.wrongLine.text.replace('{n}', String(w.line)).replace('{line}', w.text) };
+    default:
+      return { ...base, ...(w.code === 'M_ARITH' || w.code === 'M_UNKNOWN' ? T.wrongCompute : T.wrongRule) };
+  }
+}
+
 /**
- * Tanya Busu. Bila peneliti mengizinkan & ada internet → Busu AI (OpenRouter, lewat /api/tutor) sebagai
- * MEDIATOR RMT (membimbing, tidak langsung memberi hasil akhir). Bila tidak → asisten offline.
+ * Tanya Busu (D25): TIDAK membahas materi. Busu hanya (1) mencari letak kesalahan siswa — dihitung di HP bila
+ * langkahnya terbaca, atau lewat Busu AI (/api/tutor) bila berupa kalimat — dan (2) membuatkan soal dari
+ * generator aplikasi (jawabannya pasti benar, bukan butir tes).
  * Teks pertanyaan tidak disimpan; yang dicatat hanya jenis jawaban (untuk penelitian).
  */
 export function TanyaBusu() {
@@ -96,6 +118,10 @@ export function TanyaBusu() {
   const [thinking, setThinking] = useState(false);
   const [aiAllowed, setAiAllowed] = useState(false);
   const [aiTurns, setAiTurns] = useState<TutorTurn[]>([]);
+  /** sedang berdiskusi dengan Busu AI tentang letak kesalahan */
+  const [aiTalking, setAiTalking] = useState(false);
+  /** soal buatan Busu yang sedang dikerjakan */
+  const [problem, setProblem] = useState<PairProblem | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -113,38 +139,65 @@ export function TanyaBusu() {
     setMsgs((m) => [...m, { from: 'user', text }]);
     setInput('');
     setThinking(true);
-    const offline = () => {
-      const a = answer(kb, data.fallback, text);
+    const reply = (a: Answer) => {
       setMsgs((m) => [...m, { from: 'busu', a }]);
       setThinking(false);
+      // Hasil pemeriksaan ikut jadi konteks agar Busu AI tahu apa yang sedang dibahas.
+      if (a.kind === 'check' || a.kind === 'ai' || a.kind === 'need-work')
+        setAiTurns((h) => [...h, { role: 'user' as const, content: text }, { role: 'assistant' as const, content: a.text }].slice(-8));
       void logEvent('ask_busu', { kind: a.kind, answerId: a.id, length: text.length });
     };
-    if (!aiOn) {
-      // jeda singkat agar terasa seperti Busu sedang berpikir
-      window.setTimeout(offline, 450);
-      return;
+    // jeda singkat agar terasa seperti Busu sedang berpikir
+    const local = (a: Answer) => void window.setTimeout(() => reply(a), 450);
+    const refuse: Answer = { kind: 'refuse', id: 'refuse', ...T.refuse, link: { to: '/video', label: '🎬 Tonton video pembelajaran' } };
+
+    const intent = intentOf(text);
+    if (intent === 'create') {
+      const p = makeProblem(normalize(text), templates, Date.now() >>> 0, isTestItem);
+      setProblem(p);
+      setAiTurns([]);
+      setAiTalking(false);
+      return local({ kind: 'problem', id: p.id, mood: T.problem.mood, text: `${T.problem.text} ${problemText(p)}`, figure: figureFor(p, false) });
     }
+    if (intent === 'material') return local(refuse);
+
+    // Angka saja dianggap jawaban untuk soal dari Busu.
+    if (intent === 'check' || (problem !== null && /\d/.test(text))) {
+      const w = checkWork(text, problem);
+      if (w.kind !== 'need-work') {
+        if (problem) void logEvent('busu_problem', { problemId: problem.id, result: w.kind });
+        if (w.kind === 'correct') setProblem(null);
+        return local(replyFor(w));
+      }
+    } else {
+      const small = matchKb(data.entries, text);
+      if (small) return local({ kind: 'kb', id: small.id, mood: small.mood, text: small.answer });
+      // Obrolan bebas hanya dilayani sebagai lanjutan pemeriksaan bersama Busu AI.
+      if (!aiTalking) return local(refuse);
+    }
+
+    const needWork: Answer = { kind: 'need-work', id: 'need-work', ...(problem ? T.needAnswer : T.needWork) };
+    const hasWork = /\d/.test(text) || aiTurns.some((h) => h.role === 'user' && /\d/.test(h.content));
+    if (!aiOn || !hasWork) return local(needWork);
+
     void askTutor({
-      relation: 'general',
+      relation: problem?.relation ?? 'general',
       step: 0,
       stepTitle: 'Tanya Busu',
-      task: '',
-      attempt: '',
-      // sudah pernah menjawab pertanyaan Busu sebelumnya = siswa sudah mencoba
-      attempted: aiTurns.some((t) => t.role === 'user'),
+      task: problem ? describeProblem(problem) : '',
+      attempt: text,
+      attempted: hasWork,
       question: text,
       history: aiTurns,
     }).then((res) => {
       if (!res.ok) {
         if (res.reason === 'not_configured') aiUnavailable = true;
         void logEvent('ask_busu_ai', { ok: false, reason: res.reason });
-        offline();
+        reply(needWork);
         return;
       }
-      setAiTurns((t) => [...t, { role: 'user' as const, content: text }, { role: 'assistant' as const, content: res.text }].slice(-8));
-      setMsgs((m) => [...m, { from: 'busu', a: { kind: 'ai', id: 'ai', mood: 'happy', text: res.text } }]);
-      setThinking(false);
-      void logEvent('ask_busu', { kind: 'ai', answerId: 'ai', length: text.length });
+      setAiTalking(true);
+      reply({ kind: 'ai', id: 'ai', mood: 'happy', text: res.text });
     });
   };
 
@@ -177,7 +230,7 @@ export function TanyaBusu() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={200}
-          placeholder="Tulis pertanyaan atau soalmu…"
+          placeholder="Tulis langkahmu, atau minta soal…"
           aria-label="Pertanyaan untuk Busu"
           className="min-h-touch min-w-0 flex-1 rounded-card border-2 border-line bg-surface px-3"
         />

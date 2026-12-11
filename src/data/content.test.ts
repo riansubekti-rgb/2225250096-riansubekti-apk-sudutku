@@ -2,6 +2,7 @@ import pre from '../../content/instruments/literacy-pretest.json';
 import post from '../../content/instruments/literacy-posttest.json';
 import concepts from '../../content/concepts/concepts.json';
 import worked from '../../content/worked-examples/worked.json';
+import lessonsRaw from '../../content/video/lessons.json';
 import templates from '../../content/problems/templates.json';
 import warmup from '../../content/warmup/warmup.json';
 import missions from '../../content/literacy/missions.json';
@@ -10,7 +11,7 @@ import access from '../../content/instruments/access-codes.json';
 import tanya from '../../content/mascot/tanya.json';
 import busu from '../../content/mascot/busu.json';
 import rmtRaw from '../../content/rmt/rmt.json';
-import { RmtContentSchema, AccessCodesSchema, BusuContentSchema, TanyaSchema, ConceptsSchema, LiteracyTestSchema, MissionsSchema, PaasSchema, TemplatesSchema, WarmupSchema, WorkedSchema } from './schemas';
+import { RmtContentSchema, AccessCodesSchema, BusuContentSchema, TanyaSchema, LessonsSchema, ConceptsSchema, LiteracyTestSchema, MissionsSchema, PaasSchema, TemplatesSchema, WarmupSchema, WorkedSchema } from './schemas';
 import { generateFromTemplate, pairKey } from '../domain/problems/generator';
 import { isTestItem, testKeyCount } from './exclusions';
 import { parseLinear, solveRelation } from '../domain/algebra/linear';
@@ -57,6 +58,15 @@ describe('template latihan', () => {
     const ids = t.entries.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(BusuContentSchema.parse(busu).intro.map((l) => l.text).join(' ')).toContain('Rian Subekti');
+  });
+  it('contoh di video benar (solveRelation) & bukan butir tes', () => {
+    for (const l of LessonsSchema.parse(lessonsRaw).lessons) {
+      const [e1, e2] = [parseLinear(l.example.e1), parseLinear(l.example.e2)];
+      expect(solveRelation(l.relation, e1, e2).x).toBe(l.example.x);
+      expect(isTestItem(pairKey(l.relation, e1, e2))).toBe(false);
+      const max = l.relation === 'complementary' ? 90 : 180;
+      for (const s of l.scenes) expect(Math.max(s.from, s.to)).toBeLessThan(max);
+    }
   });
   it('kode dari guru unik & lolos skema', () => {
     const c = AccessCodesSchema.parse(access).codes.map((x) => x.code);

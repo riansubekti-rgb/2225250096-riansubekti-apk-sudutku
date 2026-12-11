@@ -13,7 +13,7 @@ test('PWA tetap berjalan tanpa internet (mode pesawat), termasuk 3D', async ({ p
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
 
-  await loginNew(page, RAKA, 'Raka');
+  await loginNew(page, RAKA);
   await context.setOffline(true);
 
   await page.reload();

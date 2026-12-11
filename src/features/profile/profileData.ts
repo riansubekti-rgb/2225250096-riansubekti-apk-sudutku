@@ -9,7 +9,7 @@ export const AVATARS = ['🦊', '🐼', '🐯', '🐸', '🐙', '🦄', '🐧', 
 export async function updateMyProfile(patch: Partial<Pick<Profile, 'nickname' | 'avatar'>>): Promise<void> {
   const p = useSession.getState().profile;
   if (!p) return;
-  const clean = { ...patch, ...(patch.nickname !== undefined ? { nickname: patch.nickname.trim().slice(0, 12) } : {}) };
+  const clean = { ...patch, ...(patch.nickname !== undefined ? { nickname: patch.nickname.trim().slice(0, 20) } : {}) };
   await db.profiles.update(p.id, clean);
   const fresh = await db.profiles.get(p.id);
   if (fresh) useSession.setState({ profile: fresh });

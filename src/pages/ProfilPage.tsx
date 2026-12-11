@@ -61,7 +61,7 @@ export function ProfilPage() {
       </section>
 
       <MascotBubble mood="wink" size={48}>
-        Ini profilmu! Catat kode siswamu, ya. Kode itu kunci untuk melanjutkan belajar di HP mana pun.
+        Ini profilmu! Kalau mau lanjut lagi nanti, masuk dengan nama dan kelas yang sama, ya.
       </MascotBubble>
 
       <section className="card">
@@ -111,7 +111,7 @@ export function ProfilPage() {
           <input
             id="nama-profil"
             value={name}
-            maxLength={12}
+            maxLength={20}
             onChange={(e) => setName(e.target.value)}
             className="min-h-touch min-w-0 flex-1 rounded-card border-2 border-line bg-bg px-3"
           />

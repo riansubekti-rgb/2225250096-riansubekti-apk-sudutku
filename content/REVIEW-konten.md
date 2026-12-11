@@ -274,46 +274,35 @@ _Catatan validator:_ ______________________________________
 - (wink) Ingat ya! Pelurus itu lurus, 180 derajat. Penyiku itu siku, 90 derajat. Gampang banget!
 - (cheer) Sudut bertolak belakang itu kayak anak kembar! Besarnya selalu sama. Seru, kan?
 - (wow) Hihihi, geli! Ayo ayo, lanjut belajar!
-- (cheer) Ada yang bikin bingung? Tanya Busu aja! Aku siap banget bantuin kamu!
+- (cheer) Jawabanmu belum tepat? Tanya Busu aja! Kita cari bareng di mana salahnya!
 - (wow) Wah, coba lihat sekelilingmu! Pintu, jendela, meja, semuanya penuh sudut!
 - (wink) Kalau lihat kotak kecil di pojok sudut, itu tandanya siku-siku. Sembilan puluh derajat!
 - (proud) Salah itu nggak apa-apa! Setiap kali mencoba lagi, otakmu makin kuat. Semangat!
 
-**Tanya Busu (offline, bukan AI)** — sapaan: Haiii! Aku Busu! Tanya apa aja tentang garis dan sudut, ya! Kamu juga bisa ketik soal, misalnya “2x + 4x = 90” atau “penyiku dari 35”.
+**Tanya Busu (mencari kesalahan & membuat soal; tidak membahas materi)** — sapaan: Haiii! Aku Busu! Aku bisa bantu mencari di mana salahmu, atau membuatkan soal. Tulis langkahmu dipisah koma, misalnya: 2x + 4x = 90, 6x = 90, x = 12.
 
 | Topik | Contoh kata kunci | Jawaban Busu |
 |---|---|---|
-| salam | halo, hai, hi | Hai juga! Senang bertemu kamu. Mau tanya apa tentang sudut hari ini? |
+| salam | halo, hai, hi | Hai juga! Mau kuperiksa pekerjaanmu, atau mau kubuatkan soal? |
 | terima-kasih | terima kasih, oke paham, sudah paham | Sama-sama! Senang bisa membantu. Semangat terus belajarnya! |
-| siapa-busu | siapa kamu, kamu siapa, siapa busu | Aku Busu, si busur derajat yang suka sudut! Badanku setengah lingkaran, jadi aku bisa mengukur sudut sampai 180°. |
+| siapa-busu | siapa kamu, kamu siapa, siapa busu | Aku Busu, si busur derajat! Aku bisa mencari di mana letak salahmu dan membuatkan soal. |
 | pembuat | siapa pembuat, yang membuat, siapa yang buat | SudutKu dan aku dibuat oleh Kak Rian Subekti, mahasiswa S1 Pendidikan Matematika. Tujuannya supaya kamu mudah memahami materi garis dan sudut. |
-| sudut | apa itu sudut, pengertian sudut, sudut adalah | Sudut terbentuk dari dua sinar yang berawal di satu titik. Titik itu disebut titik sudut, dan besar sudut diukur dalam derajat (°). |
-| derajat | derajat, satuan sudut, busur derajat | Besar sudut diukur dalam derajat (°) memakai busur derajat, seperti aku! Garis lurus besarnya 180°, sudut siku-siku 90°, dan satu putaran penuh 360°. |
-| jenis-sudut | lancip, tumpul, refleks | Sudut lancip kurang dari 90°. Sudut siku-siku tepat 90°, sudut tumpul antara 90° dan 180°, dan sudut lurus tepat 180°. |
-| siku | siku, sudut siku, tanda kotak | Sudut siku-siku besarnya 90°. Tandanya kotak kecil ∟ di titik sudut. Kalau kamu melihat tanda ini, ingat: jumlahnya 90°! |
-| lurus | sudut lurus, garis lurus, apa itu sudut lurus | Garis lurus membentuk sudut 180°. Kalau sebuah sinar membagi garis lurus menjadi dua sudut, jumlah kedua sudut itu tetap 180°. |
-| pelurus | pelurus, sudut pelurus, apa itu pelurus | Dua sudut berpelurus jika keduanya membentuk garis lurus. Jumlahnya selalu 180°. Contoh: 65° dan 115°. |
-| penyiku | penyiku, sudut penyiku, apa itu penyiku | Dua sudut berpenyiku jika keduanya membentuk sudut siku-siku. Jumlahnya selalu 90°. Contoh: 35° dan 55°. |
-| tolak-belakang | tolak belakang, tolak, berhadapan | Saat dua garis berpotongan, sudut-sudut yang saling berhadapan disebut sudut bertolak belakang. Besarnya selalu sama! |
-| beda-pelurus-penyiku | beda&pelurus&penyiku, tertukar&pelurus&penyiku, bedakan&pelurus&penyiku | Lihat gambarnya dulu! Kalau kedua sudut membentuk garis lurus, itu berpelurus (180°). Kalau ada tanda ∟, itu berpenyiku (90°). Ingat: peLURUS = lurus, penySIKU = siku. |
-| kenapa-tolak | kenapa&tolak, kenapa&sama besar, bukti&tolak | Misalkan sudut a dan b bertolak belakang, dan sudut c ada di antaranya. a + c = 180° dan b + c = 180°, jadi a = 180° − c = b. Karena itu besarnya pasti sama! |
-| cari-x | cari x, mencari x, nilai x | Pakai 4 langkah: Kenali hubungannya, tulis Aturannya (= 180, = 90, atau sama dengan), Hitung x, lalu Periksa. Coba ketik soalnya, misalnya “2x + 4x = 90”, nanti aku tunjukkan langkahnya! |
-| kahp | langkah, cara mengerjakan, cara menjawab | Ingat K-A-H-P! Kenali jenis hubungannya, tulis Aturannya, Hitung, lalu Periksa apakah jawabannya cocok dengan sifat sudutnya. |
-| periksa | periksa, cek jawaban, masuk akal | Masukkan jawabanmu ke sifat sudutnya. Berpelurus: jumlahnya harus 180°. Berpenyiku: jumlahnya 90°. Bertolak belakang: keduanya harus sama besar. |
-| x-atau-sudut | x atau sudut, yang ditanya, besar sudutnya | Jangan berhenti di nilai x! Kalau yang ditanya besar sudut, ganti x ke ekspresinya. Contoh: x = 15 dan sudutnya 2x, jadi besar sudutnya 2 × 15 = 30°. |
-| pindah-ruas | pindah ruas, ruas, tanda berubah | Yang kita lakukan pada satu ruas harus dilakukan juga pada ruas lain. Kalau +10 dipindah ke kanan, kurangi kedua ruas dengan 10, sehingga tandanya seperti berubah menjadi −10. |
-| empat-sudut | empat sudut, 4 sudut, sekitar titik | Empat sudut di sekitar titik potong dua garis jumlahnya 360°, satu putaran penuh. Sudut yang bersebelahan berpelurus (180°), dan yang berhadapan sama besar. |
-| contoh-nyata | kehidupan sehari, contoh nyata, dunia nyata | Banyak sekali! Pintu yang dibuka terhadap dinding (berpelurus), pojok taman atau meja (siku-siku), dan rambu silang perlintasan (bertolak belakang). Coba Misi Dunia Nyata untuk melihatnya dalam 3D! |
 | tiga-d | 3d, putar gambar, lihat sebagai 2d | Di Misi Dunia Nyata, geser gambar dengan satu jari untuk memutarnya, dan cubit untuk memperbesar. Ketuk “Lihat sebagai 2D” untuk melihat model matematikanya. |
 | tes | pretest, posttest, tes awal | Tes Awal dan Tes Akhir dikerjakan sendiri tanpa bantuanku, ya. Dari situ gurumu bisa tahu seberapa besar kemajuanmu. Kamu pasti bisa! |
-| lupa-kode | lupa kode, kode siswa, kode hilang | Kode siswamu ada di kartu dari guru. Kalau kartunya hilang, tanyakan ke gurumu, ya. Jangan memakai kode teman supaya progresmu tidak tercampur. |
-| bingung | susah, sulit, pusing | Tidak apa-apa, semua orang pernah bingung. Coba buka Contoh Bertahap, langkahnya dibuka pelan-pelan. Atau tanyakan bagian yang membingungkan, aku bantu! |
 | bosan | bosan, malas, ngantuk | Wah, ayo semangat! Coba Lab Sudut: geser garisnya dan lihat angkanya berubah. Atau kumpulkan lencana di Misi Dunia Nyata! |
-| garis-sejajar | sehadap, berseberangan, sejajar | Sudut pada garis sejajar (sehadap, berseberangan) akan kamu pelajari nanti. Di SudutKu kita fokus pada sudut berpelurus, berpenyiku, dan bertolak belakang dulu, ya. |
 
-Jawaban bila tidak paham: Hmm, aku belum paham pertanyaanmu. Aku hanya tahu tentang garis dan sudut. Coba pakai kata lain, atau pilih salah satu pertanyaan di bawah ini.
+- refuse: Maaf, aku tidak bisa membahas materi. Aku bisa mencari di mana salahmu atau membuatkan soal. Kalau mau belajar materinya, tonton videonya, ya!
+- needWork: Tulis dulu soal dan langkahmu dipisah koma, ya. Misalnya: 2x + 4x = 90, 6x = 90, x = 12. Nanti kucari di mana salahnya.
+- needAnswer: Tulis dulu jawaban atau langkahmu untuk soal tadi, ya. Nanti kucari di mana salahnya.
+- problem: Ini soal untukmu!
+- correct: Semua langkahmu cocok. Benar! Coba sebutkan alasanmu: kenapa memakai aturan itu?
+- soFarOk: Sejauh ini belum ada yang salah. Lanjutkan sampai ketemu x, ya!
+- angleNotX: Hampir! Itu besar sudutnya, bukan x. Coba baca lagi: apa yang ditanya?
+- wrongLine: Aku menemukan letak salahnya: langkah ke-{n}, yaitu {line}. Apa yang kamu lakukan sampai menjadi begitu?
+- wrongRule: Sepertinya salahnya di langkah Aturan. Lihat lagi gambarnya: apakah aturan yang kamu pakai sudah cocok dengan hubungan sudutnya?
+- wrongCompute: Belum tepat. Sepertinya salahnya di langkah Hitung. Coba tulis langkahmu satu per satu dipisah koma, nanti kutunjukkan letaknya.
 
-Selain bank di atas, Busu menghitung otomatis persamaan x (mis. 2x + 4x = 90) dan pasangan sudut (mis. penyiku dari 35) dengan langkah-langkah.
+Busu tidak membahas materi. Ia memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.
 
 _Catatan validator:_ ______________________________________
 

@@ -12,11 +12,8 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 - [ ] Aplikasi sudah online, mis. `https://sudutku.vercel.app` (lihat readme.md › *Memasang aplikasi online*).
 - [ ] Coba sendiri dari HP Android: buka link di **Chrome**, pasang ke layar utama, lalu nyalakan mode pesawat dan pastikan aplikasi tetap terbuka.
 - [ ] Instrumen (soal tes, angket) sudah divalidasi dan file DRAF sudah diganti. Selama masih draf, Mode Peneliti menampilkan peringatan ⚠️.
-- [ ] **Buat & cetak kartu kode siswa (acak):** Halaman Masuk › *Mode Peneliti* › buat PIN › *Kartu kode siswa (acak)* › isi huruf kelas (mis. `A`) dan jumlah siswa › **🎲 Buat kode acak** › *Cetak kartu*. Gunting kartunya, satu kartu per siswa. Kode berbentuk 6 karakter acak, mis. `A7C-WAQ`.
-  - ⚠️ **Buat kode di SATU perangkat saja** (HP/laptop peneliti) dan simpan. Daftar kode tersimpan di perangkat itu; membuat ulang di perangkat lain menghasilkan kode berbeda.
-  - Unduh **daftar kode (CSV)** lalu isi kolom nama siswa di Excel milik peneliti — pasangan kode ↔ nama **tidak** dimasukkan ke aplikasi.
-  - **Alternatif:** siswa membuat kode sendiri (halaman Masuk › *✨ Buat kode sendiri*). Minta siswa **menulis kodenya di buku** dan catat pasangannya di daftar Anda. Untuk penelitian resmi, sebaiknya **matikan** pilihan ini di Mode Peneliti (*Izinkan siswa membuat kode sendiri*) dan pakai kartu dari Anda, agar satu siswa = satu kode.
-- [ ] Buat **daftar pasangan nama siswa ↔ kode** di kertas atau Excel milik peneliti. Daftar ini **tidak** dimasukkan ke aplikasi dan disimpan terpisah dari data penelitian.
+- [ ] **Masuk dengan nama & kelas** (v0.8): siswa mengetik nama panggilan dan kelas (mis. `7A`). Tidak perlu kartu kode. Siswa harus menulis **nama dan kelas yang sama** di setiap pertemuan; bila ada nama kembar dalam satu kelas, bedakan (mis. "Rani P").
+- [ ] Siapkan **daftar nama panggilan per kelas** yang akan dipakai siswa. Kode data tiap siswa bisa dilihat di Mode Peneliti › *Daftar siswa di HP ini*.
 - [ ] Siapkan surat izin sekolah dan persetujuan orang tua (lihat privasi-dan-persetujuan.md).
 - [ ] Kirim link ke grup kelas sehari sebelumnya, dengan pesan: *"Buka link ini di Chrome, ketuk ⋮ › Tambahkan ke layar utama."* Pemasangan sebelum hari H menghemat kuota dan waktu.
 - [ ] Siapkan 2–3 HP cadangan yang aplikasinya sudah terpasang.
@@ -45,7 +42,7 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–10 | Pembukaan | Bagikan kartu kode. Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu **mengetik kode siswanya** dan nama panggilan. Siswa bisa melihat kodenya lagi di **Profil** (ketuk nama di kanan atas). |
+| 0–10 | Pembukaan | Siswa membuka SudutKu di Chrome atau dari ikon di layar utama, lalu mengetik **nama panggilan dan kelas**. |
 | 10–25 | **Tes Awal** | Tulis `TESAWAL` di papan. Siswa: 🔑 › ketik kode › kerjakan 10 soal › *Kirim*. Selama tes, materi terkunci. |
 | 25–35 | Pemanasan | Bagian 1 |
 | 35–50 | Kenali Hubungan + Lab Sudut | Bagian 2–3 |
@@ -57,7 +54,7 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 
 | Menit | Kegiatan | Yang dilakukan |
 |---|---|---|
-| 0–5 | Masuk | Siswa mengetik **kode yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
+| 0–5 | Masuk | Siswa mengetik **nama dan kelas yang sama** dengan pertemuan 1. Boleh di HP yang berbeda; data digabung saat analisis. |
 | 5–35 | Latihan lanjutan | Bagian 5 (soal ber-x akan muncul jika siswa sudah siap) |
 | 35–55 | Misi Dunia Nyata (3D) | Bagian 6 |
 | 55–60 | **Angket beban belajar** | `ANGKET2` |
@@ -84,9 +81,9 @@ Hal terpenting: **data siswa hanya tersimpan di HP masing-masing.** Tidak ada se
 | Masalah | Penyelesaian |
 |---|---|
 | Link dibuka dari WhatsApp dan muncul peringatan "Buka di Chrome" | Ketuk ⋮ › *Buka di Chrome* (atau *Buka di browser*). |
-| "Kode belum tepat" | Cek huruf terakhir kode. Kode punya huruf cek, jadi salah ketik satu angka pasti ditolak. Ini sengaja, agar data tidak tercampur. |
-| Siswa masuk dengan kode teman | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan kode yang benar. Catat kejadiannya untuk pembersihan data. |
-| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan kode yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
+| "Kelasnya belum tepat" | Tulis kelas seperti `7A` (angka lalu huruf). |
+| Siswa masuk sebagai temannya | Ketuk nama di kanan atas › *Keluar & ganti siswa* › masuk lagi dengan nama yang benar. Catat kejadiannya untuk pembersihan data. |
+| HP mati di tengah tes | Nyalakan lagi, buka SudutKu, masuk dengan nama dan kelas yang sama, lalu buka Tes Awal/Akhir. **Jawaban yang sudah dipilih tetap ada.** |
 | HP dibiarkan 20 menit | Sesi tertutup otomatis. Progres tetap tersimpan, siswa cukup masuk lagi. |
 | Gambar 3D tidak muncul / HP lambat | Aplikasi otomatis memakai gambar 2D. Kegiatan tetap bisa dilanjutkan. |
 | Siswa menghapus data Chrome | Data di HP itu hilang. Karena itu ekspor dilakukan di akhir **setiap** pertemuan. Ingatkan siswa untuk tidak membersihkan Chrome selama penelitian. |

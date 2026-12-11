@@ -1,6 +1,7 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { expect, test } from '@playwright/test';
 import { DIMAS } from './codes';
+import { codeFor } from '../../src/domain/profile/identity';
 import { loginNew, researcherOpen } from './helpers';
 
 test('penelitian: buka pretest → siswa mengerjakan → materi terbuka → ekspor ZIP', async ({ page }) => {
@@ -18,7 +19,7 @@ test('penelitian: buka pretest → siswa mengerjakan → materi terbuka → eksp
     };
   });
 
-  await loginNew(page, DIMAS, 'Dimas');
+  await loginNew(page, DIMAS);
   // Siswa membuka Tes Awal sendiri dengan kode dari papan tulis
   await page.getByRole('link', { name: /Punya kode dari guru/ }).click();
   await page.getByLabel('Ketik kode dari gurumu').fill('tesawal');
@@ -47,7 +48,7 @@ test('penelitian: buka pretest → siswa mengerjakan → materi terbuka → eksp
   const files = unzipSync(new Uint8Array(bytes));
   expect(Object.keys(files)).toContain('assessment_summary.csv');
   const summary = strFromU8(files['assessment_summary.csv']!);
-  expect(summary).toContain(DIMAS);
-  expect(summary).not.toContain('Dimas');
+  expect(summary).toContain(codeFor(DIMAS, '7A'));
+  expect(summary).not.toContain(DIMAS);
   expect(strFromU8(files['assessments.csv']!).trim().split('\r\n')).toHaveLength(11);
 });

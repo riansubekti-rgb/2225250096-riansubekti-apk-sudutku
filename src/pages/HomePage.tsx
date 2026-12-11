@@ -140,13 +140,29 @@ export function HomePage() {
 
       {!pretestPending && (
         <Link
+          to="/video"
+          className="flex min-h-touch items-center gap-3 rounded-card border-2 border-accent bg-surface px-4 py-3 shadow-sm"
+        >
+          <span aria-hidden className="flex h-12 w-12 items-center justify-center text-3xl">
+            🎬
+          </span>
+          <span className="flex-1">
+            <span className="block font-bold">Video Pembelajaran</span>
+            <span className="block text-sm text-ink-muted">Pahami tiap hubungan sudut dalam 1 menit!</span>
+          </span>
+          <span aria-hidden className="text-xl text-accent">›</span>
+        </Link>
+      )}
+
+      {!pretestPending && (
+        <Link
           to="/tanya"
           className="flex min-h-touch items-center gap-3 rounded-card border-2 border-accent bg-surface px-4 py-3 shadow-sm"
         >
           <Busu mood="wink" size={48} />
           <span className="flex-1">
             <span className="block font-bold">💬 Tanya Busu</span>
-            <span className="block text-sm text-ink-muted">Ada yang belum paham? Tanya aku!</span>
+            <span className="block text-sm text-ink-muted">Cari letak salahmu, atau minta soal!</span>
           </span>
           <span aria-hidden className="text-xl text-accent">›</span>
         </Link>

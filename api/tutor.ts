@@ -42,37 +42,44 @@ export default async function handler(request: Request): Promise<Response> {
   const req = parseRequest(body);
   if (!req) return json(400, { error: 'invalid' });
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 25_000);
-  try {
-    const res = await fetch(OPENROUTER_URL, {
-      method: 'POST',
-      signal: ctrl.signal,
-      headers: {
-        authorization: `Bearer ${key}`,
-        'content-type': 'application/json',
-        'X-Title': 'SudutKu',
-        ...(origin ? { 'HTTP-Referer': origin } : {}),
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: buildMessages(req),
-        temperature: 0.4,
-        // Model gratis bisa berupa model "berpikir"; sediakan ruang token & sembunyikan proses berpikirnya.
-        max_tokens: 900,
-        reasoning: { effort: 'low', exclude: true },
-        provider: { data_collection: DATA_COLLECTION },
-      }),
-    });
-    // 429 = batas gratis tercapai → aplikasi kembali ke jawaban offline.
-    if (res.status === 429) return json(429, { error: 'rate_limited' });
-    if (!res.ok) return json(502, { error: 'upstream', status: res.status });
-    const text = extractText(await res.json());
-    if (!text) return json(502, { error: 'empty' });
-    return json(200, { text });
-  } catch {
-    return json(504, { error: 'timeout' });
-  } finally {
-    clearTimeout(timer);
+  const payload = JSON.stringify({
+    model: MODEL,
+    messages: buildMessages(req),
+    temperature: 0.4,
+    // Model gratis bisa berupa model "berpikir"; sediakan ruang token & sembunyikan proses berpikirnya.
+    max_tokens: 900,
+    reasoning: { effort: 'low', exclude: true },
+    provider: { data_collection: DATA_COLLECTION },
+  });
+
+  // Router gratis memilih model acak; bila yang terpilih lambat/kosong, coba sekali lagi (total < 25 detik).
+  let failure = json(504, { error: 'timeout' });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 11_500);
+    try {
+      const res = await fetch(OPENROUTER_URL, {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: {
+          authorization: `Bearer ${key}`,
+          'content-type': 'application/json',
+          'X-Title': 'SudutKu',
+          ...(origin ? { 'HTTP-Referer': origin } : {}),
+        },
+        body: payload,
+      });
+      // 429 = batas gratis tercapai → aplikasi kembali ke jawaban offline.
+      if (res.status === 429) return json(429, { error: 'rate_limited' });
+      if (!res.ok) return json(502, { error: 'upstream', status: res.status });
+      const text = extractText(await res.json());
+      if (text) return json(200, { text });
+      failure = json(502, { error: 'empty' });
+    } catch {
+      failure = json(504, { error: 'timeout' });
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return failure;
 }

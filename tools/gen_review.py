@@ -127,11 +127,11 @@ bu = load('mascot/busu.json')
 tq = load('mascot/tanya.json')
 out += ['## 5b. Maskot Busu & Tanya Busu', '', '**Perkenalan di halaman Masuk:**'] + [f"- ({l['mood']}) {l['text']}" for l in bu['intro']]
 out += ['', '**Kalimat saat Busu diketuk di Beranda:**'] + [f"- ({l['mood']}) {l['text']}" for l in bu['tapLines']]
-out += ['', '**Tanya Busu (offline, bukan AI)** — sapaan: ' + tq['greeting'], '', '| Topik | Contoh kata kunci | Jawaban Busu |', '|---|---|---|']
+out += ['', '**Tanya Busu (mencari kesalahan & membuat soal; tidak membahas materi)** — sapaan: ' + tq['greeting'], '', '| Topik | Contoh kata kunci | Jawaban Busu |', '|---|---|---|']
 for e in tq['entries']:
     out.append(f"| {e['id']} | {', '.join(e['keywords'][:3])} | {e['answer']} |")
-out += ['', f"Jawaban bila tidak paham: {tq['fallback']['text']}", '',
-        'Selain bank di atas, Busu menghitung otomatis persamaan x (mis. 2x + 4x = 90) dan pasangan sudut (mis. penyiku dari 35) dengan langkah-langkah.']
+out += ['', *[f"- {k}: {v['text']}" for k, v in tq['texts'].items()], '',
+        'Busu tidak membahas materi. Ia memeriksa langkah siswa dan membuat soal dari content/problems/templates.json.']
 out.append(NOTE)
 
 # 6. Instrumen kuesioner (draf)

@@ -1,164 +1,113 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { BusuIntro } from '../components/mascot/BusuIntro';
 import { MascotBubble } from '../components/mascot/MascotBubble';
-import { CODE_SHAPE, formatCode, isExampleCode, isValidStudentCode, normalizeCode } from '../domain/profile/studentCode';
+import { isValidClass, normalizeClass, normalizeName } from '../domain/profile/identity';
 import { createProfile, findProfile } from '../data/profiles';
 import { useSession } from '../data/session';
 import type { Profile } from '../data/db';
-import { SelfCode } from '../features/profile/SelfCode';
-import { getResearch } from '../data/research';
-
-type Step = { kind: 'code' } | { kind: 'self' } | { kind: 'nickname'; code: string } | { kind: 'confirm'; profile: Profile };
 
 /**
- * Masuk dengan MENGETIK kode siswa (bukan memilih dari daftar) agar tidak salah masuk ke profil teman
- * di ponsel yang dipakai bergantian (D12).
+ * Masuk cukup dengan nama dan kelas (D26). Kode siswa tetap ada di balik layar untuk data penelitian.
+ * Bila nama & kelas sudah ada di HP ini, siswa diminta memastikan agar tidak masuk ke profil teman.
  */
 export function LoginPage() {
   const navigate = useNavigate();
   const { profile, login } = useSession();
-  const [step, setStep] = useState<Step>({ kind: 'code' });
-  const [code, setCode] = useState('');
-  const [nickname, setNickname] = useState('');
+  const [name, setName] = useState('');
+  const [cls, setCls] = useState('');
   const [error, setError] = useState('');
-  const [allowSelf, setAllowSelf] = useState(false);
-
-  useEffect(() => {
-    void getResearch().then((r) => setAllowSelf(r.allowSelfCode));
-  }, []);
+  const [found, setFound] = useState<Profile | null>(null);
+  const [busy, setBusy] = useState(false);
 
   if (profile) return <Navigate to="/" replace />;
 
-  const submitCode = async (e: FormEvent) => {
-    e.preventDefault();
-    const c = normalizeCode(code);
-    if (isExampleCode(c)) {
-      setError('Itu hanya contoh bentuk kode. Ketik kode yang tertulis di kartu dari gurumu, ya.');
-      return;
-    }
-    if (!isValidStudentCode(c)) {
-      setError(`Kode "${c ? formatCode(c) : '…'}" belum tepat. Cek lagi kartumu, ya.`);
-      return;
-    }
-    setError('');
-    const existing = await findProfile(c);
-    setStep(existing ? { kind: 'confirm', profile: existing } : { kind: 'nickname', code: c });
-  };
-
-  const submitNickname = async (e: FormEvent) => {
-    e.preventDefault();
-    if (step.kind !== 'nickname' || !nickname.trim()) return;
-    const p = await createProfile(step.code, nickname);
+  const enter = async (p: Profile) => {
     await login(p);
     navigate('/', { replace: true });
   };
 
-  const confirm = async () => {
-    if (step.kind !== 'confirm') return;
-    await login(step.profile);
-    navigate('/', { replace: true });
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!isValidClass(normalizeClass(cls))) {
+      setError('Kelasnya belum tepat. Tulis seperti ini: 7A');
+      return;
+    }
+    setError('');
+    setBusy(true);
+    const existing = await findProfile(name, cls);
+    if (existing) setFound(existing);
+    else await enter(await createProfile(name, cls));
+    setBusy(false);
   };
+
+  if (found) {
+    return (
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 pt-2">
+        <MascotBubble mood="think" size={72}>
+          Apakah kamu <b>{found.nickname}</b> kelas <b>{found.classCode}</b> yang pernah belajar di HP ini?
+        </MascotBubble>
+        <button type="button" className="btn-primary" onClick={() => void enter(found)}>
+          Ya, itu aku
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => {
+            setFound(null);
+            setError('Namamu sama dengan temanmu. Tambahkan satu huruf di belakang namamu, misalnya "Rani P".');
+          }}
+        >
+          Bukan, itu temanku
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 pt-2">
-      {step.kind === 'code' && (
-        <>
-          <BusuIntro />
-          <form onSubmit={submitCode} className="card flex flex-col gap-3">
-            <label htmlFor="kode" className="font-bold">
-              Ketik kode siswamu
-            </label>
-            <input
-              id="kode"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              maxLength={8}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              placeholder={CODE_SHAPE}
-              className="min-h-touch rounded-card border-2 border-line bg-bg px-4 text-center text-2xl font-bold tracking-[0.3em] uppercase"
-              aria-describedby="kode-help"
-            />
-            <p id="kode-help" className="text-sm text-ink-muted">
-              Ketik 6 huruf/angka dari <b>kartu kode</b> atau kode yang pernah kamu buat.
-            </p>
-            {error && (
-              <p role="alert" className="text-sm font-bold" style={{ color: 'var(--ask)' }}>
-                {error}
-              </p>
-            )}
-            <button type="submit" className="btn-primary" disabled={!code}>
-              Masuk
-            </button>
-            {allowSelf && (
-              <button type="button" className="btn-secondary" onClick={() => setStep({ kind: 'self' })}>
-                ✨ Belum punya kode? Buat kode sendiri
-              </button>
-            )}
-          </form>
-          <Link to="/peneliti" className="mx-auto py-3 text-sm text-ink-muted underline">
-            Mode Peneliti
-          </Link>
-        </>
-      )}
-
-      {step.kind === 'self' && (
-        <SelfCode
-          onCancel={() => setStep({ kind: 'code' })}
-          onDone={(p) => void login(p).then(() => navigate('/', { replace: true }))}
+      <BusuIntro />
+      <form onSubmit={(e) => void submit(e)} className="card flex flex-col gap-3">
+        <label htmlFor="nama" className="font-bold">
+          Nama siswa
+        </label>
+        <input
+          id="nama"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={20}
+          autoComplete="off"
+          aria-describedby="nama-help"
+          className="min-h-touch rounded-card border-2 border-line bg-bg px-4 text-xl"
         />
-      )}
-
-      {step.kind === 'nickname' && (
-        <form onSubmit={submitNickname} className="flex flex-col gap-4">
-          <MascotBubble mood="cheer" size={72}>
-            Senang bertemu kamu! Siapa nama panggilanmu?
-          </MascotBubble>
-          <div className="card flex flex-col gap-3">
-            <label htmlFor="nama" className="font-bold">
-              Nama panggilan
-            </label>
-            <input
-              id="nama"
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              maxLength={12}
-              autoComplete="off"
-              className="min-h-touch rounded-card border-2 border-line bg-bg px-4 text-xl"
-            />
-            <p className="text-sm text-ink-muted">Cukup nama panggilan saja, bukan nama lengkap.</p>
-            <button type="submit" className="btn-primary" disabled={!nickname.trim()}>
-              Mulai belajar
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => setStep({ kind: 'code' })}>
-              Ganti kode
-            </button>
-          </div>
-        </form>
-      )}
-
-      {step.kind === 'confirm' && (
-        <div className="flex flex-col gap-4">
-          <MascotBubble mood="think" size={72}>
-            Apakah kamu <b>{step.profile.nickname}</b> ({formatCode(step.profile.studentCode)})?
-          </MascotBubble>
-          <button type="button" className="btn-primary" onClick={() => void confirm()}>
-            Ya, itu aku
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              setCode('');
-              setStep({ kind: 'code' });
-            }}
-          >
-            Bukan, ganti kode
-          </button>
-        </div>
-      )}
+        <p id="nama-help" className="-mt-2 text-sm text-ink-muted">
+          Cukup nama panggilan. Tulis sama setiap kali masuk, ya.
+        </p>
+        <label htmlFor="kelas" className="font-bold">
+          Kelas
+        </label>
+        <input
+          id="kelas"
+          value={cls}
+          onChange={(e) => setCls(e.target.value.toUpperCase())}
+          maxLength={8}
+          autoComplete="off"
+          placeholder="7A"
+          className="min-h-touch rounded-card border-2 border-line bg-bg px-4 text-xl"
+        />
+        {error && (
+          <p role="alert" className="text-sm font-bold" style={{ color: 'var(--ask)' }}>
+            {error}
+          </p>
+        )}
+        <button type="submit" className="btn-primary" disabled={!normalizeName(name) || !cls.trim() || busy}>
+          Masuk
+        </button>
+      </form>
+      <Link to="/peneliti" className="mx-auto py-3 text-sm text-ink-muted underline">
+        Mode Peneliti
+      </Link>
     </div>
   );
 }

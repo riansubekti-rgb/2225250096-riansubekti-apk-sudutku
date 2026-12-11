@@ -1,61 +1,81 @@
-import kbRaw from '../../../content/mascot/tanya.json';
-import { answer, matchKb, normalize, partnerFromText, solveEquationText, type KbEntry } from './assistant';
+import tanyaRaw from '../../../content/mascot/tanya.json';
+import templatesRaw from '../../../content/problems/templates.json';
+import { intentOf, matchKb, normalize, type KbEntry } from './assistant';
+import { checkWork, makeProblem } from './workCheck';
+import { makePair, solvePair } from '../problems/pair';
+import type { ProblemTemplate } from '../problems/generator';
 
-const kb = kbRaw.entries as unknown as KbEntry[];
-const fb = { mood: 'think', text: 'belum paham' };
-const ask = (q: string) => answer(kb, fb, q);
+const kb = tanyaRaw.entries as KbEntry[];
+const templates = templatesRaw.templates as unknown as ProblemTemplate[];
 
-describe('normalisasi bahasa siswa', () => {
-  it('menyamakan imbuhan & singkatan', () => {
-    expect(normalize('Brp sudut BERPELURUS-nya??')).toBe('berapa sudut pelurus-nya');
-    expect(normalize('gmn cara cari x, gak ngerti')).toBe('bagaimana cara cari x tidak paham');
-  });
-});
-
-describe('bank tanya-jawab', () => {
+describe('maksud siswa', () => {
   it.each([
-    ['Apa itu sudut berpelurus?', 'pelurus'],
-    ['apa itu sudut berpenyiku', 'penyiku'],
-    ['Apa itu sudut bertolak belakang?', 'tolak-belakang'],
-    ['apa itu sudut siku-siku', 'siku'],
-    ['Apa itu sudut?', 'sudut'],
-    ['Apa bedanya pelurus dan penyiku?', 'beda-pelurus-penyiku'],
-    ['aku sering ketuker pelurus sama penyiku', 'beda-pelurus-penyiku'],
-    ['Kenapa sudut bertolak belakang sama besar?', 'kenapa-tolak'],
-    ['Bagaimana cara mencari x?', 'cari-x'],
-    ['siapa yang membuat aplikasi ini', 'pembuat'],
-    ['makasih busu', 'terima-kasih'],
-    ['aku bingung banget', 'bingung'],
-    ['apa itu sudut pelurs', 'pelurus'], // salah ketik
-  ])('%s → %s', (q, id) => expect(ask(q).id).toBe(id));
+    ['Apa itu sudut berpelurus?', 'material'],
+    ['jelaskan materi sudut dong', 'material'],
+    ['rumus penyiku', 'material'],
+    ['berapa pelurus 40', 'material'],
+    ['Penyiku dari 35 berapa?', 'chat'],
+    ['Buatkan soal berpelurus', 'create'],
+    ['mau latihan soal yang susah', 'create'],
+    ['soal lagi dong', 'create'],
+    ['Di mana salahku?', 'check'],
+    ['soal ini salahku di mana', 'check'],
+    ['cek jawabanku dong', 'check'],
+    ['2x + 4x = 90, x = 12', 'check'],
+    ['apakah x = 12 benar?', 'check'],
+  ])('%s → %s', (t, i) => expect(intentOf(t)).toBe(i));
+});
 
-  it('pertanyaan di luar topik → jawaban jujur "belum paham"', () => {
-    expect(ask('siapa presiden pertama indonesia').kind).toBe('fallback');
-    expect(matchKb(kb, 'resep nasi goreng')).toBeNull();
+describe('obrolan ringan', () => {
+  it('normalisasi singkatan', () => expect(normalize('gmn caranya, gak ngerti')).toBe('bagaimana caranya tidak paham'));
+  it('mengenali terima kasih & pembuat', () => {
+    expect(matchKb(kb, 'makasih busu')?.id).toBe('terima-kasih');
+    expect(matchKb(kb, 'siapa yang membuat aplikasi ini')?.id).toBe('pembuat');
+  });
+  it('tidak punya jawaban materi', () => {
+    for (const q of ['apa itu sudut berpelurus', 'bagaimana cara mencari x', 'penyiku dari 35 berapa']) expect(matchKb(kb, q)).toBeNull();
   });
 });
 
-describe('kalkulator Busu', () => {
-  it('menyelesaikan persamaan dengan langkah', () => {
-    const a = solveEquationText('2x + 4x = 90')!;
-    expect(a.text).toContain('x = 15');
-    expect(a.steps!.map((s) => s.text)).toEqual(['6x = 90', 'x = 15']);
+describe('memeriksa pekerjaan siswa', () => {
+  it('menemukan baris pertama yang salah tanpa soal dari Busu', () => {
+    expect(checkWork('2x + 4x = 90, 6x = 90, x = 12', null)).toEqual({ kind: 'wrong-line', line: 3, text: 'x = 12' });
+    expect(checkWork('(2x+10)+(3x+20)=180, 5x + 30 = 180, 5x = 210 x = 42', null)).toMatchObject({ kind: 'wrong-line', line: 3 });
+    expect(checkWork('2x + 4x = 90, 6x = 90, x = 15', null)).toEqual({ kind: 'correct' });
   });
-  it('persamaan dengan konstanta & kurung', () => {
-    const a = solveEquationText('(3x + 15) + (2x − 10) = 180')!;
-    expect(a.steps!.map((s) => s.text)).toEqual(['5x + 5 = 180', '5x = 175', 'x = 35']);
-  });
-  it('x di kedua ruas (bertolak belakang)', () => {
-    const a = solveEquationText('4x - 25 = 2x + 35')!;
-    expect(a.text).toContain('x = 30');
+  it('belum ada pekerjaan → minta langkah', () => {
+    expect(checkWork('di mana salahku', null).kind).toBe('need-work');
+    expect(checkWork('2x + 4x = 90', null).kind).toBe('need-work');
+    expect(checkWork('3(x+2) = 90, x = 1', null).kind).toBe('need-work'); // tidak terbaca → jangan menebak
   });
   it('pasangan sudut dari kalimat', () => {
-    expect(partnerFromText(normalize('penyiku dari 35 berapa'))!.text).toContain('55°');
-    expect(partnerFromText(normalize('berapa pelurus 40 derajat'))!.text).toContain('140°');
-    expect(partnerFromText(normalize('bertolak belakang dengan 70'))!.text).toContain('70°');
-    expect(partnerFromText(normalize('penyiku dari 95'))!.mood).toBe('wow');
+    expect(checkWork('aku jawab penyiku dari 35 itu 65', null)).toEqual({ kind: 'wrong-answer', code: 'M_ARITH' });
+    expect(checkWork('penyiku dari 35 itu 145, benar?', null)).toEqual({ kind: 'wrong-answer', code: 'M_SUP_AS_COMP' });
+    expect(checkWork('pelurus 40 = 140', null).kind).toBe('correct');
+    expect(checkWork('penyiku dari 35 berapa', null).kind).toBe('need-work');
   });
-  it('angka 90/180 dianggap pertanyaan konsep', () => {
-    expect(ask('kenapa pelurus 180').kind).toBe('kb');
+  const p = makePair('t', 'supplementary', '2x+10', '3x+20'); // x = 30; 70° & 110°
+  it('soal dari Busu: benar, salah, dan besar sudut', () => {
+    expect(checkWork('30', p).kind).toBe('correct');
+    expect(checkWork('x = 30', p).kind).toBe('correct');
+    expect(checkWork('70 derajat', p).kind).toBe('angle-not-x');
+    expect(checkWork('x=12', p)).toEqual({ kind: 'wrong-answer', code: 'M_SUP_AS_COMP' });
+    expect(checkWork('x=31', p)).toEqual({ kind: 'wrong-answer', code: 'M_ARITH' });
+    expect(checkWork('5x + 30 = 90, 5x = 60', p)).toMatchObject({ kind: 'wrong-line', line: 1 });
+    expect(checkWork('5x + 30 = 180', p).kind).toBe('so-far-ok');
+    expect(checkWork('salahku di mana?', p).kind).toBe('need-work');
+  });
+});
+
+describe('membuat soal', () => {
+  it('sesuai permintaan & jawabannya bulat positif (solveRelation)', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      const p = makeProblem(normalize('buatkan soal berpenyiku yang susah'), templates, seed);
+      expect(p.relation).toBe('complementary');
+      expect(p.e1.a).toBeGreaterThan(0);
+      const s = solvePair(p);
+      expect(Number.isInteger(s.x) && s.x > 0).toBe(true);
+      expect(s.angle1 + s.angle2).toBe(90);
+    }
   });
 });

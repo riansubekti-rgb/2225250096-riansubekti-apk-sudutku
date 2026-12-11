@@ -152,6 +152,39 @@ export const TemplatesSchema = z.object({
   ),
 });
 
+/** Video pembelajaran: adegan bergambar animasi + narasi (content/video/lessons.json). */
+export const LessonsSchema = z.object({
+  version: z.string(),
+  note: z.string().optional(),
+  lessons: z
+    .array(
+      z.object({
+        id: z.string(),
+        relation: RelationSchema,
+        title: z.string(),
+        /** soal contoh di video; jawabannya diuji & tidak boleh sama dengan butir tes */
+        example: z.object({ e1: z.string(), e2: z.string(), x: z.number().int().positive() }),
+        next: z.object({ to: z.string(), label: z.string() }),
+        scenes: z
+          .array(
+            z.object({
+              say: z.string().max(200),
+              /** besar sudut a di awal & akhir adegan (beranimasi bila berbeda) */
+              from: z.number().gt(0).lt(180),
+              to: z.number().gt(0).lt(180),
+              /** {a} = sudut a, {b} = pasangannya */
+              labels: z.tuple([z.string(), z.string()]),
+              /** baris rumus; muncul satu per satu */
+              lines: z.array(z.string()).max(3),
+            }),
+          )
+          .min(3),
+      }),
+    )
+    .min(1),
+});
+export type Lesson = z.infer<typeof LessonsSchema>['lessons'][number];
+
 export const PaasSchema = z.object({
   id: z.literal('paas'),
   version: z.string(),
@@ -252,20 +285,31 @@ export const AccessCodesSchema = z.object({
 const MoodSchema = z.enum(['happy', 'think', 'cheer', 'oops', 'wink', 'wow', 'sad', 'proud']);
 const BusuLineSchema = z.object({ mood: MoodSchema, text: z.string().max(220) });
 
+const BusuReplySchema = z.object({ mood: MoodSchema, text: z.string().max(220), followups: z.array(z.string()).optional() });
+
 export const TanyaSchema = z.object({
   version: z.string(),
   note: z.string().optional(),
   greeting: z.string(),
   suggestions: z.array(z.string()).min(1),
-  fallback: z.object({ mood: MoodSchema, text: z.string(), followups: z.array(z.string()).optional() }),
+  texts: z.object({
+    refuse: BusuReplySchema,
+    needWork: BusuReplySchema,
+    needAnswer: BusuReplySchema,
+    problem: BusuReplySchema,
+    correct: BusuReplySchema,
+    soFarOk: BusuReplySchema,
+    angleNotX: BusuReplySchema,
+    wrongLine: BusuReplySchema,
+    wrongRule: BusuReplySchema,
+    wrongCompute: BusuReplySchema,
+  }),
   entries: z.array(
     z.object({
       id: z.string(),
       keywords: z.array(z.string().regex(/^[a-z0-9 &]+$/, 'kata kunci huruf kecil')).min(1),
       mood: MoodSchema,
       answer: z.string().max(320),
-      figure: FigureSpecSchema.optional(),
-      followups: z.array(z.string()).optional(),
     }),
   ),
 });

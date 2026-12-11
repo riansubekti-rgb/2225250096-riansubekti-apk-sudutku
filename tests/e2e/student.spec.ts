@@ -6,7 +6,7 @@ test('siswa: masuk → pemanasan → kenali → lab → misi 3D → ganti siswa'
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
 
-  await loginNew(page, RAKA, 'Raka');
+  await loginNew(page, RAKA);
 
   // Pemanasan: lewati kartu, jawab cek prasyarat
   await page.getByRole('link', { name: /Pemanasan/ }).click();
@@ -32,14 +32,15 @@ test('siswa: masuk → pemanasan → kenali → lab → misi 3D → ganti siswa'
   // Ganti siswa
   await page.getByRole('link', { name: /Profil Raka/ }).click();
   await page.getByRole('button', { name: /Keluar & ganti siswa/ }).click();
-  await expect(page.getByLabel('Ketik kode siswamu')).toBeVisible();
+  await expect(page.getByLabel('Nama siswa')).toBeVisible();
 
   expect(errors).toEqual([]);
 });
 
-test('kode salah ketik ditolak', async ({ page }) => {
+test('kelas yang salah ketik ditolak', async ({ page }) => {
   await page.goto('/masuk');
-  await page.getByLabel('Ketik kode siswamu').fill('A07J');
+  await page.getByLabel('Nama siswa').fill('Raka');
+  await page.getByLabel('Kelas').fill('tujuh');
   await page.getByRole('button', { name: 'Masuk' }).click();
   await expect(page.getByRole('alert')).toContainText('belum tepat');
 });

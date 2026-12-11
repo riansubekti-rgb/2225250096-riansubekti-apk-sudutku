@@ -123,7 +123,9 @@
 - [x] 7.26 Ganti AI ke Groq gratis (GROQ_API_KEY), fallback model & batas gratis
 - [x] 7.27 Ganti AI ke OpenRouter (openrouter/free, data_collection: deny)
 - [x] 7.28 Server tutor lokal (Vite) + .env.local untuk OPENROUTER_API_KEY
-- [ ] 7.23 Deploy Vercel + isi OPENROUTER_API_KEY, uji Busu AI di HP sungguhan
+- [x] 7.29 D25–D27: Busu tanpa materi (cari salah & buat soal), masuk nama + kelas, video pembelajaran
+- [ ] 7.30 Tinjau isi video (content/video/lessons.json) & kalimat Busu (content/mascot/tanya.json) oleh peneliti/ahli
+- [x] 7.23 Deploy Vercel + isi OPENROUTER_API_KEY, uji Busu AI di HP sungguhan
 - [x] 7.24a Lembar validasi ahli RMT dibangkitkan: content/rmt/REVIEW-rmt.md
 - [ ] 7.24 Validasi konten RMT & rubrik oleh ahli/dosen (isi content/rmt/REVIEW-rmt.md)
 - [ ] 7.14 Validasi isi Tanya Busu & kalimat Busu oleh peneliti/ahli (lihat content/REVIEW-konten.md §5b)

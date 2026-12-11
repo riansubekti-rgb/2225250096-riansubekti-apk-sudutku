@@ -6,6 +6,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Penomoran m
 
 ## [Belum dirilis]
 
+## [0.8.0] — 2026-12-11 — Busu pencari salah, video pembelajaran, masuk dengan nama & kelas
+
+### Diubah
+- **Tanya Busu tidak lagi membahas materi** (D25). Busu hanya mencari letak kesalahan (menunjuk langkah pertama yang salah, tanpa memberi jawaban) dan membuatkan soal. Permintaan materi ditolak di HP dan diarahkan ke video; instruksi AI di server juga melarangnya. Soal dibuat generator aplikasi: jawabannya pasti bulat positif dan tidak sama dengan butir tes.
+- **Masuk cukup dengan nama dan kelas** (D26). Kode penelitian dibuat otomatis dari nama + kelas, sehingga sama di HP mana pun. Mode Peneliti menampilkan daftar nama ↔ kode; kartu kode & kode buatan siswa dihapus.
+- `api/tutor.ts` mencoba ulang sekali bila model gratis lambat/kosong.
+
+### Ditambahkan
+- **Video Pembelajaran** (`/video`): 3 video animasi (berpelurus, berpenyiku, bertolak belakang) dengan narasi suara Busu dan subtitle, jalan tanpa internet. Isi di `content/video/lessons.json` (DRAF).
+
 ### Ditambahkan
 - Busu AI bisa dicoba di laptop/HP lewat Wi-Fi sebelum deploy: `api/tutor.ts` ikut dijalankan oleh `npm run dev`/`preview`; kunci di `.env.local` (tidak di-commit).
 
